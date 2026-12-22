@@ -1,0 +1,18 @@
+name = "LeanBellDerivation"
+defaultTargets = ["LeanBellDerivation"]
+
+[[lean_lib]]
+name = "LeanBellDerivation"
+
+[[require]]
+name = "C19Core"
+git = "https://github.com/gpartin/C19Core.git"
+rev = "256162ba4119650411258c4776638458ad21a481"
+
+[[require]]
+name = "LeanBornRuleDerivation"
+git = "https://github.com/gpartin/LeanBornRuleDerivation.git"
+rev = "c930649f21c6e2b3b2f2c90aeff3a74fea681242"
+
+[leanOptions]
+warningAsError = true
