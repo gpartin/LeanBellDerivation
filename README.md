@@ -1,3 +1,40 @@
 # LeanBellDerivation
 
-Can separated measurements of the same V3.7 preparation reproduce the CHSH value 2√2? See the [proof plan](STAGES.md). This initial snapshot registers the question.
+**Separated records have a sharp CHSH bound of 2 under the assumptions below.** A different calculation with the V3.7 spin readout gives exactly 2√2. Changing the preparation sends a different pulse to the analyzer. That experiment has one readout per preparation and analyzer pair, so its four contrasts cannot serve as the joint records of two separated detectors.
+
+## What Lean checks
+
+For a table E with two settings per side, use
+
+    S(E) = E₀₀ + E₀₁ + E₁₀ − E₁₁.
+
+| Stage | Proof | Result |
+|---|---|---|
+| 1 | [Local propagation](LeanBellDerivation/Cone.lean) | Agreement of both initial layers on the C19 paths to a detector forces agreement of its entire local history through layer n+1. |
+| 2 | [Separation](LeanBellDerivation/CHSH.lean) | Changing the distant setting outside those paths leaves the local record unchanged. A separation of more than n cells on one axis suffices when settings change only their own regions. |
+| 3 | [Correlations](LeanBellDerivation/CHSH.lean) | The product of two bounded records taken on the same trajectory gives `|S| ≤ 2` after any common finite weighted average. Constant positive records attain 2. |
+| 4 | [Optical contrast](LeanBellDerivation/Contrast.lean) and [comparison](LeanBellDerivation.lean) | Two preparations on perpendicular axes and analyzers on their bisectors give `S = 2√2` for the difference of the two reconstructed fractions. At least one entry differs from any admissible separated table by at least `(√2 − 1)/2 ≈ 0.2071`. |
+
+## What goes into the bound
+
+* V3.7 supplies the deterministic update for both complex triples. The proof imports its first variation and unique step through the pinned Born library. The infinite lattice has no finite boundary. A tick reads the current C19 neighborhood and the preceding local layer. The field equations are unchanged.
+* For each shared preparation, four possible experiments start from two-layer data. Each remote choice leaves both initial fields unchanged throughout the other detector's causal past. The two pasts may overlap. The shared source and initial detector memories may be correlated. This separation of the settings is an experimental assumption. Equality of the resulting local histories is a theorem.
+* A meter takes its own setting and every local sample through the deadline. Its real output lies in [−1,1]. Binary signs are included. A tie may count as zero. No trial is discarded or renormalized according to the selected settings.
+* The same averaging rule applies to all four choices. `native_bound` uses arbitrary nonnegative weights totaling one. `common_bound` permits any index type and any common constant-preserving, additive, monotone average on bounded real functions. These assumptions encode a common ensemble. The equations alone do not generate a sampling law. An individual finite estimate from four independently sampled subsets need not satisfy the population bound exactly.
+
+## Why the larger number appears
+
+For each analyzer, the existing Born construction prepares phase references and measures face intensities after one update. The normalized difference is the dot product of the input and analyzer axes. Lean constructs two inputs and two fixed reference fields that work for **every positive time step**. This gives the table
+
+| Preparation | (x+y)/√2 | (x−y)/√2 |
+|---|---:|---:|
+| x | 1/√2 | 1/√2 |
+| y | 1/√2 | −1/√2 |
+
+The analyzer receives the chosen input. The first setting therefore lies in the readout's causal past. No entangled state, joint probabilities, event selection, or experimentally observed Bell violation follows from this table. For the two-party benchmark see [IBM Quantum's CHSH experiment](https://quantum.cloud.ibm.com/docs/en/tutorials/chsh-inequality).
+
+## Reproduction
+
+Use Lean 4.36.0 and Python 3. With Git dependencies available, run `python -X utf8 verify.py`. The verifier builds the library, checks all modules for axioms beyond `propext`, `Classical.choice` and `Quot.sound`, and verifies dependencies from the headline results to both the field equations and the measured spin fractions. In a registered C19Workspace checkout run `python -X utf8 c19.py verify LeanBellDerivation`. No LeanPool dependency, simulations or fitted parameters are used.
+
+See [stages and scope](STAGES.md) for exact revisions and the limits of the conclusion.
