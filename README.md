@@ -44,6 +44,48 @@ reviewed port. The standalone audit checks all eight accepted statements directl
 See [STAGES.md](STAGES.md) for the derivation and [the notices](THIRD_PARTY_NOTICES.md)
 for source attribution, the original MIT license and the Apache-2.0 backport.
 
+## Two complete Dirac modes in one free history
+
+[DiracLaunch](LeanBellDerivation/DiracLaunch.lean) prepares the two
+positive-energy inputs at momenta k and −k, one up and one down. At
+launch the actual centered Ψ velocity gives the complete four-component
+Dirac readout in each channel. Both eight-corner embeddings pass the
+positive-energy test. χ starts at 19 with zero centered velocity. The
+previous layer includes the full acceleration so that the centered
+velocity is correct. The same initial data are used for all later steps.
+
+[Crossing](LeanBellDerivation/Crossing.lean) proves the exact live
+interaction. Write S for the C19 transport symbol at k and P for the
+sum of the two matter intensities. The coefficient multiplying Ψ in
+its restoring force is P + (1 + S/361)|χ|². The matter contribution to
+χ's restoring coefficient is (1 + S/361)P. Adding the second wave
+increases both coefficients. Reversing momentum leaves S unchanged.
+At every layer a common complex multiplier scales both initial waves.
+The relative spin pattern is fixed wherever that multiplier is nonzero.
+The two-time Ψ area used in the shared-corner experiment is exactly
+zero here, even for nonconsecutive samples. These are extended modes.
+They do not describe two localized particles separating after collision.
+
+[JointModes](LeanBellDerivation/JointModes.lean) checks two distinct
+limits. First, even the alternating two-time expression across two
+arbitrary sites vanishes for the extended pair. Second, for arbitrary
+momenta and either choice of copies, the singlet table has a nonzero
+two-by-two minor. Multiplying one complete word from each arm always
+gives zero for every such minor. The target table enters only this
+comparison. The calculation leaves joint field observables open.
+
+[PacketPair](LeanBellDerivation/PacketPair.lean) also prepares two
+arbitrary nonzero periodic position profiles on the infinite lattice.
+It retains their full positive-frequency velocities, even where the
+positions vanish. The four-component charge comparison is integrated
+over a period. The transverse component of χ ∧ Ψ vanishes throughout
+this launch family. The other components can still couple the waves.
+For [separated readers](LeanBellDerivation.lean), each trial continues
+one unmodified history after any waiting time. Even giving both sides
+the joint pre-choice state, bounded local answers with a common
+preparation average satisfy |CHSH| ≤ 2. This bound does not require
+packets to persist or separate. Neither property is proved here.
+
 ## Spin-singlet angular law at a shared corner
 
 The two derivations meet in [SingletLaw.lean](LeanBellDerivation/SingletLaw.lean).

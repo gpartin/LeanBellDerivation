@@ -105,6 +105,24 @@ open Lean Elab Command C19Bell
 #print axioms Point.three_signs
 #print axioms Point.Turn.station_alternatives
 #print axioms Point.simultaneous
+#check LeanDirac.c19_complex_difference_is_transport_symbol
+#check LeanDirac.cubic_character_neighbor
+#check LeanDirac.periodic_quantized_add_char_bijective
+#check C19Pauli.native_power
+#check SpinDimension.characterize
+#check Crossing.complete_inputs
+#check Crossing.response
+#check Crossing.no_ordered_area
+#check Crossing.across_sites
+#check Crossing.not_two_local_words
+#check PacketPair.two_profiles
+#check PacketPair.action_plane
+#check PacketPair.separated
+#print axioms Crossing.complete_inputs
+#print axioms Crossing.no_ordered_area
+#print axioms Crossing.not_two_local_words
+#print axioms PacketPair.two_profiles
+#print axioms PacketPair.separated
 
 #check C19Bell.CornerPair.exchange
 #print axioms C19Bell.CornerPair.exchange
@@ -344,6 +362,21 @@ run_cmd do
       ``Point.Turn.continuous_history, ``Point.Turn.run_path, ``C19Born.gradC, ``C19Born.gradP]),
     (``Point.simultaneous, [``Point.three_signs, ``Point.both_live, ``Point.both_off,
       ``Point.first, ``Whole.translated, ``Repeated.run_poly]),
+    (``Crossing.complete_inputs, [``Crossing.launch_phase, ``Crossing.centered,
+      ``SpinDimension.complete, ``SpinDimension.characterize, ``Whole.nonzero]),
+    (``Crossing.response, [``LeanDirac.c19_transport_symbol_nonnegative]),
+    (``Crossing.no_ordered_area, [``Crossing.common, ``Crossing.update,
+      ``Crossing.matter, ``Crossing.substrate, ``Crossing.even_symbol,
+      ``LeanDirac.c19_complex_difference_is_transport_symbol, ``C19Born.next_step]),
+    (``Crossing.across_sites, [``Crossing.common, ``Crossing.update]),
+    (``Crossing.not_two_local_words, [``Crossing.one_each, ``Crossing.two_required,
+      ``SpinDimension.mode_injective]),
+    (``PacketPair.action_plane, [``Arrival.invariant, ``Arrival.plane]),
+    (``PacketPair.two_profiles, [``PacketPair.synthesize, ``PacketPair.together,
+      ``PacketPair.release, ``C19Pauli.charge_pos]),
+    (``PacketPair.complete, [``C19Pauli.native_power, ``SpinDimension.characterize]),
+    (``PacketPair.separated, [``PacketPair.complete, ``PacketPair.release,
+      ``SharedMemory.same_history, ``SharedMemory.angle_gap]),
     (``Trial.ofRegions, [``axis_bound]),
     (``Trial.separated, [``trace_eq, ``layers, ``step_local, ``C19Born.free,
       ``C19Born.unique_step, ``C19Born.gradient, ``LeanEinstein.v37_site_slope,

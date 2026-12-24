@@ -9,6 +9,7 @@ import LeanBellDerivation.SingletCoefficients
 import LeanBellDerivation.Ensembles
 import LeanBellDerivation.Readback
 import LeanBellDerivation.StationOutputs
+import LeanBellDerivation.PacketPair
 
 /-! The optical comparison and the Bell obstruction on the same V3.7 equations.
 Only the latter uses two local records in each trial. -/
@@ -335,4 +336,34 @@ theorem local_test {h : ℝ} {D : ℕ} (hh : 0 < h) (far : 7 ≤ D)
   exact local_fact hh far (u i) (v i) (l i) (r i) a b s
 
 end Readback
+
+namespace PacketPair
+open C19Born C19Pauli SharedMemory
+
+/-- Packet control. Both complete input spectra, one centered native
+launch, arbitrary free waiting time and the same history for both readers.
+The average and the causal restrictions are those of angle_gap. -/
+theorem separated {L : ℕ} [NeZero L] {h : ℝ} (hh : 0 < h)
+    (q r : Ω → Data L) (wait : ℕ)
+    (left : Reader Snapshot n A) (right : Reader Snapshot n B) (μ : Average Ω) :
+    let f := fun i => history h (q i) (r i)
+    let m := fun i => snapshot (f i) wait
+    let t : Ω → Trial n A B := fun i => onward (f i) wait
+    let E := observed h t m left right μ
+    (∀ i c, ∀ w ∈ ({q i,r i} : Set (Data L)),
+      ∀ j, SpinDimension.shell8 (LeanDirac.periodicQuantizedMomentum L j)
+        (embed c (modes w j))) ∧
+    (∀ i x, Crossing.velocity h (f i) x = speed (q i + r i) x) ∧
+    (∀ i a b, (t i).history h a b = fun j => f i (2+wait+j)) ∧
+    |score E| ≤ 2 ∧
+    ∃ a b, (Real.sqrt 2 - 1)/2 ≤
+      |-(inputAxis a).dot (analyzerAxis b) - E a b| := by
+  intro f m t E
+  exact ⟨fun _ c w _ j => ((complete w c).2 j).2.2,
+    fun i x => ((release hh (q i) (r i)).2.2 x).1,
+    fun i a b => same_history (release hh (q i) (r i)).1 wait a b,
+    angle_gap h t m left right μ⟩
+
+end PacketPair
+
 end C19Bell

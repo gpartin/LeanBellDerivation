@@ -556,3 +556,73 @@ two distinct persistent records after first arrival and what happens to
 tied preparations. A long-time limit need not be continuous. No threshold,
 winner, distribution or additional detector state has been imposed.
 The general unknown-pair reconstruction and Bell outcome gates stay open.
+
+## v1.52.0 · One interaction of two full modes
+
+Discovery and public refresh at 0e8b24d00effa25f3dc56e9ef2d3841b4f1def8d.
+Keep the v1.51.0 pins, V3.7 action, C19, two complex triples, native
+units, infinite lattice and free recurrence. No probability, detector
+or evolution changes. Exact identities only.
+
+1. Use C19Heisenberg.spinor and spinor_readings at
+   2a47943df4a08d96b7f576be3936fb00bf2bd116 and LeanDirac's
+   c19_complex_difference_is_transport_symbol and positive-frequency
+   phase map at 3dea633b9ffa47e35a7635211b951ea493977ada. Check both
+   full incoming positive shells using SpinDimension.characterize.
+   Use the local Dirac pin, not the different public snapshot. The
+   free tangent theorem does not warrant nonlinear electron stability.
+2. Derive the interaction of opposite momenta and opposite spin inputs
+   in one history. Check the centered initial velocity, live χ and
+   Arrival.memory. FaceElectron.comparison (research 6290139ffd) warns
+   against assuming the shell for later layers. Do not equate pointwise
+   densities after superposition (PositiveFrequencyPacketScope).
+3. Compare one pair of separated full modes against the joint singlet
+   using Whole.product, not an imposed signed pair. Generalize
+   Whole.full_pair beyond a swap test. CornerPair.verdict and
+   Creation.no_exclusion concern separate algebraic tests. Apply the
+   SharedMemory.angle_gap bound to continuations of the same history.
+   Distinguish extended modes from localized outgoing particles.
+
+For the packet control, reuse periodicPositiveNativePosition,
+periodicPositiveNativeVelocity and the complete periodicCubicFourierBasis
+from that Dirac pin, plus native_power from the Pauli pin above. Lift
+periodic launch data to the infinite lattice. Check the initial centered
+velocity site by site. Positions may be spatially separated, with the
+positive-frequency velocity tails retained. Do not assume separated
+support of the complete fields or free Dirac evolution at later times.
+
+### v1.52.0 evidence and scope
+
+**Issue** — A single freely interacting history has not been shown to
+produce and deliver a joint singlet. The full-mode test gives a
+negative result for the existing two-time corner mechanism.
+
+**Why it matters** — A table of four separate preparation responses
+does not describe the joint state emitted in any one trial.
+
+**Symptoms** — Crossing.complete_inputs checks the initial four-component
+equation and both cubical copies. Crossing.response proves a strict
+change of both restoring coefficients. Crossing.no_ordered_area and
+Crossing.across_sites give zero for every pair of sample layers in the
+equal-energy counterpropagating family. PacketPair.action_plane checks
+the distinct spatial area term for general periodic packet launches.
+PacketPair.separated retains the existing local Bell bound.
+
+**Expected symptoms** — One preparation should evolve into a nonzero
+joint amplitude with the full singlet relations, preserved by separating
+arms. This requires evidence beyond matching the four input controls.
+
+**Root cause** — For the tested extended modes the C19 eigenvalues
+agree, the density is uniform and the spins evolve with a common
+multiplier. Time samples supply no independent second direction.
+Independently of that special symmetry, a product of two local words
+cannot supply the nonzero minor of the singlet. The Bell bound further
+uses locality of responses and a common average over preparations.
+
+**Corrective action** — A candidate mechanism must derive a joint
+two-arm observable directly from one history and distinguish an effect
+created by the interaction from correlations already present at launch.
+An imposed subtraction of exchanged products would supply the target
+by definition. To claim separated singlet statistics, identify which
+premise of the proven bound fails in that measurement model. No physical
+electron stability, scattering or Bell-violation claim is promoted.
