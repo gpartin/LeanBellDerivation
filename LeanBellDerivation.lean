@@ -4,6 +4,8 @@ import LeanBellDerivation.SingletLaw
 import LeanBellDerivation.SharedMemory
 import LeanBellDerivation.SettingIndependence
 import LeanBellDerivation.TrialRates
+import LeanBellDerivation.ContinuousRecord
+import LeanBellDerivation.SingletCoefficients
 
 /-! The optical comparison and the Bell obstruction on the same V3.7 equations.
 Only the latter uses two local records in each trial. -/

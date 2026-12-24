@@ -154,6 +154,44 @@ open richer shared Ψ–χ information, detector memory beyond those bits,
 and the frequencies of specially prepared trajectories. No observed
 frequency or new probability law was used.
 
+## What cube spin gives the detectors
+
+[SingletCoefficients](LeanBellDerivation/SingletCoefficients.lean) compares
+the ordered local response at layers 2 and 3 with the anticommuting corner
+operations. In the order ↑↑, ↑↓, ↓↑, ↓↓ the four records are
+`128 h⁶ (0,1,−1,0)`. Dividing by their joint length gives
+`(0,1/√2,−1/√2,0)` for every positive step. The opposite signs follow
+from exchange. No product of two separate spin amplitudes reproduces
+that table. For directions with dot product z, the four fractions of
+total intensity are `(1−z,1+z,1+z,1−z)/4`.
+
+Each entry comes from a different input preparation. A separated experiment
+would have to produce these fractions as **joint counts** with one binary
+answer on each side per trial. At 60° each side should split evenly, while
+the two answers should disagree three times in four. Neither detector
+needs the other detector's setting for this specification.
+
+[FullRecord](LeanBellDerivation/FullRecord.lean) gives any fixed local
+reader access to its setting and both fields at every layer of its region
+through the read time. Each past may include the shared source and must
+exclude the other selector's preparation region. This holds at the two
+lab sites at offsets ±8 through layer 12. For the eight existing initial
+preparations there are at most two distinct local histories at each fixed
+setting. The score magnitude is bounded by 2 + 8δ for arbitrary counts
+once all four pairs occur, where δ bounds each conditional mean in
+absolute value. Exact 50/50 on each side in each pair gives at most 2.
+Even asymptotic balance precludes convergence to 2√2 in this family.
+
+[ContinuousRecord](LeanBellDerivation/ContinuousRecord.lean) allows a
+single ongoing run to retain prior trials. Achieving 2√2 requires at
+least one product average grouped by the actual settings to differ by
+at least (√2−1)/2 from evaluating the same two reader arguments over
+the entire sample. This is a comparison of recorded data. It does not
+physically change a selector on a frozen history. For the existing
+exact-zero settings on the tested initial-data line, at most countably
+many parameter values can even cover all four pairs. The general
+continuous case remains open.
+
 ## Bell comparison
 
 **Separated records have a sharp CHSH bound of 2 under the assumptions below.** A different calculation with the V3.7 spin readout gives exactly 2√2. Changing the preparation sends a different pulse to the analyzer. That experiment has one readout per preparation and analyzer pair, so its four contrasts cannot serve as the joint records of two separated detectors.

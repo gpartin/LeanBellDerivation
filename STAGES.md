@@ -320,3 +320,70 @@ local records are available to each detector, justify its setting readout
 from the existing fields and test four-setting coverage and both local
 means alongside the score. The exact unperturbed long-run counts of
 the eight initial examples are not inferred by the sensitivity argument.
+
+## v1.48.0 · Complete local detector histories
+
+Preflight and reuse plan at 5fd6e984ed25557848b5edda84d38f701499de26,
+including the public refresh. Keep the V3.7 action in C19Core
+256162ba4119650411258c4776638458ad21a481, C19Born.run at
+c930649f21c6e2b3b2f2c90aeff3a74fea681242, the infinite C19 lattice,
+both complex triples, the existing units, positive step and settings.
+
+1. Reuse InternalChoice.fill, world, four_choices and trace_eq. Derive
+   which complete local transcripts can coincide by tracing each past
+   through both initial layers. Give a geometric time window via axis_bound.
+2. Generalize Repeated.binary_identity to measured products of arbitrary
+   bounded local readings. Isolate the exact remainder from changes on
+   both sides. Use four_numbers and above_two. Prove a bound for the
+   actual eight preparations without giving a meter the source label or
+   assuming common weights across settings.
+3. For a single ongoing history retain every local layer starting at zero
+   for each trial, using Repeated.visits and Covered. Check the necessary
+   remainder for a balanced target and reuse exceptional_coverage.
+   SharedMemory.angle_gap already covers setting-independent common
+   memory. It cannot be applied blindly to samples grouped by their
+   endogenous settings. No sampling distribution or outcome rule is added.
+
+### Algebraic cross-check requested during the detector calculation
+
+Follow-up discovery at the same revision 5fd6e984ed25557848b5edda84d38f701499de26.
+Use CornerPair.exchange, native_memory, live_record and amplitude to
+compute the four ordered coefficients. Normalize only by their measured
+Euclidean norm. Test whether they factor into separate functions of the
+two inputs. C19Pauli.mode_weight at 4d6ca526f85882fa2899958dbd1c8ad18bd9f071
+is a single-mode result. RankMeter.impossible in the local research tree
+concerns a combined input. Preserve two ordered paths at the common corner.
+Neither normalization nor a nonfactorable bilinear readout proves that a
+pair of separated particles was prepared.
+
+### Result and scope
+
+**Issue** — Can complete local records reproduce the shared-corner weights
+as balanced joint counts with score magnitude 2√2?
+
+**Why it matters** — The exchange sign in a response across preparations
+does not establish two separated outcomes in one trial.
+
+**Symptoms** — SingletCoefficients.singlet, not_product and axis_weights
+give the normalized antisymmetric table. FullRecord.balanced and long_run
+exclude the target on the eight preparations. FullRecord.sampling_gap and
+exceptional_success constrain a single ongoing run.
+
+**Expected symptoms** — All four setting pairs occur, both local binary
+means vanish within each pair, and the measured agreements follow the
+angular weights for the same source protocol.
+
+**Root cause** — Within the eight preparations the source is binary.
+For each fixed local setting the far selector cannot alter any part of
+the local trace inside the proven window. Each trial therefore matches
+one of two reference traces on at least one side. The product of both
+deviations is zero. Reading more of those traces cannot change this.
+On the ongoing path the exact-zero switches can also lose setting
+coverage under arbitrarily small changes.
+
+**Corrective action** — Check whether the common-corner preparation
+itself produces outgoing local records with additional shared variation
+and a native selector and reader. Require the joint counts, with no
+postselection or fitted frequencies. Under independent settings and
+local deterministic responses on common source data, the existing
+Bell bound still applies. No separated Bell violation is established.

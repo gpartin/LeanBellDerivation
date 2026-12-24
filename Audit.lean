@@ -53,6 +53,24 @@ open Lean Elab Command C19Bell
 #print axioms Repeated.exceptional_coverage
 #print axioms Repeated.no_open_selection
 #print axioms Repeated.original_runs
+#check CornerPair.exchange
+#check FullRecord.lab_window
+#check FullRecord.balanced
+#check FullRecord.long_run
+#check FullRecord.prefix_local
+#check FullRecord.required_change
+#check FullRecord.sampling_gap
+#check FullRecord.exceptional_success
+#check FullRecord.unstable_success
+#check SingletCoefficients.singlet
+#check SingletCoefficients.not_product
+#check SingletCoefficients.axis_weights
+#print axioms FullRecord.balanced
+#print axioms FullRecord.long_run
+#print axioms FullRecord.sampling_gap
+#print axioms FullRecord.exceptional_success
+#print axioms SingletCoefficients.not_product
+#print axioms SingletCoefficients.axis_weights
 
 #check C19Bell.CornerPair.exchange
 #print axioms C19Bell.CornerPair.exchange
@@ -250,6 +268,19 @@ run_cmd do
     (``Repeated.required_bias, [``Repeated.binary_identity, ``four_numbers]),
     (``Repeated.original_runs, [``Repeated.limit_bound, ``Repeated.bias_bound,
       ``Repeated.binary_identity, ``InternalChoice.four_choices, ``C19Born.gradient, ``above_two]),
+    (``FullRecord.balanced, [``FullRecord.vanishes, ``FullRecord.left_trace,
+      ``FullRecord.right_trace, ``trace_eq, ``InternalChoice.four_choices,
+      ``C19Born.gradient, ``four_numbers]),
+    (``FullRecord.long_run, [``FullRecord.local_bound, ``above_two]),
+    (``FullRecord.prefix_local, [``trace_eq, ``step_local]),
+    (``FullRecord.sampling_gap, [``FullRecord.pooled_bound, ``four_numbers,
+      ``FullRecord.observed_replay]),
+    (``FullRecord.exceptional_success, [``Repeated.exceptional_coverage, ``Repeated.run_poly]),
+    (``SingletCoefficients.not_product, [``SingletCoefficients.singlet,
+      ``SingletCoefficients.flip, ``CornerPair.exchange, ``CornerPair.live_record,
+      ``CornerPair.native_memory, ``SharedCorner.recorded]),
+    (``SingletCoefficients.axis_weights, [``SingletLaw.partition, ``SingletLaw.channels,
+      ``SingletLaw.intensity_law, ``SharedCorner.recorded]),
     (``Trial.ofRegions, [``axis_bound]),
     (``Trial.separated, [``trace_eq, ``layers, ``step_local, ``C19Born.free,
       ``C19Born.unique_step, ``C19Born.gradient, ``LeanEinstein.v37_site_slope,
