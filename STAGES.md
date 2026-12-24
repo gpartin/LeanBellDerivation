@@ -387,3 +387,62 @@ and a native selector and reader. Require the joint counts, with no
 postselection or fitted frequencies. Under independent settings and
 local deterministic responses on common source data, the existing
 Bell bound still applies. No separated Bell violation is established.
+
+## v1.49.0 · Opposite sides of a shared spin preparation
+
+Discovery at b62dde7742b455e7485109237269453a30f700ab with local
+preflight and public refresh. Reuse C19Core at
+256162ba4119650411258c4776638458ad21a481 and C19Born at
+c930649f21c6e2b3b2f2c90aeff3a74fea681242. Infinite C19, native units,
+positive step, both complex triples, unchanged V3.7. No stochastic
+update, time evolution outside the native equations, or communicated dial.
+
+1. Prove z reflection of SharedCorner.flow for the entire history via
+   C19Born.next and the actual weighted neighbor permutation. Extend
+   SharedCorner.relay and recorded to measure the signed record on
+   both sides using Arrival.memory. Separate the two early arrivals
+   from transmission of a later event.
+2. Generalize InternalChoice.three_traces to arbitrary input spinors
+   and local preparations. Use trace_eq and Trial.separated so dials
+   can differ in the actual fields away from the source. Test the same
+   incoming spin pair for each comparison. SharedMemory.after_corner
+   uses common memory and unchanged outgoing fields. FullRecord.balanced
+   uses only two source choices. Neither substitutes for this test.
+3. Use trial_bound and a common part of four ensembles to bound the
+   contribution of any setting dependence. Do not prescribe frequencies.
+   DirectSpin.sharedBlind in the research tree concerns quadratic records
+   of combined inputs. FacePairs.noSix concerns dimension. Neither
+   addresses two local outcome histories. No physical electron or
+   separated singlet claim follows from a signed coefficient alone.
+
+### Result and scope
+
+**Issue** — Does an exchange-sensitive common preparation supply a
+separated score of magnitude 2√2 with independent choices?
+
+**Why it matters** — The angle dependence of a local response needs
+to be distinguished from products of outcomes measured in two places.
+
+**Symptoms** — Opposite.reflected preserves reflection symmetry for all
+updates of the source alone. Side.both and Outgoing.three_records give
+one quarter of the center amplitude at each adjacent off-plane site.
+Outgoing.joint_test proves global recoverability at any later step and
+|CHSH| ≤ 2 under a common preparation average, on the same free histories.
+
+**Expected symptoms** — Balanced outcomes with |CHSH| = 2√2, comparing
+one product per pair of local readings without selection or messages.
+
+**Root cause** — For fixed source and local preparation, changing the
+other setting leaves every available local sample unchanged through
+the read time. Four products therefore use only two possible local
+answers per side for each preparation. Their signed sum has magnitude
+at most two. A common average preserves that inequality regardless of
+whether the local fields retain a strong or weak signal.
+
+**Corrective action** — An alternative using correlated preparations
+must derive their conditional frequencies independently. For finite
+ensembles Outgoing.separated requires the common fraction of all four
+groups to be at most 2 − √2. Clearing this condition alone would not
+prove balanced outcomes, independence, or a Bell violation. The current
+calculation makes no claim of entangled particles or a detector signal
+at every distance.

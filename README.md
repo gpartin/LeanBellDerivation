@@ -192,6 +192,48 @@ exact-zero settings on the tested initial-data line, at most countably
 many parameter values can even cover all four pairs. The general
 continuous case remains open.
 
+### What survives separation
+
+The two launch sites are in the z = 0 plane. With the original axial
+background and no laboratories, reflecting the site address across that
+plane preserves the full Ψ and χ history in a fixed component basis.
+[Reflection](LeanBellDerivation/Reflection.lean) proves this by permuting
+the C19 neighbors in both spatial terms. Equal histories can include zero.
+
+[Side](LeanBellDerivation/Side.lean) computes a nontrivial example. On
+layers 2 and 3, the ordered spin reading at (1,0,0) is 128 h⁶ det(u,v).
+Both (1,0,1) and (1,0,−1) read 32 h⁶ det(u,v). The first leg has weight
+one on the side and two at the center. The two-step weights sum to four
+on the side and eight at the center. The quarter is an amplitude ratio.
+The axial χ difference from leaving out the second input is proportional
+to the overlap, with coefficient 32 h⁶ / 19 on the positive side. These
+records form in parallel from the incoming fields.
+
+[Outgoing](LeanBellDerivation/Outgoing.lean) places two laboratories on
+opposite sides at z = ±D for any D ≥ 7. Their settings are read on
+layers 3 and 4 using the existing local zero test. We vary the field
+preparations in the laboratories and keep the source pair fixed in each
+four-way comparison. The central three readings survive these changes.
+Each meter may use its entire plane from layer 0 through D+4. Changing
+the far setting cannot affect any of those local samples.
+
+[Outgoing.joint_test](LeanBellDerivation.lean) proves on those same
+histories that the original signed record remains recoverable from
+later pairs of full lattice states. This inverse is unavailable to
+the detectors. We have not shown that either distant station alone
+recovers a nonzero singlet amplitude. With one common preparation
+distribution and arbitrary bounded local outputs, |CHSH| ≤ 2.
+The result includes balanced binary outputs.
+
+[Ensembles](LeanBellDerivation/Ensembles.lean) also permits different
+finite preparation distributions for each pair of settings. For each
+preparation take its smallest fraction across the four distributions,
+then sum these minima to obtain the common fraction C. We prove
+|CHSH| ≤ 4 − 2C. Reaching 2√2 would require at least √2 − 1 (about
+41.42%) outside that common fraction. This is a necessary condition
+on the four distributions together. It is neither a pairwise distance
+nor a prescription for generating data. No such frequencies are inserted.
+
 ## Bell comparison
 
 **Separated records have a sharp CHSH bound of 2 under the assumptions below.** A different calculation with the V3.7 spin readout gives exactly 2√2. Changing the preparation sends a different pulse to the analyzer. That experiment has one readout per preparation and analyzer pair, so its four contrasts cannot serve as the joint records of two separated detectors.

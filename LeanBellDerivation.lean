@@ -6,6 +6,7 @@ import LeanBellDerivation.SettingIndependence
 import LeanBellDerivation.TrialRates
 import LeanBellDerivation.ContinuousRecord
 import LeanBellDerivation.SingletCoefficients
+import LeanBellDerivation.Ensembles
 
 /-! The optical comparison and the Bell obstruction on the same V3.7 equations.
 Only the latter uses two local records in each trial. -/
@@ -218,4 +219,50 @@ theorem after_corner (h : ℝ) (k : ℕ) (u v : Ω → UniformCell2)
     angle_gap h t m L R μ⟩
 
 end SharedMemory
+
+namespace Outgoing
+open C19Born SharedMemory
+open C19Born.Optics (tip)
+
+/-- The same evolving histories have an exchange-sensitive record in
+three places, local physical dials and a causal bound on all four
+correlations. The reconstruction from a later global snapshot is a
+proof of persistence only. No meter receives that snapshot. -/
+theorem joint_test {h : ℝ} {D : ℕ} (hh : 0 < h) (far : 7 ≤ D)
+    (u v l r : Ω → UniformCell2) (hl : ∀ i, l i ≠ 0) (hr : ∀ i, r i ≠ 0)
+    (L : Ω → Meter (D+3) (sheet (-(D:ℤ)))) (R : Ω → Meter (D+3) (sheet D))
+    (μ : Average Ω) :
+    let f := fun i => (experiment h D (u i) (v i) (l i) (r i)).history h
+    let E := fun a b => μ.eval (fun i => actual h D (u i) (v i) (l i) (r i) (L i) (R i) a b)
+    (∀ i a b, FreelyEvolves h (f i a b) ∧ settings D (f i a b) = (a,b) ∧
+      4 * stamp (f i a b) (tip 13) = stamp (f i a b) (tip 0) ∧
+      4 * stamp (f i a b) (tip 12) = stamp (f i a b) (tip 0) ∧
+      ∀ k, (recover h k (snapshot (f i a b) k)).1 =
+        128*(h:ℂ)^6 * Exchange.det (u i) (v i)) ∧
+    |score E| ≤ 2 ∧ |score E| < 2 * Real.sqrt 2 := by
+  intro f E
+  let t := fun i => experiment h D (u i) (v i) (l i) (r i)
+  have limit : |score E| ≤ 2 := by
+    have eq : E = fun a b => μ.eval (fun i => product h (t i) (L i) (R i) a b) := by
+      funext a b
+      apply congrArg μ.eval
+      funext i
+      dsimp only [actual]
+      rw [physical_dials hh far (hl i) (hr i)]
+      rfl
+    rw [eq]
+    exact memory_bound h t L R μ
+  refine ⟨?_,limit,limit.trans_lt above_two⟩
+  intro i a b
+  have live : FreelyEvolves h (f i a b) := (t i).free_history h a b
+  obtain ⟨eq,s1,s2⟩ := three_records h D (u i) (v i) (l i) (r i) a b
+  refine ⟨live, physical_dials hh far (hl i) (hr i) _ _ _ _,s1,s2,?_⟩
+  intro k
+  obtain ⟨p,q⟩ := reverse_run live 2 k
+  unfold recover snapshot
+  dsimp only
+  rw [q,p]
+  exact eq
+
+end Outgoing
 end C19Bell

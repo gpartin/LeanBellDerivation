@@ -71,6 +71,18 @@ open Lean Elab Command C19Bell
 #print axioms FullRecord.exceptional_success
 #print axioms SingletCoefficients.not_product
 #print axioms SingletCoefficients.axis_weights
+#check Opposite.reflected
+#check Opposite.twin
+#check Side.both
+#check Side.substrate
+#check Outgoing.three_records
+#check Outgoing.physical_dials
+#check Outgoing.separated
+#check Outgoing.same_preparations
+#check Outgoing.joint_test
+#print axioms Side.substrate
+#print axioms Outgoing.joint_test
+#print axioms Outgoing.separated
 
 #check C19Bell.CornerPair.exchange
 #print axioms C19Bell.CornerPair.exchange
@@ -281,6 +293,16 @@ run_cmd do
       ``CornerPair.native_memory, ``SharedCorner.recorded]),
     (``SingletCoefficients.axis_weights, [``SingletLaw.partition, ``SingletLaw.channels,
       ``SingletLaw.intensity_law, ``SharedCorner.recorded]),
+    (``Opposite.twin, [``Opposite.reflected, ``C19Born.next]),
+    (``Side.both, [``Side.recorded, ``Side.relay, ``Opposite.twin,
+      ``SharedCorner.recorded, ``Arrival.locked]),
+    (``Side.substrate, [``Side.relay, ``C19Born.gradC, ``SharedCorner.live]),
+    (``Outgoing.physical_dials, [``InternalChoice.signal_bit, ``trace_eq, ``Whole.translated]),
+    (``Outgoing.separated, [``Outgoing.overlap_bound, ``Outgoing.physical_dials,
+      ``trial_bound, ``Trial.separated]),
+    (``Outgoing.joint_test, [``Outgoing.three_records, ``Side.both, ``SharedMemory.reverse_run,
+      ``Outgoing.physical_dials, ``memory_bound, ``Trial.separated, ``axis_bound,
+      ``step_local, ``C19Born.gradient, ``four_numbers]),
     (``Trial.ofRegions, [``axis_bound]),
     (``Trial.separated, [``trace_eq, ``layers, ``step_local, ``C19Born.free,
       ``C19Born.unique_step, ``C19Born.gradient, ``LeanEinstein.v37_site_slope,
