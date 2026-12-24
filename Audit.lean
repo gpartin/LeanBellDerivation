@@ -161,6 +161,17 @@ open Lean Elab Command C19Bell
 #check CommonTurn.existing
 #check CommonTurn.only_shape
 #print axioms CommonTurn.native_word
+#check FixedPair.amplitude
+#check FixedPair.weight_law
+#check FixedPair.weights
+#check FixedPair.law
+#check FixedPair.ceiling
+#check FixedPair.optimal
+#check FixedPair.gap
+#print FixedPair.result
+#print FixedPair.separatedLimit
+#print axioms FixedPair.bell
+#print axioms FixedPair.example_family
 
 #check C19Bell.CornerPair.exchange
 #print axioms C19Bell.CornerPair.exchange
@@ -444,6 +455,17 @@ run_cmd do
     (``CommonTurn.native_word, [``CommonTurn.existing, ``CommonTurn.only_shape,
       ``CommonTurn.whole_word, ``CornerPair.amplitude, ``Arrival.invariant,
       ``Origin.verdict, ``OneWord.entries]),
+    (``FixedPair.weights, [``FixedPair.contraction, ``FixedPair.normalized,
+      ``OneWord.normalized, ``SingletLaw.complement, ``C19Born.Optics.overlap_angle]),
+    (``FixedPair.ceiling, [``FixedPair.axes, ``FixedPair.law, ``C19Born.Angles.axis_unit_of_input]),
+    (``FixedPair.optimal, [``FixedPair.correlation, ``SingletLaw.realize_axis,
+      ``input_unit, ``analyzer_unit, ``contrast_score]),
+    (``FixedPair.gap, [``memory_bound, ``Trial.separated, ``four_numbers, ``mismatch]),
+    (``FixedPair.bell, [``OneWord.one_history, ``Unequal.inputs, ``CommonTurn.native_word,
+      ``CommonTurn.whole_word, ``OneWord.nonproduct, ``FixedPair.weights,
+      ``FixedPair.ceiling, ``FixedPair.optimal, ``FixedPair.gap,
+      ``C19Born.gradient, ``LeanEinstein.v37_site_slope, ``step_local]),
+    (``FixedPair.example_family, [``FixedPair.bell, ``OneWord.example_pair]),
     (``Trial.ofRegions, [``axis_bound]),
     (``Trial.separated, [``trace_eq, ``layers, ``step_local, ``C19Born.free,
       ``C19Born.unique_step, ``C19Born.gradient, ``LeanEinstein.v37_site_slope,
@@ -467,4 +489,8 @@ run_cmd do
           if !seen.contains k then queue := k :: queue
     for dep in deps do
       unless seen.contains dep do throwError "{root} missing dependency {dep}"
+    if root == ``FixedPair.bell then
+      for banned in [``optical_score, ``contrast, ``SingletLaw.table_witness,
+          ``SingletLaw.correlation_law, ``SharedCorner.flow] do
+        if seen.contains banned then throwError "Fixed-word result reused {banned}"
     logInfo m!"Checked {deps.length} dependencies of {root}"

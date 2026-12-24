@@ -5,11 +5,11 @@ unchanged V3.7 equations on the C19 lattice.
 
 | Derivation | What Lean proves | Start with |
 |---|---|---|
-| [Bell–CHSH](#bell-comparison) | Two separated detectors obey the sharp bound **2** under the stated assumptions. A single analyzer comparing two preparations gives **2√2**. | [`C19Bell.comparison`](LeanBellDerivation.lean) |
+| [Bell–CHSH](#bell-comparison) | Local products under a common preparation obey the sharp bound **2**. One fixed cubical spin table has sharp CHSH magnitude **2√2** under joint spin projection. | [`C19Bell.FixedPair.bell`](LeanBellDerivation.lean) |
 | [Pauli exclusion algebra](#pauli-exclusion-algebra-from-cubical-dirac-modes) | Within one fixed positive-energy Dirac copy at one momentum, the pair operator vanishes for identical spins and is nonzero for opposite spins. | [`C19Bell.CornerPair.full_sector`](LeanBellDerivation/Exclusion/Pairs.lean) |
 
 The distinction between **what cancels** and **what a detector measures** matters
-in both proofs. The single-analyzer result does not demonstrate a Bell violation.
+in both proofs. The joint spin weights do not certify separate detector outcomes.
 A vanishing pair operator alone does not establish a physical limit of one
 electron per state.
 
@@ -181,7 +181,9 @@ No field update, force or new state variable was introduced.
 
 ## Spin-singlet angular law at a shared corner
 
-The two derivations meet in [SingletLaw.lean](LeanBellDerivation/SingletLaw.lean).
+This earlier comparison uses four distinct preparations in
+[SingletLaw.lean](LeanBellDerivation/SingletLaw.lean). The
+[fixed-pair theorem](#bell-comparison) below uses one preparation.
 For any two nonzero spinors and every positive time step, the normalized
 contrast of the shared-corner intensities is **E = −a·b = −cos θ**.
 Here θ is the angle between the spin axes. Aligned axes give −1, perpendicular
@@ -437,7 +439,47 @@ answers. No physical mechanism selecting the answers is assumed.
 
 ## Bell comparison
 
-**Separated records have a sharp CHSH bound of 2 under the assumptions below.** A different calculation with the V3.7 spin readout gives exactly 2√2. Changing the preparation sends a different pulse to the analyzer. That experiment has one readout per preparation and analyzer pair, so its four contrasts cannot serve as the joint records of two separated detectors.
+**The Bell–CHSH incompatibility is a mathematical result.**
+[`FixedPair.bell`](LeanBellDerivation.lean) compares the spin weights
+of one fixed corner record with every local product model satisfying
+the assumptions below. The weights have CHSH score −2√2 at the stated
+settings. Local models have absolute score at most 2. At least one
+correlation must differ by (√2 − 1)/2 ≈ 0.2071 or more.
+
+### Follow the proof
+
+The precise conclusion is `FixedPair.result`. The four spin settings
+are chosen before the native step or momenta. The source has two
+transverse modes with unequal shell energies and centered initialization.
+The four-component Dirac conditions hold at launch. Both fields then
+follow the free V3.7 equations. `FixedPair.example_family` supplies
+explicit momenta for every positive step.
+
+The eight-corner record W uses Ψ at the origin on layers 1 and 2.
+Its nonzero normalized coefficients T are fixed **once**, before
+reading any setting. [BellTable.lean](LeanBellDerivation/BellTable.lean)
+contracts T with two conjugated spin directions and squares the
+magnitude, dividing only by the sizes of the basis vectors. This is
+the joint spin readout used for the comparison. No event frequencies
+are postulated or derived. For d = a·b the four weights are
+
+| | b positive | b negative |
+|---|---:|---:|
+| a positive | (1 − d)/4 | (1 + d)/4 |
+| a negative | (1 + d)/4 | (1 − d)/4 |
+
+Lean proves nonnegativity, total 1, both marginal splits of 1/2 and
+correlation −d. [BellCeiling.lean](LeanBellDerivation/BellCeiling.lean)
+bounds the absolute score by 2√2 for **all** four directions in this
+spin family. Perpendicular inputs and their bisectors attain the bound.
+This is a sharp bound for this table family, with no claim about
+arbitrary quantum operators.
+
+The cube rotations fix the spin shape given the combined word.
+The choice of that word and the squared joint projection are explicit
+readout choices. V3.7 has not been shown to select them as the joint
+statistics of two local outcomes. The audit excludes the older optical
+and four-preparation score proofs from the new theorem's dependencies.
 
 ### What Lean checks
 
@@ -450,7 +492,8 @@ For a table E with two settings per side, use
 | 1 | [Local propagation](LeanBellDerivation/Cone.lean) | Agreement of both initial layers on the C19 paths to a detector forces agreement of its entire local history through layer n+1. |
 | 2 | [Separation](LeanBellDerivation/CHSH.lean) | Changing the distant setting outside those paths leaves the local record unchanged. A separation of more than n cells on one axis suffices when settings change only their own regions. |
 | 3 | [Correlations](LeanBellDerivation/CHSH.lean) | The product of two bounded records taken on the same trajectory gives `abs(S) ≤ 2` after any common finite weighted average. Constant positive records attain 2. |
-| 4 | [Optical contrast](LeanBellDerivation/Contrast.lean) and [comparison](LeanBellDerivation.lean) | Two preparations on perpendicular axes and analyzers on their bisectors give `S = 2√2` for the difference of the two reconstructed fractions. At least one entry differs from any admissible separated table by at least `(√2 − 1)/2 ≈ 0.2071`. |
+| 4 | [Spin coefficients](LeanBellDerivation/WordUniqueness.lean) and [weights](LeanBellDerivation/BellTable.lean) | The same nonzero word gives all settings and both balanced marginals. |
+| 5 | [Sharp spin bound](LeanBellDerivation/BellCeiling.lean) and [separation](LeanBellDerivation.lean) | The attainable magnitude 2√2 exceeds the local bound. The same table enters the quantitative gap theorem. |
 
 ### What goes into the bound
 
@@ -459,7 +502,7 @@ For a table E with two settings per side, use
 * A meter takes its own setting and every local sample through the deadline. Its real output lies in [−1,1]. Binary signs are included. A tie may count as zero. No trial is discarded or renormalized according to the selected settings.
 * The same averaging rule applies to all four choices. `native_bound` uses arbitrary nonnegative weights totaling one. `common_bound` permits any index type and any common constant-preserving, additive, monotone average on bounded real functions. These assumptions encode a common ensemble. The equations alone do not generate a sampling law. An individual finite estimate from four independently sampled subsets need not satisfy the population bound exactly.
 
-### Why the larger number appears
+### Separate control with one optical analyzer
 
 For each analyzer, the existing Born construction prepares phase references and measures face intensities after one update. The normalized difference is the dot product of the input and analyzer axes. Lean constructs two inputs and two fixed reference fields that work for **every positive time step**. This gives the table
 

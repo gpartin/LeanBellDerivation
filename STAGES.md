@@ -786,3 +786,53 @@ factor of two. No average is performed during native evolution.
   unconditional claim would require an independent argument that the
   relevant joint quantity factors through this word. No claim of
   physical entanglement or native selection is promoted.
+
+## v1.56.0 · Bell–CHSH from one fixed word
+
+Preflight on BellExclusionSource 78f5d3a96b645366a8750ba43cd1eebf1d119cc8.
+Use the v1.55.0 pins and LeanHeisenbergDerivation
+2a47943df4a08d96b7f576be3936fb00bf2bd116. Keep the infinite V3.7 C19
+action, both complex triples and both time layers, native units, no
+continuum approximation or detector simulation. Public Dirac, Heisenberg
+and Pauli snapshots differ. No dependency upgrade is part of this proof.
+
+1. Reuse OneWord.one_history, CommonTurn.native_word and the positive
+   shell at launch. Do not replace the launch by four SharedCorner flows.
+   The packet density and Noether counterexamples and FaceElectron
+   comparison prohibit treating arbitrary native densities as spin weights.
+2. Evaluate complex inner products on that same normalized coefficient
+   table for all settings. Use C19Born.Optics.overlap_angle and
+   SingletLaw.complement. Prove the total and both marginals without a
+   setting-dependent source or an assumption about trial frequencies.
+3. Derive a ceiling over arbitrary directions and exhibit attaining
+   settings via SingletLaw.realize_axis. Connect the actual table to
+   memory_bound and mismatch under the original Trial hypotheses.
+   Audit the local and joint branches separately and together.
+
+### v1.56.0 red-team findings
+
+| Review question | Finding and disposition |
+|---|---|
+| Does the source depend on settings? | High risk in the old comparison. SingletLaw used four different flows and optical_score changed the pulse. FixedPair.bell holds one Unequal.path and one word fixed. An audit guard forbids dependencies on those other experiments. |
+| Is the sign or magnitude a premise? | FixedPair.amplitude uses all four complex coefficients. Contraction gives the determinant. The algebra yields the sign, total, marginals and correlation. A sum of squares bounds all directions before evaluation of a maximizing set. |
+| Could the source condition be empty? | FixedPair.example_family proves a witness at every positive step. The shell test applies at launch. The source consists of extended modes. |
+| Does the local bound assume its conclusion? | The two initial layers must agree throughout the remote past in Trial. Local propagation then gives equality of local traces. Four bounded numbers and a common average give the bound. The average and setting assumptions are explicit. |
+| Is the spin readout an extra law? | No change to V3.7. Use of the two-time corner word, the spin basis, and the squared magnitude as the weight define the observable. The comparison does not derive a unique outcome rule. |
+
+**Scope audit of a stronger dynamical claim**
+
+- **Issue** — A claim of a separated Bell violation from native evolution
+  alone exceeds the theorem.
+- **Why it matters** — Two local products and a joint squared amplitude
+  describe different mathematical operations.
+- **Symptoms** — FixedPair.gap bounds the mismatch from below by
+  (√2 − 1)/2 in some setting for every allowed local model.
+- **Expected symptoms** — An identification would give equality for all
+  four settings on the same ensemble.
+- **Root cause** — Local records factor by setting for each preparation.
+  The joint contraction sums amplitudes before squaring. The native step
+  supplies no identification of these operations in the proof.
+- **Corrective action** — Report the Bell incompatibility and its
+  assumptions. Any stronger identification must specify which local
+  premise is relaxed and derive the replacement independently. Retain
+  all earlier controls. No action change or physical promotion.
