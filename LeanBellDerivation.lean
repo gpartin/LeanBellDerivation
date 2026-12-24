@@ -1,5 +1,6 @@
 import LeanBellDerivation.Contrast
 import LeanBellDerivation.Exclusion.Pairs
+import LeanBellDerivation.SingletLaw
 
 /-! The optical comparison and the Bell obstruction on the same V3.7 equations.
 Only the latter uses two local records in each trial. -/
@@ -115,4 +116,34 @@ theorem comparison (h : ℝ) (hh : 0 < h) (μ : Average Ω)
   have e := data h hh
   exact ⟨e.1, e.2, mismatch (contrast h v p) E e.2 bound⟩
 
+namespace SingletLaw
+
+/-- Fix both pairs of spinors before choosing the step, the separated
+detectors, their histories or their common preparation average. At least
+one of the four settings must miss the shared-corner contrast. -/
+theorem separated_gap :
+    ∃ u v : Bool → UniformCell2,
+      (∀ a, u a ≠ 0 ∧ axis (u a) = inputAxis a) ∧
+      (∀ b, v b ≠ 0 ∧ axis (v b) = analyzerAxis b) ∧
+      ∀ h : ℝ, 0 < h → (∀ a b, runs h (u a) (v b)) ∧
+        score (table h u v) = -(2 * Real.sqrt 2) ∧
+        ∀ {Ω : Type} {n : ℕ} {A B : Set Site} (t : Ω → Trial n A B)
+          (L : Meter n A) (R : Meter n B) (μ : Average Ω),
+          ∃ a b, (Real.sqrt 2 - 1)/2 ≤
+            |table h u v a b - μ.eval (fun i => product h (t i) L R a b)| := by
+  obtain ⟨u,v,hu,hv,data⟩ := table_witness
+  refine ⟨u,v,hu,hv,?_⟩
+  intro h hh
+  obtain ⟨live,sc⟩ := data h hh
+  refine ⟨live,sc,?_⟩
+  intro Ω n A B t L R μ
+  let E := fun a b => μ.eval (fun i => product h (t i) L R a b)
+  have bound : |score E| ≤ 2 := common_bound h t L R μ
+  obtain ⟨a,b,gap⟩ := mismatch (fun a b => -table h u v a b) (fun a b => -E a b)
+    (by rw [score_neg, sc, neg_neg]) (by rw [score_neg, abs_neg]; exact bound)
+  rw [show -table h u v a b - -E a b = -(table h u v a b - E a b) by ring,
+    abs_neg] at gap
+  exact ⟨a,b,gap⟩
+
+end SingletLaw
 end C19Bell

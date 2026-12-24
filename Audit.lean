@@ -11,6 +11,18 @@ open Lean Elab Command C19Bell
 #print axioms native_bound
 #print axioms comparison
 
+#check SharedCorner.recorded
+#check SharedCorner.substrate
+#check C19Born.Optics.overlap_angle
+#check SingletLaw.partition
+#check SingletLaw.correlation_law
+#check SingletLaw.joint_readout
+#check SingletLaw.all_angles
+#check SingletLaw.separated_gap
+#print axioms SingletLaw.joint_readout
+#print axioms SingletLaw.all_angles
+#print axioms SingletLaw.separated_gap
+
 #check C19Bell.CornerPair.exchange
 #print axioms C19Bell.CornerPair.exchange
 #check C19Bell.CornerPair.bonds
@@ -178,6 +190,13 @@ run_cmd do
       ``SharedCorner.record_partner_ne_zero, ``SharedCorner.arrives, ``SharedCorner.record_swap]),
     (``DirectExclusion.same_total, [``SpinDimension.mode, ``SpinTest.other_axis]),
     (``DirectExclusion.same_decision, [``DirectExclusion.same_total, ``C19Born.free]),
+    (``SingletLaw.correlation_law, [``SharedCorner.recorded, ``SpinTest.other_axis,
+      ``C19Born.Optics.overlap_angle, ``SingletLaw.partition]),
+    (``SingletLaw.joint_readout, [``SharedCorner.substrate, ``SingletLaw.correlation_law]),
+    (``SingletLaw.all_angles, [``C19Born.Angles.realize, ``C19Born.Angles.unique_axis,
+      ``SharedCorner.live, ``SingletLaw.correlation_law]),
+    (``SingletLaw.separated_gap, [``SingletLaw.table_witness, ``SingletLaw.correlation_law,
+      ``SharedCorner.live, ``contrast_score, ``common_bound, ``Trial.separated, ``mismatch]),
     (``Trial.ofRegions, [``axis_bound]),
     (``Trial.separated, [``trace_eq, ``layers, ``step_local, ``C19Born.free,
       ``C19Born.unique_step, ``C19Born.gradient, ``LeanEinstein.v37_site_slope,

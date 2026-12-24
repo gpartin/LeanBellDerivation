@@ -101,3 +101,58 @@ The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 All original public names remain available, including the original rotation
 and determinant interfaces. C19Workspace's local reference search found no
 external direct users of the two headline CornerPair theorems in its index.
+
+## v1.44.0 · Shared-corner spin correlation
+
+Discovery and reuse before implementation on 39e246bafa7ef979f1dcf6d8280a97fdf894679b
+
+- Reuse SharedCorner.live, recorded and substrate, SpinTest.other_axis,
+  contrast_score, common_bound and mismatch. No change to the V3.7 equations.
+- Reuse Optics.overlap_angle and Angles.realize, unique_axis and axis_unit_of_input
+  from LeanBornRuleDerivation at c930649f21c6e2b3b2f2c90aeff3a74fea681242.
+  Retain the C19Core pin 256162ba4119650411258c4776638458ad21a481,
+  LeanPauliDerivation 4d6ca526f85882fa2899958dbd1c8ad18bd9f071 and
+  LeanDiracDerivation 3dea633b9ffa47e35a7635211b951ea493977ada.
+- The local NeighborPair.lean experiment (blob 264035fafe15211c9a8332e0ca534c316eab891b)
+  supplies the two-component complement identity. Recheck that identity here.
+  Its path coefficient differs. Use only the published shared-corner path.
+
+1. On the infinite C19 lattice in lattice units retain both complex triples,
+   the two original tips, previous quarter phases and any positive step h.
+   Compute the squared memory record and its complementary substrate reading.
+2. Form the signed contrast of the four spin preparations divided by total
+   intensity. Prove positivity of the total and derive its angular dependence.
+   The contrast is a readout convention. No random outcomes are assumed.
+3. Compare the resulting table with bounded separated detector products
+   under one common preparation average. Quantify any unavoidable discrepancy.
+
+### What the shared corner establishes
+
+`SingletLaw.correlation_law` gives the negative dot product for all nonzero
+spinor inputs. `all_angles` constructs inputs for every real angle. The
+common factor in the four intensities is (128 h⁶)² times both spinor
+squared norms. Their sum equals twice this factor. The transfer gain of
+the χ difference is 128 h⁶/19, explaining the factor 19² in
+`joint_readout`. The Ψ contrast needs no χ calibration. The second
+readout needs the one-input control as well as the shared run.
+
+### Separated detector result
+
+**Issue** — Can separated records give this exact angular curve?
+
+**Why it matters** — The spin-singlet prediction concerns products of
+two outcomes recorded in the same trial.
+
+**Symptoms** — `SingletLaw.separated_gap` proves a discrepancy of at least
+(√2 − 1)/2 at one or more of four settings, for any allowed detector pair.
+
+**Expected symptoms** — Equality at all four settings requires a score of −2√2.
+
+**Root cause** — Both inputs reach the common corner. For separated
+detectors with each remote setting outside the local causal past, the
+two local records factor by setting for each fixed preparation. A common
+average over those preparations bounds the score magnitude by 2.
+
+**Corrective action** — Keep the scope at intensity contrast. A proposed
+separated mechanism must identify a failed premise of the bound using
+the same trials and show how that change follows from the native setup.

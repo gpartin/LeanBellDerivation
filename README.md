@@ -44,6 +44,33 @@ reviewed port. The standalone audit checks all eight accepted statements directl
 See [STAGES.md](STAGES.md) for the derivation and [the notices](THIRD_PARTY_NOTICES.md)
 for source attribution, the original MIT license and the Apache-2.0 backport.
 
+## Spin-singlet angular law at a shared corner
+
+The two derivations meet in [SingletLaw.lean](LeanBellDerivation/SingletLaw.lean).
+For any two nonzero spinors and every positive time step, the normalized
+contrast of the shared-corner intensities is **E = −a·b = −cos θ**.
+Here θ is the angle between the spin axes. Aligned axes give −1, perpendicular
+axes give 0 and opposite axes give +1.
+
+For each axis choose the spinor and its existing opposite partner. Run the
+four input pairs separately. Each intensity is the squared magnitude of the
+same two-layer Ψ record at the common corner. Give equal signs a plus and
+opposite signs a minus, then divide the signed sum by the total. Lean proves
+the total is positive and the time step and both input strengths cancel.
+This definition uses no angle, probability assignment or fitted parameter.
+
+There is a second way to read the same contrast. The χ change against the
+one-input control has a transfer coefficient 1/19 as large as the Ψ
+coefficient. Converting the two amplitudes to the same units before squaring
+gives exactly the complementary intensity. See `SingletLaw.joint_readout`.
+
+**Separated detectors.** A common corner receives both inputs. The four
+preparations give a CHSH score of −2√2. By [`SingletLaw.separated_gap`](LeanBellDerivation.lean),
+bounded local detector products with a common preparation average and no
+remote setting in either detector's causal past must miss at least one of
+these four correlations by **(√2 − 1)/2 ≈ 0.2071** or more. The intensity
+calculation gives no rule for producing two separate binary outcomes.
+
 ## Bell comparison
 
 **Separated records have a sharp CHSH bound of 2 under the assumptions below.** A different calculation with the V3.7 spin readout gives exactly 2√2. Changing the preparation sends a different pulse to the analyzer. That experiment has one readout per preparation and analyzer pair, so its four contrasts cannot serve as the joint records of two separated detectors.
