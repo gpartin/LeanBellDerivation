@@ -28,3 +28,27 @@ All four proof stages compile. The separated-record target is ruled out under th
 **Root cause** — The two-layer C19 update keeps a remote setting outside each detector's history for the specified interval. For each shared preparation, all four comparisons therefore use the same two possible bounded readings per side. Their CHSH combination cannot exceed 2 in magnitude. The optical experiment instead changes the incident pulse reaching the analyzer.
 
 **Corrective action** — For any proposed counterexample, trace the setting changes back through both initial layers and check the common weights and the inclusion of every trial. Report precisely which premise changes before interpreting a larger score. Keep V3.7 unchanged.
+
+## v1.42.0 · Pauli exclusion algebra from cubical Dirac modes
+
+Discovery on BellSpinLocal at 6290139ffd2716b16d962a4bba634aa7c4e5683b
+included the working tree, local preflight and refreshed public search.
+Reuse SpinDimension.characterize (48a5eb26132bc928a57cff05e853821db8d89923),
+Whole.nonzero (9ffeea78ee7fb81e7910e7ce66dcb4969cdefca6),
+CornerPair.dirac_iff and verdict (45ffbf644a95aa53b449ca314700bca4c7bc6aee),
+NativePair.labels (ed247c8144e19c03ed7e51cdaf52aa31b4aed1aa) and keep
+DirectExclusion.native_zero (aad5a5d727b3ddc80192ed1ff75dea628ebd1382).
+Apply these together to arbitrary positive shell words of one momentum and
+one copy, then test whether a readout of the summed free history alone can
+recover the ordered pair operator. Keep the ordered two-path control distinct.
+The project pins C19Core 256162ba4119650411258c4776638458ad21a481
+and Born c930649f21c6e2b3b2f2c90aeff3a74fea681242. V3.7, natural units,
+complex triples, two layers, unrestricted C19 neighbors, arbitrary real time
+step for the algebra. No dynamical occupation hypothesis or continuum limit.
+
+The release groups these proofs into eight modules under LeanBellDerivation.Exclusion.
+Directions and Modes establish signed incidence and the positive sector.
+Addition and Propagation treat summed data and free evolution.
+Paths and Record evaluate two ordered launches.
+Comparison and Pairs prove the classification and the limits of summed inputs.
+Run python verify.py to build the source and check dependencies and axioms.

@@ -1,5 +1,20 @@
 # LeanBellDerivation
 
+## Pauli exclusion algebra from cubical Dirac modes
+
+Import `LeanBellDerivation.Exclusion.Pairs`. At fixed momentum in either positive-energy Dirac copy,
+`C19Bell.CornerPair.full_sector` characterizes when two weighted cubical raises compose to zero.
+For a nonzero first state this happens exactly when the second belongs to its complex span.
+Opposite spins give a nonzero operator. The exchange sign follows from signed cubical incidence.
+
+An ordered two-path preparation recovers one determinant component from two consecutive V3.7 field
+layers. The matter response can remain nonzero when that record vanishes.
+`C19Bell.CornerPair.no_sum_decision` proves that the history prepared from the sum alone
+cannot classify all equal-strength pairs. These results do not establish a physical occupation
+limit under free evolution. See STAGES.md for the proof order. The source is MIT licensed.
+
+## Bell comparison
+
 **Separated records have a sharp CHSH bound of 2 under the assumptions below.** A different calculation with the V3.7 spin readout gives exactly 2√2. Changing the preparation sends a different pulse to the analyzer. That experiment has one readout per preparation and analyzer pair, so its four contrasts cannot serve as the joint records of two separated detectors.
 
 ## What Lean checks
