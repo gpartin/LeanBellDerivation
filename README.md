@@ -122,6 +122,38 @@ distribution of the relevant source variables across setting pairs
 requires a separate justification. This calculation predicts no new
 Bell score.
 
+### Counting repeated choices in one free history
+
+[`TrialRates.lean`](LeanBellDerivation/TrialRates.lean) reads the same three
+records in consecutive windows of one uninterrupted trajectory. Each window
+counts once. The windows overlap and need no independence assumption.
+The score requires observations of **all four** setting pairs.
+
+* **Can both settings keep appearing?** The present selector tests exact
+  zero versus nonzero. [`Repeated.lean`](LeanBellDerivation/Repeated.lean)
+  proves that along a specific interpolation from any initial pair to a
+  uniform pair, all but countably many interpolation parameters produce
+  only the pair (true, true) forever. This includes arbitrarily small
+  positive parameters. Such runs have no four-setting score. This is a
+  sensitivity result along that line, with no probability distribution
+  or finite-energy restriction on the infinite lattice.
+* **What if all four occur?** Suppose each detector uses its own setting
+  and the shared source bit, with any fixed response in [−1,1]. Reaching
+  a score magnitude of 2√2 requires the frequency of source bit 1 to vary
+  by at least √2 − 1 (41.42 percentage points) across the four setting pairs.
+  This condition alone is insufficient.
+* **Can the frequencies give the full singlet law?** No for those responses.
+  If the absolute local means in each pair are at most δ, the score
+  magnitude is at most 2 + 8δ. For binary ±1 readings, reaching 2√2 requires
+  at least one detector in one pair to depart from 50/50 by at least
+  (√2 − 1)/8, about 5.18 percentage points. Even if balance holds only
+  in the limit, the score cannot converge to 2√2.
+
+The last bound holds for any sequence of source and setting bits. It leaves
+open richer shared Ψ–χ information, detector memory beyond those bits,
+and the frequencies of specially prepared trajectories. No observed
+frequency or new probability law was used.
+
 ## Bell comparison
 
 **Separated records have a sharp CHSH bound of 2 under the assumptions below.** A different calculation with the V3.7 spin readout gives exactly 2√2. Changing the preparation sends a different pulse to the analyzer. That experiment has one readout per preparation and analyzer pair, so its four contrasts cannot serve as the joint records of two separated detectors.

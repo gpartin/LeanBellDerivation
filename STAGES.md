@@ -257,3 +257,66 @@ setting-conditioned source frequencies from an independently specified
 preparation process. Compare the relevant shared variables across all
 four settings. The illustrative parity counts cannot serve as evidence
 for a physical mechanism or a singlet correlation.
+
+## v1.47.0 · Repeated settings and preparation frequencies
+
+Local and public preflight at 5e4c9a204aed896767185081557976aeaadbe896.
+Retain the infinite C19 lattice and V3.7 action, two time layers,
+complex triples and lattice units from v1.46.0. Use arbitrary positive
+step size. No resets or sampling weights in the evolution.
+
+- Reuse InternalChoice.bit, source, settings and four_choices. The two
+  samples in distinction compare different ensembles. C19Born.no_universal_half
+  at c930649f21c6e2b3b2f2c90aeff3a74fea681242 varies fresh launches. Here
+  all times must belong to one C19Born.run from C19Core
+  256162ba4119650411258c4776638458ad21a481.
+- Check whether the selector is robust to initial data by interpolating
+  both layers to a spatially uniform nonzero matter preparation. Prove the
+  time dependence of its determinant and polynomial dependence on initial
+  interpolation. Use Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  polynomial root finiteness to treat the entire infinite time series.
+- Apply four_numbers to the common share of the two source classes across
+  the four settings. Derive a necessary frequency contrast for the Bell
+  target for fixed local responses to that bit. Do not infer sufficiency.
+
+### Single-history result
+
+**Issue** — Can the existing exact-zero selector and binary source alone
+supply the singlet correlations by changing the preparation frequencies?
+
+**Why it matters** — The earlier finite samples demonstrated freedom to
+reweight solutions. They gave no mechanism for repeated measurements.
+
+**Symptoms** — Along the tested line the parameters allowing all four
+settings form a countable set. Whenever all settings do occur, the score
+magnitude is at most 2 + 2(hi − lo) for source frequencies in [lo,hi].
+It is also at most 2 + 8δ when all setting-conditioned local means are
+bounded in magnitude by δ. The second bound survives arbitrary changes
+of preparation frequency, including a sequence without limiting frequencies.
+
+**Expected symptoms** — All four pairs must occur. Singlet outcomes have
+zero local means within each pair and a score of magnitude 2√2 on the
+chosen axes.
+
+**Root cause** — The selector is discontinuous. Each determinant depends
+polynomially on a real change of both initial layers. At the uniform
+endpoint the matter inputs are the first two unit vectors and χ starts
+axial at 19 on both layers. The determinant stays one because the spatial
+differences vanish and the onsite push is parallel to the current vector.
+Each site and time therefore has only finitely many zero parameters.
+The countable union over all sites and times gives the coverage result.
+The uniform endpoint is a mathematical witness, never an assigned
+preparation frequency. No stability or total-energy claim follows.
+
+Separately, for a binary common source s the product
+(L(s,a) − L(false,a))(R(s,b) − R(true,b)) vanishes on every trial.
+Averaging this identity within each setting pair leaves a factored
+correlation when both local means vanish. The bound then follows from
+four_numbers. This argument does not require the interpolation.
+
+**Corrective action** — Keep the one-bit frequency route closed for the
+full singlet target. A different proposal must identify which additional
+local records are available to each detector, justify its setting readout
+from the existing fields and test four-setting coverage and both local
+means alongside the score. The exact unperturbed long-run counts of
+the eight initial examples are not inferred by the sensitivity argument.

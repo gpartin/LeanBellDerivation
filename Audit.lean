@@ -43,6 +43,17 @@ open Lean Elab Command C19Bell
 #print axioms InternalChoice.four_choices
 #print axioms InternalChoice.distinction
 
+#check Repeated.flat_memory
+#check Repeated.exceptional_coverage
+#check Repeated.no_open_selection
+#check Repeated.required_spread
+#check Repeated.required_bias
+#check Repeated.singlet_excluded
+#check Repeated.original_runs
+#print axioms Repeated.exceptional_coverage
+#print axioms Repeated.no_open_selection
+#print axioms Repeated.original_runs
+
 #check C19Bell.CornerPair.exchange
 #print axioms C19Bell.CornerPair.exchange
 #check C19Bell.CornerPair.bonds
@@ -230,6 +241,15 @@ run_cmd do
     (``InternalChoice.distinction, [``InternalChoice.global_dependence,
       ``InternalChoice.four_choices, ``InternalChoice.same_marginals, ``InternalChoice.joint_rates,
       ``InternalChoice.independent_sample, ``InternalChoice.dependent_sample]),
+    (``Repeated.exceptional_coverage, [``Repeated.run_poly, ``Repeated.forces,
+      ``Repeated.flat_memory, ``Whole.translated, ``Polynomial.finite_setOfPred_isRoot,
+      ``Repeated.locked, ``Repeated.missing]),
+    (``Repeated.no_open_selection, [``Repeated.avoid, ``Repeated.countable_exceptions,
+      ``Repeated.locked, ``C19Born.free, ``C19Born.gradient]),
+    (``Repeated.required_spread, [``Repeated.split, ``Repeated.output_score, ``four_numbers]),
+    (``Repeated.required_bias, [``Repeated.binary_identity, ``four_numbers]),
+    (``Repeated.original_runs, [``Repeated.limit_bound, ``Repeated.bias_bound,
+      ``Repeated.binary_identity, ``InternalChoice.four_choices, ``C19Born.gradient, ``above_two]),
     (``Trial.ofRegions, [``axis_bound]),
     (``Trial.separated, [``trace_eq, ``layers, ``step_local, ``C19Born.free,
       ``C19Born.unique_step, ``C19Born.gradient, ``LeanEinstein.v37_site_slope,
