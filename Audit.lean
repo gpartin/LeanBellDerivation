@@ -11,6 +11,168 @@ open Lean Elab Command C19Bell
 #print axioms native_bound
 #print axioms comparison
 
+#check SharedCorner.recorded
+#check SharedCorner.substrate
+#check C19Born.Optics.overlap_angle
+#check SingletLaw.partition
+#check SingletLaw.correlation_law
+#check SingletLaw.joint_readout
+#check SingletLaw.all_angles
+#check SingletLaw.separated_gap
+#print axioms SingletLaw.joint_readout
+#print axioms SingletLaw.all_angles
+#print axioms SingletLaw.separated_gap
+
+#check C19Born.unique_run
+#check SharedMemory.reverse_step
+#check SharedMemory.reverse_run
+#check SharedMemory.recover_corner
+#check SharedMemory.recover_local
+#check SharedMemory.angle_gap
+#check SharedMemory.after_corner
+#print axioms SharedMemory.recover_local
+#print axioms SharedMemory.after_corner
+
+#check Whole.translated
+#check SharedCorner.controls
+#check InternalChoice.global_dependence
+#check InternalChoice.four_choices
+#check InternalChoice.same_marginals
+#check InternalChoice.joint_rates
+#check InternalChoice.distinction
+#print axioms InternalChoice.four_choices
+#print axioms InternalChoice.distinction
+
+#check Repeated.flat_memory
+#check Repeated.exceptional_coverage
+#check Repeated.no_open_selection
+#check Repeated.required_spread
+#check Repeated.required_bias
+#check Repeated.singlet_excluded
+#check Repeated.original_runs
+#print axioms Repeated.exceptional_coverage
+#print axioms Repeated.no_open_selection
+#print axioms Repeated.original_runs
+#check CornerPair.exchange
+#check FullRecord.lab_window
+#check FullRecord.balanced
+#check FullRecord.long_run
+#check FullRecord.prefix_local
+#check FullRecord.required_change
+#check FullRecord.sampling_gap
+#check FullRecord.exceptional_success
+#check FullRecord.unstable_success
+#check SingletCoefficients.singlet
+#check SingletCoefficients.not_product
+#check SingletCoefficients.axis_weights
+#print axioms FullRecord.balanced
+#print axioms FullRecord.long_run
+#print axioms FullRecord.sampling_gap
+#print axioms FullRecord.exceptional_success
+#print axioms SingletCoefficients.not_product
+#print axioms SingletCoefficients.axis_weights
+#check Opposite.reflected
+#check Opposite.twin
+#check Side.both
+#check Side.substrate
+#check Outgoing.three_records
+#check Outgoing.physical_dials
+#check Outgoing.separated
+#check Outgoing.same_preparations
+#check Outgoing.joint_test
+#print axioms Side.substrate
+#print axioms Outgoing.joint_test
+#print axioms Outgoing.separated
+#check SharedMemory.recover_local
+#check Front.leading
+#check Front.lab_leading
+#check Readback.earlier
+#check Readback.received
+#check Readback.recover
+#check Readback.distinguish
+#check Readback.timing
+#check Readback.local_test
+#print axioms Readback.earlier
+#print axioms Readback.distinguish
+#print axioms Readback.timing
+#print axioms Readback.local_test
+#check Point.first
+#check Point.no_early
+#check Point.dial_only
+#check Point.identifies
+#check Point.Turn.tie
+#check Point.simultaneous
+#print axioms Point.three_signs
+#print axioms Point.Turn.station_alternatives
+#print axioms Point.simultaneous
+#check LeanDirac.c19_complex_difference_is_transport_symbol
+#check LeanDirac.cubic_character_neighbor
+#check LeanDirac.periodic_quantized_add_char_bijective
+#check C19Pauli.native_power
+#check SpinDimension.characterize
+#check Crossing.complete_inputs
+#check Crossing.response
+#check Crossing.no_ordered_area
+#check Crossing.across_sites
+#check Crossing.not_two_local_words
+#check PacketPair.two_profiles
+#check PacketPair.action_plane
+#check PacketPair.separated
+#print axioms Crossing.complete_inputs
+#print axioms Crossing.no_ordered_area
+#print axioms Crossing.not_two_local_words
+#print axioms PacketPair.two_profiles
+#print axioms PacketPair.separated
+#check LeanDirac.cubicalBoundaryAxis
+#check Bits.relations
+#check CornerPair.native_memory
+#check OneWord.entries
+#check OneWord.sector_pair
+#check OneWord.equal_energy_control
+#check Unequal.inputs
+#check Unequal.extra
+#check OneWord.example_pair
+#check OneWord.one_history
+#check OneWord.control
+#print axioms OneWord.sector_pair
+#print axioms OneWord.one_history
+#print axioms OneWord.control
+#check Origin.before
+#check Origin.trace
+#check Origin.change_iff
+#check Origin.switch_on
+#check Origin.equal_size
+#check Origin.spatial
+#check Origin.any_layers
+#check Origin.interaction_only
+#print axioms Origin.balance
+#print axioms Origin.verdict
+#print axioms Origin.trace
+#check CommonTurn.both
+#check CommonTurn.half
+#check CommonTurn.quarters
+#check CommonTurn.fixed_iff
+#check CommonTurn.classify
+#check CommonTurn.from_geometry
+#check CommonTurn.on_word
+#print axioms CommonTurn.invariant_iff
+#print axioms CommonTurn.unique_project
+#print axioms CommonTurn.selection
+#check CommonTurn.existing
+#check CommonTurn.only_shape
+#print axioms CommonTurn.native_word
+#check FixedPair.amplitude
+#check FixedPair.weight_law
+#check FixedPair.weights
+#check FixedPair.law
+#check FixedPair.ceiling
+#check FixedPair.optimal
+#check FixedPair.gap
+#print FixedPair.result
+#print FixedPair.separatedLimit
+#print axioms FixedPair.bell
+#print axioms FixedPair.example_family
+
 #check C19Bell.CornerPair.exchange
 #print axioms C19Bell.CornerPair.exchange
 #check C19Bell.CornerPair.bonds
@@ -178,6 +340,132 @@ run_cmd do
       ``SharedCorner.record_partner_ne_zero, ``SharedCorner.arrives, ``SharedCorner.record_swap]),
     (``DirectExclusion.same_total, [``SpinDimension.mode, ``SpinTest.other_axis]),
     (``DirectExclusion.same_decision, [``DirectExclusion.same_total, ``C19Born.free]),
+    (``SingletLaw.correlation_law, [``SharedCorner.recorded, ``SpinTest.other_axis,
+      ``C19Born.Optics.overlap_angle, ``SingletLaw.partition]),
+    (``SingletLaw.joint_readout, [``SharedCorner.substrate, ``SingletLaw.correlation_law]),
+    (``SingletLaw.all_angles, [``C19Born.Angles.realize, ``C19Born.Angles.unique_axis,
+      ``SharedCorner.live, ``SingletLaw.correlation_law]),
+    (``SingletLaw.separated_gap, [``SingletLaw.table_witness, ``SingletLaw.correlation_law,
+      ``SharedCorner.live, ``contrast_score, ``common_bound, ``Trial.separated, ``mismatch]),
+    (``SharedMemory.recover_local, [``layers, ``step_local]),
+    (``SharedMemory.recover_corner, [``SharedCorner.live, ``SharedCorner.recorded,
+      ``SharedMemory.reverse_step, ``C19Born.unique_step, ``C19Born.next_step]),
+    (``SharedMemory.angle_gap, [``memory_bound, ``Trial.separated, ``four_numbers,
+      ``mismatch, ``contrast_score]),
+    (``SharedMemory.after_corner, [``SharedMemory.recover_corner,
+      ``SharedMemory.same_history, ``SharedMemory.angle_gap, ``C19Born.unique_run]),
+    (``InternalChoice.global_dependence, [``SharedMemory.resume, ``C19Born.unique_run]),
+    (``InternalChoice.four_choices, [``InternalChoice.three_traces, ``SharedCorner.controls,
+      ``SharedMemory.reverse_step, ``Whole.translated, ``trace_eq, ``axis_bound, ``C19Born.gradient]),
+    (``InternalChoice.distinction, [``InternalChoice.global_dependence,
+      ``InternalChoice.four_choices, ``InternalChoice.same_marginals, ``InternalChoice.joint_rates,
+      ``InternalChoice.independent_sample, ``InternalChoice.dependent_sample]),
+    (``Repeated.exceptional_coverage, [``Repeated.run_poly, ``Repeated.forces,
+      ``Repeated.flat_memory, ``Whole.translated, ``Polynomial.finite_setOfPred_isRoot,
+      ``Repeated.locked, ``Repeated.missing]),
+    (``Repeated.no_open_selection, [``Repeated.avoid, ``Repeated.countable_exceptions,
+      ``Repeated.locked, ``C19Born.free, ``C19Born.gradient]),
+    (``Repeated.required_spread, [``Repeated.split, ``Repeated.output_score, ``four_numbers]),
+    (``Repeated.required_bias, [``Repeated.binary_identity, ``four_numbers]),
+    (``Repeated.original_runs, [``Repeated.limit_bound, ``Repeated.bias_bound,
+      ``Repeated.binary_identity, ``InternalChoice.four_choices, ``C19Born.gradient, ``above_two]),
+    (``FullRecord.balanced, [``FullRecord.vanishes, ``FullRecord.left_trace,
+      ``FullRecord.right_trace, ``trace_eq, ``InternalChoice.four_choices,
+      ``C19Born.gradient, ``four_numbers]),
+    (``FullRecord.long_run, [``FullRecord.local_bound, ``above_two]),
+    (``FullRecord.prefix_local, [``trace_eq, ``step_local]),
+    (``FullRecord.sampling_gap, [``FullRecord.pooled_bound, ``four_numbers,
+      ``FullRecord.observed_replay]),
+    (``FullRecord.exceptional_success, [``Repeated.exceptional_coverage, ``Repeated.run_poly]),
+    (``SingletCoefficients.not_product, [``SingletCoefficients.singlet,
+      ``SingletCoefficients.flip, ``CornerPair.exchange, ``CornerPair.live_record,
+      ``CornerPair.native_memory, ``SharedCorner.recorded]),
+    (``SingletCoefficients.axis_weights, [``SingletLaw.partition, ``SingletLaw.channels,
+      ``SingletLaw.intensity_law, ``SharedCorner.recorded]),
+    (``Opposite.twin, [``Opposite.reflected, ``C19Born.next]),
+    (``Side.both, [``Side.recorded, ``Side.relay, ``Opposite.twin,
+      ``SharedCorner.recorded, ``Arrival.locked]),
+    (``Side.substrate, [``Side.relay, ``C19Born.gradC, ``SharedCorner.live]),
+    (``Outgoing.physical_dials, [``InternalChoice.signal_bit, ``trace_eq, ``Whole.translated]),
+    (``Outgoing.separated, [``Outgoing.overlap_bound, ``Outgoing.physical_dials,
+      ``trial_bound, ``Trial.separated]),
+    (``Outgoing.joint_test, [``Outgoing.three_records, ``Side.both, ``SharedMemory.reverse_run,
+      ``Outgoing.physical_dials, ``memory_bound, ``Trial.separated, ``axis_bound,
+      ``step_local, ``C19Born.gradient, ``four_numbers]),
+    (``Front.leading, [``Front.advance_edge, ``Front.off_ray, ``Front.untouched,
+      ``C19Born.gradP, ``C19Born.gradC, ``C19Born.gradient]),
+    (``Front.lab_leading, [``Front.leading, ``InternalChoice.delayed, ``Outgoing.local_live,
+      ``layers, ``step_local]),
+    (``Readback.earlier, [``trace_eq, ``axis_bound]),
+    (``Readback.distinguish, [``Readback.received, ``SingletCoefficients.flip,
+      ``SharedCorner.record_partner_ne_zero]),
+    (``Readback.timing, [``axis_bound]),
+    (``Readback.local_test, [``Readback.recover, ``Readback.received, ``Front.lab_leading,
+      ``SharedCorner.substrate, ``Outgoing.three_records, ``Outgoing.joint_test,
+      ``Outgoing.physical_dials, ``Trial.separated, ``four_numbers]),
+    (``Point.three_signs, [``Point.identifies, ``Point.collisions, ``Point.first,
+      ``Point.station_pos, ``Repeated.run_poly, ``SharedCorner.record_partner_ne_zero]),
+    (``Point.no_early, [``Readback.earlier, ``axis_bound]),
+    (``Point.dial_only, [``Outgoing.physical_dials]),
+    (``Point.Turn.station_alternatives, [``Point.Turn.tie, ``Point.Turn.strength,
+      ``Point.Turn.continuous_history, ``Point.Turn.run_path, ``C19Born.gradC, ``C19Born.gradP]),
+    (``Point.simultaneous, [``Point.three_signs, ``Point.both_live, ``Point.both_off,
+      ``Point.first, ``Whole.translated, ``Repeated.run_poly]),
+    (``Crossing.complete_inputs, [``Crossing.launch_phase, ``Crossing.centered,
+      ``SpinDimension.complete, ``SpinDimension.characterize, ``Whole.nonzero]),
+    (``Crossing.response, [``LeanDirac.c19_transport_symbol_nonnegative]),
+    (``Crossing.no_ordered_area, [``Crossing.common, ``Crossing.update,
+      ``Crossing.matter, ``Crossing.substrate, ``Crossing.even_symbol,
+      ``LeanDirac.c19_complex_difference_is_transport_symbol, ``C19Born.next_step]),
+    (``Crossing.across_sites, [``Crossing.common, ``Crossing.update]),
+    (``Crossing.not_two_local_words, [``Crossing.one_each, ``Crossing.two_required,
+      ``SpinDimension.mode_injective]),
+    (``PacketPair.action_plane, [``Arrival.invariant, ``Arrival.plane]),
+    (``PacketPair.two_profiles, [``PacketPair.synthesize, ``PacketPair.together,
+      ``PacketPair.release, ``C19Pauli.charge_pos]),
+    (``PacketPair.complete, [``C19Pauli.native_power, ``SpinDimension.characterize]),
+    (``PacketPair.separated, [``PacketPair.complete, ``PacketPair.release,
+      ``SharedMemory.same_history, ``SharedMemory.angle_gap]),
+    (``OneWord.entries, [``Bits.relations, ``LeanDirac.cubicalBoundaryAxis]),
+    (``OneWord.sector_pair, [``CornerPair.full_sector, ``OneWord.nonproduct]),
+    (``OneWord.equal_energy_control, [``Crossing.no_ordered_area, ``CornerPair.native_memory]),
+    (``OneWord.one_history, [``Unequal.inputs, ``Unequal.live, ``Unequal.nonzero,
+      ``Unequal.record, ``Unequal.kick, ``Crossing.spectral, ``C19Born.next_step,
+      ``CornerPair.native_memory, ``OneWord.normalized, ``OneWord.full, ``OneWord.nonproduct]),
+    (``OneWord.control, [``Unequal.no_extra_area, ``Unequal.extra, ``OneWord.entries]),
+    (``Origin.trace, [``OneWord.entries, ``OneWord.value, ``Bits.relations]),
+    (``Origin.balance, [``C19Born.next_step, ``C19Born.gradP, ``C19Born.areaLap]),
+    (``Origin.spatial, [``Arrival.invariant, ``Arrival.plane, ``Unequal.live]),
+    (``Origin.switch_on, [``Origin.balance, ``Origin.change_iff, ``OneWord.value]),
+    (``Origin.equal_size, [``Origin.prepared, ``Unequal.record]),
+    (``Origin.interaction_only, [``Unequal.extra, ``Unequal.kick]),
+    (``Origin.verdict, [``Origin.before, ``Origin.initial_nonzero, ``Origin.prepared,
+      ``Origin.common_shape, ``OneWord.control, ``Unequal.record]),
+    (``CommonTurn.both, [``LeanDirac.cubical_continuous_turn_intertwines_minus,
+      ``LeanDirac.cubical_continuous_turn_intertwines_plus]),
+    (``CommonTurn.invariant_iff, [``CommonTurn.half, ``CommonTurn.quarters,
+      ``CommonTurn.stays, ``LeanDirac.standardCubicalContinuousTurn,
+      ``LeanDirac.native_cubical_spin_scale_eq_half]),
+    (``CommonTurn.from_geometry, [``CommonTurn.sum_turns, ``Origin.trace]),
+    (``CommonTurn.on_word, [``CommonTurn.classify, ``CommonTurn.line_fixed, ``Origin.trace]),
+    (``CommonTurn.unique_project, [``CommonTurn.projects, ``CommonTurn.sum_turns,
+      ``CommonTurn.classify, ``CommonTurn.line_fixed]),
+    (``CommonTurn.selection, [``Origin.verdict, ``CommonTurn.invariant_iff,
+      ``CommonTurn.from_geometry, ``Unequal.live]),
+    (``CommonTurn.native_word, [``CommonTurn.existing, ``CommonTurn.only_shape,
+      ``CommonTurn.whole_word, ``CornerPair.amplitude, ``Arrival.invariant,
+      ``Origin.verdict, ``OneWord.entries]),
+    (``FixedPair.weights, [``FixedPair.contraction, ``FixedPair.normalized,
+      ``OneWord.normalized, ``SingletLaw.complement, ``C19Born.Optics.overlap_angle]),
+    (``FixedPair.ceiling, [``FixedPair.axes, ``FixedPair.law, ``C19Born.Angles.axis_unit_of_input]),
+    (``FixedPair.optimal, [``FixedPair.correlation, ``SingletLaw.realize_axis,
+      ``input_unit, ``analyzer_unit, ``contrast_score]),
+    (``FixedPair.gap, [``memory_bound, ``Trial.separated, ``four_numbers, ``mismatch]),
+    (``FixedPair.bell, [``OneWord.one_history, ``Unequal.inputs, ``CommonTurn.native_word,
+      ``CommonTurn.whole_word, ``OneWord.nonproduct, ``FixedPair.weights,
+      ``FixedPair.ceiling, ``FixedPair.optimal, ``FixedPair.gap,
+      ``C19Born.gradient, ``LeanEinstein.v37_site_slope, ``step_local]),
+    (``FixedPair.example_family, [``FixedPair.bell, ``OneWord.example_pair]),
     (``Trial.ofRegions, [``axis_bound]),
     (``Trial.separated, [``trace_eq, ``layers, ``step_local, ``C19Born.free,
       ``C19Born.unique_step, ``C19Born.gradient, ``LeanEinstein.v37_site_slope,
@@ -201,4 +489,8 @@ run_cmd do
           if !seen.contains k then queue := k :: queue
     for dep in deps do
       unless seen.contains dep do throwError "{root} missing dependency {dep}"
+    if root == ``FixedPair.bell then
+      for banned in [``optical_score, ``contrast, ``SingletLaw.table_witness,
+          ``SingletLaw.correlation_law, ``SharedCorner.flow] do
+        if seen.contains banned then throwError "Fixed-word result reused {banned}"
     logInfo m!"Checked {deps.length} dependencies of {root}"
