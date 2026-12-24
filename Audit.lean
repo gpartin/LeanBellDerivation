@@ -137,6 +137,17 @@ open Lean Elab Command C19Bell
 #print axioms OneWord.sector_pair
 #print axioms OneWord.one_history
 #print axioms OneWord.control
+#check Origin.before
+#check Origin.trace
+#check Origin.change_iff
+#check Origin.switch_on
+#check Origin.equal_size
+#check Origin.spatial
+#check Origin.any_layers
+#check Origin.interaction_only
+#print axioms Origin.balance
+#print axioms Origin.verdict
+#print axioms Origin.trace
 
 #check C19Bell.CornerPair.exchange
 #print axioms C19Bell.CornerPair.exchange
@@ -398,6 +409,14 @@ run_cmd do
       ``Unequal.record, ``Unequal.kick, ``Crossing.spectral, ``C19Born.next_step,
       ``CornerPair.native_memory, ``OneWord.normalized, ``OneWord.full, ``OneWord.nonproduct]),
     (``OneWord.control, [``Unequal.no_extra_area, ``Unequal.extra, ``OneWord.entries]),
+    (``Origin.trace, [``OneWord.entries, ``OneWord.value, ``Bits.relations]),
+    (``Origin.balance, [``C19Born.next_step, ``C19Born.gradP, ``C19Born.areaLap]),
+    (``Origin.spatial, [``Arrival.invariant, ``Arrival.plane, ``Unequal.live]),
+    (``Origin.switch_on, [``Origin.balance, ``Origin.change_iff, ``OneWord.value]),
+    (``Origin.equal_size, [``Origin.prepared, ``Unequal.record]),
+    (``Origin.interaction_only, [``Unequal.extra, ``Unequal.kick]),
+    (``Origin.verdict, [``Origin.before, ``Origin.initial_nonzero, ``Origin.prepared,
+      ``Origin.common_shape, ``OneWord.control, ``Unequal.record]),
     (``Trial.ofRegions, [``axis_bound]),
     (``Trial.separated, [``trace_eq, ``layers, ``step_local, ``C19Born.free,
       ``C19Born.unique_step, ``C19Born.gradient, ``LeanEinstein.v37_site_slope,

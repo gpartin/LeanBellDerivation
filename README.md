@@ -115,11 +115,35 @@ contractions for any word. The dynamics supply the scalar. In
 [control](LeanBellDerivation/SingleSinglet.lean), the joint second Ψ
 sample differs from the sum of separately evolved samples by
 `−(h²/2) Ψ₁`. This nonzero difference is parallel to the first sample.
-All four raw coefficients are therefore unchanged in that comparison.
+All four coefficients **after contraction** are therefore unchanged in that comparison.
 The test uses the two-time Ψ area, distinct from the action's χ ∧ Ψ
 spatial area. It proves a singlet in the exterior-algebra readout.
 It does not show that V3.7 creates an entangled two-electron state.
 The inputs are extended modes. No localized collision is assumed.
+
+### Which operation makes the singlet?
+
+[Origin.trace](LeanBellDerivation/Origin.lean) compares the same data
+before and after the corner operations. For Ψ samples u and v and a
+unit root entry, the ordered products are Tᵢⱼ = uᵢ vⱼ. No rescaling of
+that single product gives a nonzero singlet. The existing operations
+give Tᵢⱼ − Tⱼᵢ exactly. Whenever this is nonzero, its normalized spin
+pattern is the same for **any** samples, including later interacting ones.
+
+[Origin.verdict](LeanBellDerivation/SingletOrigin.lean) checks the
+unequal-energy example. The two initialized layers already give that
+pattern before the first forward update. Their preparation includes
+the native acceleration. The first step preserves the magnitude of the
+coefficient. At the origin the difference between joint and summed
+isolated evolution adds −h²/2 to **each ordered product**, which
+disappears in the subtraction.
+
+For any free history, Origin.balance and Origin.switch_on specify
+when feedback can turn a zero reading into a nonzero one. The spatial
+force must turn Ψ in the two selected components. A force along Ψ
+drops out. The dynamics can affect the strength and phase of the
+reading. The cubical readout fixes the singlet form. These statements
+concern this particular construction and leave other joint observables open.
 
 ## Spin-singlet angular law at a shared corner
 

@@ -683,3 +683,48 @@ spin coordinates from interacting fields, with an interaction-specific
 contribution absent from the isolated comparison. Repeating this
 normalization on a different nonzero word cannot establish that link.
 The first-update control makes no assertion about later feedback.
+
+## v1.54.0 · Where the singlet form enters
+
+Local preflight at bf7e689bb4328eaa67d64132b239bd54b925b840. Retain
+the v1.51.0–v1.53.0 package pins, infinite C19, two live complex triples,
+native units and positive step. This is exact algebra without detectors.
+
+1. Factor OneWord.localWord and OneWord.entry through the two ordered
+   Ψ samples at any time. Use Bits.relations via OneWord.entries.
+   Check the uncontracted products and the normalized result separately.
+   A single product does not exhaust possible joint observables.
+2. Apply C19Born.next_step (c930649f21c6e2b3b2f2c90aeff3a74fea681242)
+   to derive the update of Arrival.memory. Test the actual spatial
+   area on Unequal.path via Arrival.invariant. Keep χ ∧ Ψ distinct
+   from the consecutive Ψ area. Contact.sign_controls and Noether
+   density comparisons do not prove a sign of this time-dependent area.
+3. Use Unequal.inputs, Unequal.extra and OneWord.control at the same
+   momenta and step. Check preparation, interaction and isolated sum.
+   Audit the origin of the normalized shape for arbitrary later samples
+   even when the interaction does alter the unnormalized signal.
+
+**v1.54.0 attribution result.** See Origin.trace, Origin.verdict and
+Origin.balance. The first two samples include the acceleration used for
+centered initialization. The spatial χ ∧ Ψ component with index 0 and
+its C19 difference vanish on this entire launch (Origin.spatial).
+Other components still enter the adjoint. For any free history write
+Mₙ for Arrival.memory at n and n+1 at one site. The exact update is
+Mₙ₊₁ = Mₙ − (2h²/19²) driveₙ₊₁. No assumption of a conserved M or a
+nonvanishing signal at late times is needed.
+
+- **Issue** — Attributing the singlet form to the extra joint interaction
+  fails on the tested launch.
+- **Why it matters** — A nonzero singlet in the readout alone cannot
+  identify which operation produced the relative sign.
+- **Symptoms** — Both prepared and updated readings are nonzero with
+  equal magnitude. The first joint update differs from the isolated
+  sum by −h²/2 in every ordered product at the origin.
+- **Expected symptoms** — If the joint correction were necessary,
+  removing it would destroy the singlet in this comparison.
+- **Root cause** — The correction is symmetric. The corner contractions
+  take the alternating part for every input, removing that correction.
+- **Corrective action** — Retain the isolated control and the exact
+  switch-on criterion. A stronger claim would need a joint quantity
+  whose relative sign is fixed by evolution before this contraction.
+  No change to the V3.7 equations or physical claim follows.
