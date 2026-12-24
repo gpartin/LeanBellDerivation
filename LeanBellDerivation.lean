@@ -7,6 +7,7 @@ import LeanBellDerivation.TrialRates
 import LeanBellDerivation.ContinuousRecord
 import LeanBellDerivation.SingletCoefficients
 import LeanBellDerivation.Ensembles
+import LeanBellDerivation.Readback
 
 /-! The optical comparison and the Bell obstruction on the same V3.7 equations.
 Only the latter uses two local records in each trial. -/
@@ -265,4 +266,72 @@ theorem joint_test {h : ℝ} {D : ℕ} (hh : 0 < h) (far : 7 ≤ D)
   exact eq
 
 end Outgoing
+
+namespace Readback
+open Outgoing (sheet actual experiment stamp)
+open Front (height ray scene)
+open C19Born.Optics (tip)
+
+/-- Both readings are produced too early to be relays from the completed
+central record on layer 3. Nor can one site gather those samples within
+the three remaining updates of the comparison. -/
+theorem timing {D : ℕ} (far : 7 ≤ D) (s : Bool) :
+    (∀ t, ¬ Past (D-2) (ray t s D) (tip 0)) ∧
+    (∀ x k, Past k x (ray true s D) → Past k x (ray false s D) → D+1 ≤ k) ∧
+    (¬ ∃ x, Past 3 x (ray true s D) ∧ Past 3 x (ray false s D)) := by
+  have need (x : Site) (k : ℕ) (l : Past k x (ray true s D))
+      (r : Past k x (ray false s D)) : D+1 ≤ k := by
+    have p := (axis_bound l 0).2
+    have q := (axis_bound r 0).1
+    simp [ray,height] at p q
+    omega
+  refine ⟨?_,need,?_⟩
+  · intro t p
+    have e := axis_bound p 2
+    change height s D - ((D-2 : ℕ):ℤ) ≤ 0 ∧ 0 ≤ height s D + ((D-2 : ℕ):ℤ) at e
+    cases s <;> simp [height] at e <;> omega
+  · rintro ⟨x,p,q⟩
+    have := need x 3 p q
+    omega
+
+/-- An observer may use the reconstructed spin pair and every remaining
+sample from that observer's own plane. No source data are passed in. -/
+abbrev Processor (D : ℕ) (s : Bool) :=
+  Bool → UniformCell2 × UniformCell2 → Trace (D+3) (sheet (height s D)) →
+    {x : ℝ // |x| ≤ 1}
+
+def meter {D : ℕ} (h : ℝ) (s : Bool) (P : Processor D s) :
+    Meter (D+3) (sheet (height s D)) :=
+  fun setting data => P setting (pair h s data) data
+
+private theorem local_fact {h : ℝ} {D : ℕ} (hh : 0 < h) (far : 7 ≤ D)
+    (u v l r : UniformCell2) (a b s : Bool) :
+    let f := scene h D u v l r a b
+    pair h s (localData D s f) = (u,v) ∧
+    (record h s (localData D s f)).1 = stamp f (tip 0) := by
+  intro f
+  refine ⟨received hh far u v l r a b s,?_⟩
+  unfold f
+  rw [recover hh far u v l r a b s]
+
+theorem local_test {h : ℝ} {D : ℕ} (hh : 0 < h) (far : 7 ≤ D)
+    (u v l r : Ω → UniformCell2) (hl : ∀ i, l i ≠ 0) (hr : ∀ i, r i ≠ 0)
+    (L : Processor D false) (R : Processor D true) (μ : Average Ω) :
+    let f := fun i a b => scene h D (u i) (v i) (l i) (r i) a b
+    let E := fun a b => μ.eval (fun i => actual h D (u i) (v i) (l i) (r i)
+      (meter h false L) (meter h true R) a b)
+    (∀ i a b, FreelyEvolves h (f i a b) ∧ Outgoing.settings D (f i a b) = (a,b) ∧
+      ∀ s, pair h s (localData D s (f i a b)) = (u i,v i) ∧
+        (record h s (localData D s (f i a b))).1 = stamp (f i a b) (tip 0)) ∧
+    |score E| ≤ 2 ∧ |score E| < 2 * Real.sqrt 2 := by
+  intro f E
+  obtain ⟨run,limit⟩ := Outgoing.joint_test hh far u v l r hl hr
+    (fun _ => meter h false L) (fun _ => meter h true R) μ
+  refine ⟨?_,limit⟩
+  intro i a b
+  refine ⟨(run i a b).1,(run i a b).2.1,?_⟩
+  intro s
+  exact local_fact hh far (u i) (v i) (l i) (r i) a b s
+
+end Readback
 end C19Bell

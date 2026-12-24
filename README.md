@@ -220,8 +220,8 @@ the far setting cannot affect any of those local samples.
 [Outgoing.joint_test](LeanBellDerivation.lean) proves on those same
 histories that the original signed record remains recoverable from
 later pairs of full lattice states. This inverse is unavailable to
-the detectors. We have not shown that either distant station alone
-recovers a nonzero singlet amplitude. With one common preparation
+the detectors. A different, two-site reconstruction on each detector
+plane is proved below. With one common preparation
 distribution and arbitrary bounded local outputs, |CHSH| ≤ 2.
 The result includes balanced binary outputs.
 
@@ -233,6 +233,42 @@ then sum these minima to obtain the common fraction C. We prove
 41.42%) outside that common fraction. This is a necessary condition
 on the four distributions together. It is neither a pairwise distance
 nor a prescription for generating data. No such frequencies are inserted.
+
+### Can each side read the spin relationship?
+
+**Yes for the existing extended detector planes.** For every D ≥ 7 and
+positive timestep h, either plane z = ±D can reconstruct both launched
+spinors using two Ψ samples from that plane alone. χ evolves throughout.
+The reconstruction does not require the settings, the fields in the other
+laboratory or a later snapshot of the lattice.
+
+| Sampling site on either plane | First transverse reading at layer D+1 |
+| --- | --- |
+| (D+1, −1, ±D) | (2h²)ᴰ u |
+| (−D−1, 0, ±D) | (2h²)ᴰ v |
+
+[Front](LeanBellDerivation/Front.lean) derives the factor on the unique
+extreme edge paths. [LocalFront](LeanBellDerivation/LocalFront.lean)
+proves the local preparations leave those readings unchanged for both
+settings. [Readback](LeanBellDerivation/Readback.lean) shows that through
+layer D the whole plane is insensitive to the source spinors. At D+1
+division by the known common factor recovers both inputs, hence the
+central signed record and the χ difference from the single-input control.
+Exchanging a spin and its partner reverses the recovered nonzero sign.
+This is exact arithmetic. Small factors may amplify measurement errors.
+
+**What a single site can know.** [Readback.timing](LeanBellDerivation.lean)
+shows the samples arrive too soon to have passed through the completed
+layer-3 interaction. They carry the inputs along two separate routes.
+Combining these two readings at one site requires at least D+1 more
+updates. Only three remain in this window. Recovery from a single site's
+history is open. No processing or message has been added to the update.
+
+[Readback.local_test](LeanBellDerivation.lean) lets each meter use the
+reconstructed spin pair together with every other local reading. With
+the same preparation distribution for all four settings, |CHSH| ≤ 2
+even with that information. This includes the case of balanced binary
+answers. No physical mechanism selecting the answers is assumed.
 
 ## Bell comparison
 

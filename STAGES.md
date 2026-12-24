@@ -446,3 +446,56 @@ groups to be at most 2 − √2. Clearing this condition alone would not
 prove balanced outcomes, independence, or a Bell violation. The current
 calculation makes no claim of entangled particles or a detector signal
 at every distance.
+
+## v1.50.0 · Reconstructing the spin record within each detector
+
+Local preflight and public refresh at b63637f, with C19Core
+256162ba4119650411258c4776638458ad21a481 and C19Born
+c930649f21c6e2b3b2f2c90aeff3a74fea681242 unchanged. Use the same
+infinite lattice, two complex triples, axial initial χ, native units,
+positive step, two pulses and two live laboratory preparations as
+Outgoing.experiment. No weighting, noise model or continuum limit.
+
+1. Generalize C19Pauli.Receiver.first_response (4d6ca526f85882fa2899958dbd1c8ad18bd9f071)
+   beyond a single basis vector. Follow both extremal x,z edge paths.
+   Check that the χ background on each leading site is actually axial
+   by the full update. Reuse layers, axis_bound and step_local.
+2. Check the delayed local preparations on both occupied layers.
+   Use InternalChoice.delayed and Outgoing.local_live to isolate
+   possible contamination of those two paths. Recover the signed
+   SharedCorner.record from a finite subset of each sheet. Distinguish
+   extraction of the input spinors from propagation of a later interaction.
+3. Test local readers with this reconstruction against the existing
+   Bell bound on those same histories. SharedMemory.recover_local needs
+   a whole neighborhood of the source. AxisBalance.window in the
+   research checkout assumes a fixed combined reading. Neither gives
+   this detector inversion. Preserve the distinctions between a
+   spatially extended instrument, an individual site and a prepared pair.
+
+### Result and scope
+
+**Issue** — Can recovering the signed source relationship at each
+detector produce 2√2 with no exchange of settings?
+
+**Why it matters** — Global invertibility alone does not show that
+either local region has the required data.
+
+**Symptoms** — Readback.earlier excludes sensitivity before D+1.
+Readback.received and recover reconstruct the pair, the signed area
+and the χ difference from two sites of either plane at D+1.
+Readback.local_test keeps the score at most two under a common average.
+
+**Expected symptoms** — Two local bounded outputs per trial with
+balanced binary frequencies and score magnitude 2√2.
+
+**Root cause** — Each extreme edge carries one input. The pair
+determines the signed area, so either side can infer it retrospectively.
+The paths cannot relay the completed interaction at this time.
+Reconstruction gives the two sides more shared information, while the
+same four local functions still obey the pointwise Bell inequality.
+
+**Corrective action** — A point detector would require a proof using
+its own site history. Readback.timing rules out collecting these
+particular samples at one site in the allotted window. A score beyond
+two would also require changing a premise of the bound. No distribution
+depending on settings, postselection or additional dynamics were used.

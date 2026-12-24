@@ -83,6 +83,19 @@ open Lean Elab Command C19Bell
 #print axioms Side.substrate
 #print axioms Outgoing.joint_test
 #print axioms Outgoing.separated
+#check SharedMemory.recover_local
+#check Front.leading
+#check Front.lab_leading
+#check Readback.earlier
+#check Readback.received
+#check Readback.recover
+#check Readback.distinguish
+#check Readback.timing
+#check Readback.local_test
+#print axioms Readback.earlier
+#print axioms Readback.distinguish
+#print axioms Readback.timing
+#print axioms Readback.local_test
 
 #check C19Bell.CornerPair.exchange
 #print axioms C19Bell.CornerPair.exchange
@@ -303,6 +316,17 @@ run_cmd do
     (``Outgoing.joint_test, [``Outgoing.three_records, ``Side.both, ``SharedMemory.reverse_run,
       ``Outgoing.physical_dials, ``memory_bound, ``Trial.separated, ``axis_bound,
       ``step_local, ``C19Born.gradient, ``four_numbers]),
+    (``Front.leading, [``Front.advance_edge, ``Front.off_ray, ``Front.untouched,
+      ``C19Born.gradP, ``C19Born.gradC, ``C19Born.gradient]),
+    (``Front.lab_leading, [``Front.leading, ``InternalChoice.delayed, ``Outgoing.local_live,
+      ``layers, ``step_local]),
+    (``Readback.earlier, [``trace_eq, ``axis_bound]),
+    (``Readback.distinguish, [``Readback.received, ``SingletCoefficients.flip,
+      ``SharedCorner.record_partner_ne_zero]),
+    (``Readback.timing, [``axis_bound]),
+    (``Readback.local_test, [``Readback.recover, ``Readback.received, ``Front.lab_leading,
+      ``SharedCorner.substrate, ``Outgoing.three_records, ``Outgoing.joint_test,
+      ``Outgoing.physical_dials, ``Trial.separated, ``four_numbers]),
     (``Trial.ofRegions, [``axis_bound]),
     (``Trial.separated, [``trace_eq, ``layers, ``step_local, ``C19Born.free,
       ``C19Born.unique_step, ``C19Born.gradient, ``LeanEinstein.v37_site_slope,
