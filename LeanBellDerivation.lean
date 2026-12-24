@@ -8,6 +8,7 @@ import LeanBellDerivation.ContinuousRecord
 import LeanBellDerivation.SingletCoefficients
 import LeanBellDerivation.Ensembles
 import LeanBellDerivation.Readback
+import LeanBellDerivation.StationOutputs
 
 /-! The optical comparison and the Bell obstruction on the same V3.7 equations.
 Only the latter uses two local records in each trial. -/

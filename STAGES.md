@@ -499,3 +499,60 @@ its own site history. Readback.timing rules out collecting these
 particular samples at one site in the allotted window. A score beyond
 two would also require changing a premise of the bound. No distribution
 depending on settings, postselection or additional dynamics were used.
+
+## v1.51.0 · One station cube
+
+Preflight and public refresh at 78e4fe2a8f934b2b949b8daae2fa280e18addf90.
+C19Core 256162ba4119650411258c4776638458ad21a481, C19Born
+c930649f21c6e2b3b2f2c90aeff3a74fea681242 and C19Pauli
+4d6ca526f85882fa2899958dbd1c8ad18bd9f071 remain pinned. Use
+Outgoing.station on each side of the same infinite axial experiment,
+both live triples, native units, positive step and D ≥ 7. No plane
+aggregation, extra data from a distant site or timing adjustment.
+
+1. Front.advance_edge assumes a unique incoming edge. Generalize to
+   all paths at the first station arrival using Front.untouched and
+   the actual C19 weights. LeanMetric.one_front assumes a single active
+   neighbor. The uniform vacuum, Maxwell and exterior limit controls
+   from the discovery report do not settle this multiple-path question.
+2. Use Repeated.run_poly on the actual delayed lab initial data.
+   Test distinguishability of the original SharedCorner.controls
+   alternatives with a fixed first spin and a varying second spin.
+   Check any restrictions on source class, apparatus and exact arithmetic.
+3. Check exclusive channel selection along connected spin preparations.
+   C19Born.joint_detector covers a different mirror-symmetric setup.
+   Keep the local dial distinct from the outcome. Test native finite
+   responses without inserting a threshold or giving the station a label.
+
+### v1.51.0 result and limits
+
+**Issue** — One-site discrimination is proved for the specified controls.
+The requested single outcome has not been derived.
+
+**Why it matters** — Identifying which preparation was sent and recording
+one of two mutually exclusive outcomes are different tests.
+
+**Symptoms** — Point.no_early and Point.dial_only separate setting from
+response. Point.identifies fixes the first spinor and a finite library
+for the second. Point.simultaneous proves distinction and two nonzero
+spin projections together at D+1 for the up/down test, outside a finite
+exceptional set of common laboratory scales. Both sides and every fixed
+setting pair share the exclusion set at each fixed step and D. No bound
+on conditioning or guarantee at the original scale follows.
+
+**Expected symptoms** — A native outcome would require one distinguishable
+record per trial, selected after arrival by the detector dynamics.
+
+**Root cause** — Multiple C19 paths can deliver both spin components to
+one site. Discrete updates of complex fields still depend continuously
+on the launch angle. Point.Turn.tie and Point.Turn.station_alternatives
+show why even a sign-changing continuous comparison cannot supply an
+everywhere strict choice along the equal-strength turn. A tie at some
+angle says nothing about its frequency. Both nonzero projections need
+not be equally strong.
+
+**Corrective action** — Check whether the unmodified detector develops
+two distinct persistent records after first arrival and what happens to
+tied preparations. A long-time limit need not be continuous. No threshold,
+winner, distribution or additional detector state has been imposed.
+The general unknown-pair reconstruction and Bell outcome gates stay open.

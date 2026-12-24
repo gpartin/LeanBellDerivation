@@ -261,8 +261,38 @@ This is exact arithmetic. Small factors may amplify measurement errors.
 shows the samples arrive too soon to have passed through the completed
 layer-3 interaction. They carry the inputs along two separate routes.
 Combining these two readings at one site requires at least D+1 more
-updates. Only three remain in this window. Recovery from a single site's
-history is open. No processing or message has been added to the update.
+updates. Only three remain in this window. Recovering two arbitrary
+unknown inputs at one site remains open. There is a different route
+for a restricted family of preparations.
+
+**One cube can distinguish preparations.** Fix the first spinor and a
+finite list of possible second spinors. At each fixed positive step and
+distance D ≥ 7, [SingleCube](LeanBellDerivation/SingleCube.lean) proves
+that the station's own Ψ and χ through layer D are independent of the
+source. The earlier binary reading records the dial. At D+1 the two
+transverse Ψ entries at this one site distinguish every item on the
+list for each setting pair and either side, outside finitely many common
+laboratory scale factors. Compare preparations with settings held fixed.
+This is injectivity in exact arithmetic, with no physical decoder or
+noise tolerance proved. It does not certify a specific scale such as 1.
+
+[Station](LeanBellDerivation/Station.lean) counts the weighted C19 paths
+from the launches to the station. [StationLab](LeanBellDerivation/StationLab.lean)
+uses the nonzero response with the labs switched off to prove a polynomial
+in the lab scale is nonzero. The conclusion includes active labs. The
+input distinction lets us infer the signed corner record on that family.
+It does not show that the completed interaction travelled to the station.
+
+**Does the cube select one outcome?** [StationOutputs](LeanBellDerivation/StationOutputs.lean)
+proves that under the same conditions the cube distinguishes the parallel,
+opposite and phase-reversed opposite controls while both complementary
+amplitudes relative to the first input are nonzero for the up/down launch.
+These are total local field readings, including the laboratory response.
+[StationTurn](LeanBellDerivation/StationTurn.lean) also varies the second
+spin at constant strength. Any continuous real reading of the site's
+history that changes sign between the controls has an intermediate tie.
+The intermediate value is a preparation angle, not a time between ticks.
+Neither result derives an exclusive, persistent detector record.
 
 [Readback.local_test](LeanBellDerivation.lean) lets each meter use the
 reconstructed spin pair together with every other local reading. With
