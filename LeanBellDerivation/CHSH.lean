@@ -75,10 +75,10 @@ theorem Trial.separated (t : Trial n A B) (h : ℝ) (a b : Bool) :
   constructor
   · apply trace_eq (t.free_history h a b) (t.free_history h a false)
     intro x hx y hy
-    simpa only [history, run] using t.left a b x hx y hy
+    simpa only [history, run, InfiniteDynamics.evolve] using t.left a b x hx y hy
   · apply trace_eq (t.free_history h a b) (t.free_history h false b)
     intro x hx y hy
-    simpa only [history, run] using t.right a b x hx y hy
+    simpa only [history, run, InfiniteDynamics.evolve] using t.right a b x hx y hy
 
 /-- Both readings are taken from one and the same free history per setting pair. -/
 def product (h : ℝ) (t : Trial n A B) (L : Meter n A) (R : Meter n B)

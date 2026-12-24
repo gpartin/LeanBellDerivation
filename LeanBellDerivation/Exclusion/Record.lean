@@ -67,7 +67,7 @@ theorem opposite_area (h : ℝ) (u v : UniformCell2) (j : Fin 3) :
   unfold Count.W at c
   have w : ∑ d : C19Neighbor, (c19Weight d : ℂ) * (routeWeight d : ℂ) = 8 := by
     exact_mod_cast Whole.weights
-  unfold areaLap lap scalarC19Laplacian
+  unfold areaLap InfiniteDynamics.W lap scalarC19Laplacian
   rw [← Finset.sum_sub_distrib]
   trans (∑ d : C19Neighbor, (c19Weight d : ℂ) * (routeWeight d : ℂ)) *
     (-2*(h:ℂ)^2 * wedge Receiver.axial (Action.lift2 v) j)
@@ -221,7 +221,7 @@ theorem controls {h : ℝ} (hh : 0 < h) {u : UniformCell2} (hu : u ≠ 0)
   have z : (h:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hh.ne'
   have sz : (Angles.size u:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (Angles.size_pos hu).ne'
   have self : overlap u u = (Angles.size u:ℂ) := by
-    simp only [overlap,Angles.size,
+    simp only [overlap, Angles.size, LeanDirac.uniformCell2Density, Fin.sum_univ_two,
       Complex.ofReal_add,← Complex.mul_conj]
     ring
   have oth : overlap u (partner u) = 0 := by

@@ -223,12 +223,12 @@ theorem same_total (b : Bool) (k : LatticeMomentum) (u : UniformCell2)
   let t := u + z • partner u
   have norm (c : ℂ) (v : UniformCell2) :
       Angles.size (c • v) = Complex.normSq c * Angles.size v := by
-    simp [Angles.size,mul_add]
+    simp [Angles.size, LeanDirac.uniformCell2Density, Fin.sum_univ_two, mul_add]
   have ha : Complex.normSq a = 1/2 := by
     norm_num [a,Complex.normSq_apply,div_eq_mul_inv,Complex.mul_re,Complex.mul_im]
   have ht : Angles.size t = 2 * Angles.size u := by
     have e : Angles.size t = (1 + Complex.normSq z) * Angles.size u := by
-      simp [t,partner,Angles.size,
+      simp [t, partner, Angles.size, LeanDirac.uniformCell2Density, Fin.sum_univ_two,
         Complex.normSq_apply,Complex.mul_re,Complex.mul_im]
       ring!
     rw [e,hz,one_add_one_eq_two]
