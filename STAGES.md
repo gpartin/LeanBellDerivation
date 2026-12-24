@@ -728,3 +728,61 @@ nonvanishing signal at late times is needed.
   switch-on criterion. A stronger claim would need a joint quantity
   whose relative sign is fixed by evolution before this contraction.
   No change to the V3.7 equations or physical claim follows.
+
+## v1.55.0 · Uniqueness under common cube turns
+
+Preflight on BellExclusionSource 6705853c722d440b9fd6d6df7f387779b1ad3c17.
+Exact algebra on the two spin indices of OneWord.Coeff. No new
+dynamics, detector, time limit or boundary. Use the same infinite C19
+V3.7 history and positive step as Origin.verdict for the comparison.
+
+1. Import the actual finite turns from LeanDirac.LorentzSpin
+   (3dea633b9ffa47e35a7635211b951ea493977ada) on both embeddings.
+   Reuse the pinned spin convention of C19Pauli.both_copies
+   (4d6ca526f85882fa2899958dbd1c8ad18bd9f071). Derive the action
+   on both indices and solve for fixed tables without assuming exchange.
+2. Determine which hypotheses on a linear readout force it to agree
+   with Origin.trace up to scale. Test the difference between respecting
+   rotations and returning only a rotation-invariant answer.
+3. Compare the alternatives on the very same Unequal.path using
+   OneWord.value and Origin.verdict. Retain C19Born at
+   c930649f21c6e2b3b2f2c90aeff3a74fea681242 and C19Core at
+   256162ba4119650411258c4776638458ad21a481. Do not mix newer public
+   Dirac/Pauli pins. The packet density, boost, RankMeter and FaceElectron
+   counterexamples preclude inferring an operational spin state from
+   an arbitrary local sum. No such reconstruction is assumed.
+
+**v1.55.0 result.** CommonTurn.both relates the upper spin indices to
+both eight-corner embeddings for arbitrary lower components. This is
+the induced spin action, with no claim about rotating the entire
+history or transporting momentum. CommonTurn.line_fixed needs only
+three finite cube turns even if each turn has its own overall factor.
+CommonTurn.stays proves the converse for all angles. CommonTurn.whole_word
+uses the existing transverse CornerPair.pair with arbitrary starting
+word. CommonTurn.native_word applies the result on every pair of layers
+and every site of the same free Unequal.path. Nonzero output is shown
+for OneWord.output on the unequal-energy launch with unit root.
+
+CommonTurn.on_word classifies linear invariant-output readers up to
+scale. CommonTurn.unique_project fixes that scale by requiring the
+reader to preserve invariant inputs. CommonTurn.from_geometry recovers
+the original alternating coefficients from the sum of turns up to the
+factor of two. No average is performed during native evolution.
+
+- **Issue** — Unconditional uniqueness of the reader on the original
+  two samples does not follow from common-turn symmetry.
+- **Why it matters** — The uniqueness of a spin pattern and the choice
+  of the data made available to a reader are different claims.
+- **Symptoms** — CommonTurn.selection gives two results on one history.
+  The ordered table is nonzero and changes under common turns. The
+  contracted table is nonzero and invariant.
+- **Expected symptoms** — If rotation compatibility alone selected the
+  singlet, every compatible reader of the ordered data would give zero
+  or an invariant pattern.
+- **Root cause** — Keeping all ordered products commutes with rotations.
+  Combining them into a single transverse corner word removes information
+  that changes with direction.
+- **Corrective action** — Keep the single-word premise explicit. An
+  unconditional claim would require an independent argument that the
+  relevant joint quantity factors through this word. No claim of
+  physical entanglement or native selection is promoted.

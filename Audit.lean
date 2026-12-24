@@ -148,6 +148,19 @@ open Lean Elab Command C19Bell
 #print axioms Origin.balance
 #print axioms Origin.verdict
 #print axioms Origin.trace
+#check CommonTurn.both
+#check CommonTurn.half
+#check CommonTurn.quarters
+#check CommonTurn.fixed_iff
+#check CommonTurn.classify
+#check CommonTurn.from_geometry
+#check CommonTurn.on_word
+#print axioms CommonTurn.invariant_iff
+#print axioms CommonTurn.unique_project
+#print axioms CommonTurn.selection
+#check CommonTurn.existing
+#check CommonTurn.only_shape
+#print axioms CommonTurn.native_word
 
 #check C19Bell.CornerPair.exchange
 #print axioms C19Bell.CornerPair.exchange
@@ -417,6 +430,20 @@ run_cmd do
     (``Origin.interaction_only, [``Unequal.extra, ``Unequal.kick]),
     (``Origin.verdict, [``Origin.before, ``Origin.initial_nonzero, ``Origin.prepared,
       ``Origin.common_shape, ``OneWord.control, ``Unequal.record]),
+    (``CommonTurn.both, [``LeanDirac.cubical_continuous_turn_intertwines_minus,
+      ``LeanDirac.cubical_continuous_turn_intertwines_plus]),
+    (``CommonTurn.invariant_iff, [``CommonTurn.half, ``CommonTurn.quarters,
+      ``CommonTurn.stays, ``LeanDirac.standardCubicalContinuousTurn,
+      ``LeanDirac.native_cubical_spin_scale_eq_half]),
+    (``CommonTurn.from_geometry, [``CommonTurn.sum_turns, ``Origin.trace]),
+    (``CommonTurn.on_word, [``CommonTurn.classify, ``CommonTurn.line_fixed, ``Origin.trace]),
+    (``CommonTurn.unique_project, [``CommonTurn.projects, ``CommonTurn.sum_turns,
+      ``CommonTurn.classify, ``CommonTurn.line_fixed]),
+    (``CommonTurn.selection, [``Origin.verdict, ``CommonTurn.invariant_iff,
+      ``CommonTurn.from_geometry, ``Unequal.live]),
+    (``CommonTurn.native_word, [``CommonTurn.existing, ``CommonTurn.only_shape,
+      ``CommonTurn.whole_word, ``CornerPair.amplitude, ``Arrival.invariant,
+      ``Origin.verdict, ``OneWord.entries]),
     (``Trial.ofRegions, [``axis_bound]),
     (``Trial.separated, [``trace_eq, ``layers, ``step_local, ``C19Born.free,
       ``C19Born.unique_step, ``C19Born.gradient, ``LeanEinstein.v37_site_slope,

@@ -145,6 +145,40 @@ drops out. The dynamics can affect the strength and phase of the
 reading. The cubical readout fixes the singlet form. These statements
 concern this particular construction and leave other joint observables open.
 
+### Is the singlet readout unique?
+
+**The spin pattern is unique given the combined corner record and
+consistent spin rotations.** The equations leave the choice of record
+open in this derivation.
+
+1. [CommonTurn.invariant_iff](LeanBellDerivation/CommonTurn.lean) starts
+   with four arbitrary complex amplitudes and turns both spin indices
+   together. The only nonzero pattern preserved up to an overall factor
+   is proportional to (0, 1, −1, 0). A half-turn about one cube axis
+   and quarter-turns about the other two suffice for necessity. The
+   converse holds for every angle about all three axes. The proof uses
+   the existing Dirac rotations on the spin indices in both embeddings.
+2. [CommonTurn.native_word](LeanBellDerivation/WordUniqueness.lean)
+   shows why that symmetry applies. Turning both transverse inputs
+   before combining them leaves **all eight** entries unchanged.
+   A reader using only that word, with outputs that transform like two
+   spins under the same turns, must return zero or the singlet pattern.
+   This allows nonlinear readers. The existing reader is compatible
+   and nonzero in the unequal-energy example.
+3. [CommonTurn.unique_project](LeanBellDerivation/UniqueReadout.lean)
+   identifies the unique complex-linear projection that commutes with
+   the common half-turns, returns only invariant spin patterns and
+   preserves those already invariant. Averaging the input and its three
+   common half-turns gives this projection. For a unit root the existing
+   corner contraction gives twice the projection, hence the same
+   normalized pattern whenever nonzero.
+
+The distinction matters before combining the inputs. On the **same**
+free V3.7 history, retaining the four ordered products respects the
+turns but gives a nonzero, non-invariant table (CommonTurn.selection).
+Rotation symmetry alone does not require throwing away that information.
+No field update, force or new state variable was introduced.
+
 ## Spin-singlet angular law at a shared corner
 
 The two derivations meet in [SingletLaw.lean](LeanBellDerivation/SingletLaw.lean).
