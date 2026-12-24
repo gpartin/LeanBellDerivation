@@ -1,3 +1,10 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
+Authors: G. D. Partin
+Adapted for standalone LeanBellDerivation from LeanPool #1511. See THIRD_PARTY_NOTICES.md.
+-/
+
 import LeanBellDerivation.Contrast
 import LeanDirac.NativeC19CliffordRoot
 
@@ -7,22 +14,64 @@ noncomputable section
 
 namespace C19Bell.Bits
 open LeanDirac C19Pauli C19Born C19Heisenberg
-open Complex (I)
 
-/-- One way along an edge is nilpotent. The two-way generator instead
-returns the original word after two applications. -/
-theorem address (i : Fin 3) (w : CubicalCell8) :
-    cubicalCoboundaryAxis i (cubicalCoboundaryAxis i w) = 0 ∧
-    cubicalBoundaryAxis i (cubicalBoundaryAxis i w) = 0 ∧
-    (fun j => cubicalCoboundaryAxis i w j + cubicalBoundaryAxis i w j) =
-      cubicalGamma i w ∧ cubicalGamma i (cubicalGamma i w) = w := by
-  refine ⟨?_,?_,cubical_boundary_coboundary_axis_eq_gamma i w,cubical_gamma_square i w⟩ <;>
-    funext j <;> fin_cases i <;> fin_cases j <;>
-    simp [cubicalCoboundaryAxis,cubicalBoundaryAxis,cubicalAxisBit,
-      cubicalFlip,cubicalFlip0,cubicalFlip1,cubicalFlip2,cubicalIncidenceSign,
-      cubicalBit0,cubicalBit1,cubicalBit2]
+private def activeAxes (j : CubicalCorner) : Finset (Fin 3) :=
+  ![∅, {2}, {1}, {1, 2}, {0}, {0, 2}, {0, 1}, {0, 1, 2}] j
 
-set_option maxHeartbeats 2400000 in
+private def corner (axes : Finset (Fin 3)) : CubicalCorner :=
+  (if 0 ∈ axes then 4 else 0) + (if 1 ∈ axes then 2 else 0) + (if 2 ∈ axes then 1 else 0)
+
+private theorem corner_activeAxes (j : CubicalCorner) : corner (activeAxes j) = j := by
+  fin_cases j <;> decide
+
+private theorem activeAxes_corner (axes : Finset (Fin 3)) : activeAxes (corner axes) = axes := by
+  by_cases zero : 0 ∈ axes <;> by_cases one : 1 ∈ axes <;> by_cases two : 2 ∈ axes <;>
+    ext i <;> fin_cases i <;> simp [corner, activeAxes, zero, one, two]
+
+/-- Signed insertion in the active-axis coordinates of a corner. -/
+private def insertAxis {α : Type} [LinearOrder α] (i : α) (w : Finset α → ℂ) (s : Finset α) : ℂ :=
+  if i ∈ s then (-1 : ℂ) ^ (s.filter (· < i)).card * w (s.erase i) else 0
+
+/-- Erasing the smaller index changes the sign of the larger insertion exactly once. -/
+private theorem insert_ordered {α : Type} [LinearOrder α] {i k : α} (lt : i < k)
+    (w : Finset α → ℂ) (s : Finset α) :
+    insertAxis i (insertAxis k w) s + insertAxis k (insertAxis i w) s = 0 := by
+  by_cases hi : i ∈ s
+  · by_cases hk : k ∈ s
+    · have small : k ∉ s.filter (· < i) := fun h => lt.asymm (Finset.mem_filter.mp h).2
+      have big : i ∈ s.filter (· < k) := Finset.mem_filter.mpr ⟨hi, lt⟩
+      have hi' : i ∈ s.erase k := Finset.mem_erase.mpr ⟨lt.ne, hi⟩
+      have hk' : k ∈ s.erase i := Finset.mem_erase.mpr ⟨lt.ne', hk⟩
+      simp only [insertAxis, ite_eq_left hi, ite_eq_left hk, ite_eq_left hi', ite_eq_left hk',
+        Finset.filter_erase, Finset.erase_eq_of_notMem small]
+      rw [Finset.erase_right_comm (s := s) (a := i) (b := k),
+        ← Finset.card_erase_add_one big, pow_succ]
+      ring
+    · simp [insertAxis, hk]
+  · simp [insertAxis, hi]
+
+private theorem insert_exchange {α : Type} [LinearOrder α] (i k : α)
+    (w : Finset α → ℂ) (s : Finset α) :
+    insertAxis i (insertAxis k w) s + insertAxis k (insertAxis i w) s = 0 := by
+  rcases lt_trichotomy i k with h | rfl | h
+  · exact insert_ordered h w s
+  · simp [insertAxis]
+  · rw [add_comm]
+    exact insert_ordered h w s
+
+private def coordinates (w : CubicalCell8) (axes : Finset (Fin 3)) : ℂ := w (corner axes)
+
+private theorem coordinates_coboundary (i : Fin 3) (w : CubicalCell8) :
+    coordinates (cubicalCoboundaryAxis i w) = insertAxis i (coordinates w) := by
+  funext axes
+  rw [← activeAxes_corner axes, insertAxis]
+  simp only [coordinates, corner_activeAxes]
+  generalize corner axes = j
+  fin_cases i <;> fin_cases j <;>
+    simp [activeAxes, corner, cubicalCoboundaryAxis, cubicalAxisBit, cubicalIncidenceSign,
+      cubicalFlip, cubicalFlip0, cubicalFlip1, cubicalFlip2, cubicalBit0, cubicalBit1, cubicalBit2,
+      Finset.filter_insert, Finset.filter_singleton]
+
 /-- The cubical incidence maps realize the canonical anticommutation
 identities on the three direction bits. There is no particle index. -/
 theorem relations (i k : Fin 3) (w : CubicalCell8) :
@@ -32,10 +81,35 @@ theorem relations (i k : Fin 3) (w : CubicalCell8) :
       cubicalBoundaryAxis k (cubicalBoundaryAxis i w) = 0 ∧
     cubicalBoundaryAxis i (cubicalCoboundaryAxis k w) +
       cubicalCoboundaryAxis k (cubicalBoundaryAxis i w) = (if i = k then w else 0) := by
-  refine ⟨?_,?_,?_⟩ <;> funext j <;> fin_cases i <;> fin_cases k <;> fin_cases j <;>
-    simp [cubicalCoboundaryAxis,cubicalBoundaryAxis,cubicalAxisBit,
-      cubicalFlip,cubicalFlip0,cubicalFlip1,cubicalFlip2,cubicalIncidenceSign,
-      cubicalBit0,cubicalBit1,cubicalBit2]
+  refine ⟨?_, ?_, ?_⟩
+  · funext j
+    have swap := insert_exchange i k (coordinates w) (activeAxes j)
+    simpa only [Pi.add_apply, Pi.zero_apply, ← coordinates_coboundary,
+      coordinates, corner_activeAxes] using swap
+  all_goals
+    funext j
+    fin_cases i <;> fin_cases k <;> fin_cases j <;>
+      simp [cubicalCoboundaryAxis, cubicalBoundaryAxis, cubicalAxisBit,
+        cubicalFlip, cubicalFlip0, cubicalFlip1, cubicalFlip2, cubicalIncidenceSign,
+        cubicalBit0, cubicalBit1, cubicalBit2]
+
+/-- One way along an edge is nilpotent. The two-way generator instead
+returns the original word after two applications. -/
+theorem address (i : Fin 3) (w : CubicalCell8) :
+    cubicalCoboundaryAxis i (cubicalCoboundaryAxis i w) = 0 ∧
+    cubicalBoundaryAxis i (cubicalBoundaryAxis i w) = 0 ∧
+    (fun j => cubicalCoboundaryAxis i w j + cubicalBoundaryAxis i w j) =
+      cubicalGamma i w ∧ cubicalGamma i (cubicalGamma i w) = w := by
+  obtain ⟨raise, lower, _⟩ := relations i i w
+  refine ⟨?_, ?_, cubical_boundary_coboundary_axis_eq_gamma i w, cubical_gamma_square i w⟩
+  · funext j
+    have equality := congrFun raise j
+    simp only [Pi.add_apply, Pi.zero_apply] at equality ⊢
+    linear_combination equality / 2
+  · funext j
+    have equality := congrFun lower j
+    simp only [Pi.add_apply, Pi.zero_apply] at equality ⊢
+    linear_combination equality / 2
 
 /-- Read the actual address bit by lowering and then raising.
 The complex content of every selected entry survives unchanged. -/
@@ -56,6 +130,7 @@ theorem self_neg_zero {a : ℂ} (e : a = -a) : a = 0 := by
   have z : 2 * a = 0 := (two_mul a).trans (eq_neg_iff_add_eq_zero.mp e)
   exact (mul_eq_zero.mp z).resolve_left (by norm_num)
 
+/-- The alternating scalar on transverse coordinates. -/
 def det (u v : UniformCell2) := u 0 * v 1 - u 1 * v 0
 
 theorem repeated (u : UniformCell2) : det u u = 0 := by
@@ -68,8 +143,8 @@ namespace C19Bell.SpinTest
 open LeanEinstein.V37Substrate LeanEinstein.Stage1 C19Born C19Pauli
 open LeanDirac (UniformCell2)
 open scoped ComplexConjugate
-open Complex (I)
 
+/-- Conjugate spinor with the opposite axis. -/
 def partner (v : UniformCell2) : UniformCell2 := ![-conj (v 1),conj (v 0)]
 
 theorem other_axis (v : UniformCell2) :
@@ -84,27 +159,63 @@ theorem other_axis (v : UniformCell2) :
   simp [partner]
   exact ⟨by ring,by ring,by ring⟩
 
-def a : ℂ := (1-I)/2
+theorem partner_determinant (v : UniformCell2) :
+    Exchange.det v (partner v) = (Angles.size v : ℂ) := by
+  simp [Exchange.det,partner,Angles.size,
+      Complex.mul_conj,sub_eq_add_neg]
+
+/-- Compatibility with the original equal-strength decomposition. -/
+def a : ℂ := (1-Complex.I)/2
 
 /-- Axis of the repeated input that has the same total as an opposite pair. -/
 def repeatInput (v : UniformCell2) : UniformCell2 :=
-  fun j => a * (v j + I * partner v j)
+  fun j => a * (v j + Complex.I * partner v j)
 
 theorem determinant (v : UniformCell2) :
     Exchange.det (repeatInput v) (repeatInput v) = 0 ∧
     Exchange.det v (partner v) = (Angles.size v : ℂ) := by
-  refine ⟨Exchange.repeated _,?_⟩
-  simp [Exchange.det,partner,Angles.size,Complex.mul_conj,sub_eq_add_neg]
+  exact ⟨Exchange.repeated _, partner_determinant v⟩
 
 end C19Bell.SpinTest
 
 namespace C19Bell.Creation
 open LeanDirac C19Pauli C19Heisenberg C19Born
 
+/-- Complex coefficients of the three cubical directions. -/
 abbrev Weights := Fin 3 → ℂ
 
+/-- Sum of the three signed one-way incidences with the given weights. -/
 def raiseBits (c : Weights) (w : CubicalCell8) : CubicalCell8 :=
   fun j => ∑ i, c i * cubicalCoboundaryAxis i w j
+
+private theorem expand (u v : Weights) (w : CubicalCell8) (a : CubicalCorner) :
+    raiseBits u (raiseBits v w) a =
+      ∑ i, ∑ j, u i * v j * cubicalCoboundaryAxis i (cubicalCoboundaryAxis j w) a := by
+  unfold raiseBits
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases e : cubicalAxisBit i a = 1
+  · simp only [cubicalCoboundaryAxis,e,ite_true,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  · simp [cubicalCoboundaryAxis,e]
+
+/-- The minus sign comes from the incidence relations of the cube. -/
+theorem exchange (u v : Weights) (w : CubicalCell8) :
+    raiseBits u (raiseBits v w) = -raiseBits v (raiseBits u w) := by
+  funext a
+  rw [Pi.neg_apply,expand,expand,Finset.sum_comm (f := fun i j =>
+    v i * u j * cubicalCoboundaryAxis i (cubicalCoboundaryAxis j w) a),
+    ← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
+  have e := congrFun (eq_neg_iff_add_eq_zero.mpr (Bits.relations i j w).1) a
+  rw [e,Pi.neg_apply]
+  ring
 
 theorem axis (i : Fin 3) (w : CubicalCell8) :
     raiseBits (fun k => if k = i then 1 else 0) w = cubicalCoboundaryAxis i w := by
@@ -141,6 +252,7 @@ theorem blocked_iff {w : CubicalCell8} (nz : w 0 ≠ 0) (c : Weights) :
 at any momentum. This uses the canonical readout, not a support ansatz. -/
 def slot (copy : Bool) : Fin 2 := if copy then 1 else 0
 
+/-- Full positive-frequency word in the specified copy. -/
 def electron (copy : Bool) (k : LatticeMomentum) (v : UniformCell2) :=
   embed copy (spinor k v)
 
@@ -216,15 +328,14 @@ the repeated-axis zeros. -/
 theorem twice (c : Weights) (w : CubicalCell8) :
     raiseBits c (raiseBits c w) = 0 := by
   funext j
-  fin_cases j <;> simp [raiseBits,Fin.sum_univ_succ,cubicalCoboundaryAxis,
-    cubicalAxisBit,cubicalBit0,cubicalBit1,cubicalBit2,cubicalFlip,
-    cubicalFlip0,cubicalFlip1,cubicalFlip2,cubicalIncidenceSign] <;> ring
+  exact Exchange.self_neg_zero (congrFun (exchange c c w) j)
 
 /-- A fixed addition to initial data only. Both χ contributions can be
 zero or part of the preparation. All subsequent updates use V3.7. -/
 def plus (p a : C19Born.Field) : C19Born.Field :=
   ⟨p.psi + a.psi, p.chi + a.chi⟩
 
+/-- Subtract a field preparation. -/
 def less (p a : C19Born.Field) : C19Born.Field :=
   ⟨p.psi - a.psi, p.chi - a.chi⟩
 

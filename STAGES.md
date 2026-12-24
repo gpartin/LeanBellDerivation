@@ -52,3 +52,52 @@ Addition and Propagation treat summed data and free evolution.
 Paths and Record evaluate two ordered launches.
 Comparison and Pairs prove the classification and the limits of summed inputs.
 Run python verify.py to build the source and check dependencies and axioms.
+
+## v1.43.0 · Standalone backport of LeanPool #1511
+
+C19Workspace indexed BellExclusionSource at 4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed
+and refreshed public discovery. Keep CornerPair.full_sector, CornerPair.no_sum_decision,
+DirectExclusion.native_zero and all eight published statements. Reuse the merged
+proof organization from 3c51ce2acb316e4344448d6b2fa16361eeaee91c.
+Keep Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 for AlternatingMap.eq_smul_basis_det.
+Reuse cubicalCoboundaryAxis and both embedding injections from LeanDiracDerivation
+3dea633b9ffa47e35a7635211b951ea493977ada. Prove signed insertion on active axes locally
+in place of the downstream Tau Ceti interface. Use C19Born.Optics.quarter, C19Born.run
+and C19Born.areaLap from LeanBornRuleDerivation c930649f21c6e2b3b2f2c90aeff3a74fea681242.
+Retain the V3.7 wedge from C19Core 256162ba4119650411258c4776638458ad21a481,
+the C19 neighbor rule, complex triples, two initial layers and free updates.
+No action, unit, preparation, detector or dependency changes.
+
+Test at fixed momentum in each positive-energy copy. Distinguish arbitrary real
+steps in identities from strictly positive steps in response and uniqueness.
+Check the published signatures against the standalone declarations and trace
+their dependencies. The response to repeated input need not vanish.
+No physical occupancy inference or continuum approximation.
+
+### Relationship to the reviewed port
+
+The [merged proof](https://github.com/LeanPool/lean-pool/tree/3c51ce2acb316e4344448d6b2fa16361eeaee91c/LeanPool/C19Exclusion)
+uses [Tau Ceti's exterior coordinates](https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/LinearAlgebra/ExteriorAlgebra/Coordinates.lean#L95-L190).
+Here `Bits.insert_ordered` proves the sign locally for any linearly ordered axis type.
+Removing the smaller axis changes the count below the larger one by one.
+The reverse removal leaves the smaller axis's count unchanged. The two orders
+therefore have opposite signs. `Bits.coordinates_coboundary` checks this rule
+against all eight corners. The rule acts on direction bits of a single word.
+
+The [finite Fock construction](https://github.com/LeanPool/lean-pool/blob/4b710ecf594c19f0734730fd686141c3042ec5a4/LeanPool/FiniteRingFermionSupport/C174Fock.lean#L242-L245)
+is a related independent calculation. The [Dirac decomposition](https://github.com/LeanPool/lean-pool/blob/4b710ecf594c19f0734730fd686141c3042ec5a4/LeanPool/LatticeDiracDerivation/SpinorSectorBasis.lean#L118-L128)
+provides context for the two fixed copies. The [two earlier arrival contrasts](https://github.com/LeanPool/lean-pool/blob/4b710ecf594c19f0734730fd686141c3042ec5a4/LeanPool/C19Born/Memory.lean#L306-L324)
+use separate readings. Here `CornerPair.live_record` evaluates an ordered determinant
+on consecutive layers at a common site. At positive step size the coefficient
+is nonzero, enabling the [Mathlib determinant identity](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Determinant.lean#L645-L652)
+to classify all alternating scalar tests on the fixed sector.
+
+### v1.43.0 verification
+
+Lean 4.36.0 verified all 12 modules using the unchanged 14 dependency revisions.
+`Audit.lean` checks the eight accepted statement types by applying the standalone
+proofs directly. Its 42 dependency checks and module-wide axiom audit passed.
+The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+All original public names remain available, including the original rotation
+and determinant interfaces. C19Workspace's local reference search found no
+external direct users of the two headline CornerPair theorems in its index.

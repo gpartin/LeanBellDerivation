@@ -1,3 +1,10 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
+Authors: G. D. Partin
+Adapted for standalone LeanBellDerivation from LeanPool #1511. See THIRD_PARTY_NOTICES.md.
+-/
+
 import LeanBellDerivation.Exclusion.Directions
 import LeanDirac.LorentzSpin
 import LeanDirac.PositiveFrequencyCurrentBridge
@@ -10,30 +17,32 @@ namespace C19Bell.Whole
 open LeanDirac C19Heisenberg C19Pauli C19Born
 open Creation (electron)
 
+/-- Two corner indices with complex entries. -/
 abbrev Table := CubicalCorner → CubicalCorner → ℂ
+/-- Ordinary ordered product of two words. -/
 def product (a b : CubicalCell8) : Table := fun i j => a i * b j
+/-- Interchange the two indices. -/
 def swap (t : Table) : Table := fun i j => t j i
 
-private theorem inject_zero (copy : Bool) (p : CubicalCell4) (z : embed copy p = 0) :
-    p = 0 := by
-    funext j
-    have l := congrFun z 0
-    have m := congrFun z 1
-    have n := congrFun z 4
-    have p := congrFun z 5
-    cases copy <;> fin_cases j <;>
-      simp [embed,cubicalDiracEmbedMinus,cubicalDiracEmbedPlus,
-        cubicalEmbedMinus,cubicalEmbedPlus,standardToCubicalMinus,standardToCubicalPlus]
-        at l m n p ⊢ <;> assumption
+private theorem embed_injective (copy : Bool) : Function.Injective (embed copy) := by
+  cases copy
+  · exact cubical_dirac_embed_minus_injective
+  · exact cubical_dirac_embed_plus_injective
+
+private theorem frequency_scale_ne_zero (k : LatticeMomentum) :
+    (positiveFrequencyScale chi0 (shellEnergy k) : ℂ) ≠ 0 := by
+  apply Complex.ofReal_ne_zero.mpr
+  have := shell_pos k
+  unfold positiveFrequencyScale chi0
+  positivity
+
 theorem nonzero (copy : Bool) (k : LatticeMomentum) {u : UniformCell2} (hu : u ≠ 0) :
     electron copy k u ≠ 0 := by
   intro z
-  have e := inject_zero copy (spinor k u) z
+  have hz : embed copy 0 = 0 := by
+    simpa using! embed_linear copy 0 0 (spinor k u) (spinor k u)
+  have e : spinor k u = 0 := embed_injective copy (z.trans hz.symm)
   apply hu
-  have hp : 0 < positiveFrequencyScale chi0 (shellEnergy k) := by
-    have := shell_pos k
-    unfold positiveFrequencyScale chi0
-    positivity
   unfold spinor canonicalSpectralMomentumReadout at e
   rw [canonical_spectral_readout_positive_phase _ _ _ _ _ (shell_pos _).ne'] at e
   funext j
@@ -41,7 +50,7 @@ theorem nonzero (copy : Bool) (k : LatticeMomentum) {u : UniformCell2} (hu : u �
     fin_cases j
     · exact congrFun e 0
     · exact congrFun e 1
-  exact (mul_eq_zero.mp r).resolve_left (Complex.ofReal_ne_zero.mpr hp.ne')
+  exact (mul_eq_zero.mp r).resolve_left (frequency_scale_ne_zero k)
 
 theorem unsigned (a b : CubicalCell8) : swap (product a b) = product b a := by
   funext i j
@@ -65,8 +74,10 @@ theorem full_pair (c d : Bool) (k l : LatticeMomentum) {u v : UniformCell2}
     swap (product a b) = product b a ∧ swap (product a b) ≠ -product a b :=
   ⟨unsigned _ _,nonalternating (nonzero c k hu) (nonzero d l hv)⟩
 
+/-- Signed flip on the first index. -/
 def first (k : Fin 3) (t : Table) : Table := fun i j =>
   cubicalGamma k (fun a => t a j) i
+/-- Signed flip on the second index. -/
 def second (k : Fin 3) (t : Table) : Table := fun i j =>
   cubicalGamma k (t i) j
 
@@ -119,12 +130,15 @@ open LeanDirac C19Heisenberg C19Pauli C19Born
 open Creation (electron)
 open Complex (I)
 
+/-- Momentum scaled by the C19 continuum speed. -/
 def p (k : LatticeMomentum) (i : Fin 3) := c19ContinuumSpeed * k i
 
+/-- The positive spectral equation in standard coordinates. -/
 def shell4 (k : LatticeMomentum) (z : CubicalCell4) : Prop :=
   cubicalStandardHamiltonian chi0 (p k 0) (p k 1) (p k 2) z =
     fun j => (shellEnergy k : ℂ) * z j
 
+/-- The positive spectral equation on all eight corners. -/
 def shell8 (k : LatticeMomentum) (z : CubicalCell8) : Prop :=
   cubicalNativeHamiltonian chi0 (p k 0) (p k 1) (p k 2) z =
     fun j => (shellEnergy k : ℂ) * z j
@@ -153,14 +167,14 @@ private theorem determined {k : LatticeMomentum} {z w : CubicalCell4}
   · exact h1
   · have l := congrFun a 2
     have r := congrFun b 2
-    simp [cubicalStandardHamiltonian,cubicalStandardBeta,cubicalStandardSpatial,
+    simp only [cubicalStandardHamiltonian,cubicalStandardBeta,cubicalStandardSpatial,
       cubicalStandardAlphaX,cubicalStandardAlphaY,cubicalStandardAlphaZ,h0,h1] at l r
     apply mul_left_cancel₀ nz
     change _ * z 2 = _ * w 2
     linear_combination r - l
   · have l := congrFun a 3
     have r := congrFun b 3
-    simp [cubicalStandardHamiltonian,cubicalStandardBeta,cubicalStandardSpatial,
+    simp only [cubicalStandardHamiltonian,cubicalStandardBeta,cubicalStandardSpatial,
       cubicalStandardAlphaX,cubicalStandardAlphaY,cubicalStandardAlphaZ,h0,h1] at l r
     apply mul_left_cancel₀ nz
     change _ * z 3 = _ * w 3
@@ -170,11 +184,7 @@ theorem complete (k : LatticeMomentum) (z : CubicalCell4) :
     shell4 k z ↔ ∃ u, spinor k u = z := by
   refine ⟨fun e => ?_,by rintro ⟨u,rfl⟩; exact forward _ _⟩
   let s : ℂ := positiveFrequencyScale chi0 (shellEnergy k)
-  have hs : s ≠ 0 := by
-    apply Complex.ofReal_ne_zero.mpr
-    have := shell_pos k
-    unfold positiveFrequencyScale chi0
-    positivity
+  have hs : s ≠ 0 := Whole.frequency_scale_ne_zero k
   let u : UniformCell2 := ![z 0 / s,z 1 / s]
   refine ⟨u,determined (forward k u) e ?_ ?_⟩
   · rw [form]
@@ -182,22 +192,19 @@ theorem complete (k : LatticeMomentum) (z : CubicalCell4) :
   · rw [form]
     exact mul_div_cancel₀ _ hs
 
-private theorem embedInj (b : Bool) : Function.Injective (embed b) := by
-  cases b
-  · exact cubical_dirac_embed_minus_injective
-  · exact cubical_dirac_embed_plus_injective
-
 private theorem combo (k : LatticeMomentum) (a b : ℂ) (u v : UniformCell2) :
     spinor k (fun j => a*u j + b*v j) = fun j => a*spinor k u j + b*spinor k v j := by
   rw [form,form,form]
   funext j
   fin_cases j <;> simp [normalizedPositiveFrequencyEmbedding,positivePauliSpatial] <;> ring
 
+/-- Linear inclusion of the specified Dirac copy. -/
 def copyMap (b : Bool) : CubicalCell4 →ₗ[ℂ] CubicalCell8 where
   toFun := embed b
   map_add' u v := by simpa using! embed_linear b 1 1 u v
   map_smul' t u := by simpa using! embed_linear b t 0 u u
 
+/-- Positive-frequency embedding in one copy. -/
 def mode (b : Bool) (k : LatticeMomentum) : UniformCell2 →ₗ[ℂ] CubicalCell8 where
   toFun := electron b k
   map_add' u v := by
@@ -209,7 +216,17 @@ def mode (b : Bool) (k : LatticeMomentum) : UniformCell2 →ₗ[ℂ] CubicalCell
     simpa using! (congrArg (embed b) (combo k t 0 u u)).trans
       (embed_linear b t 0 _ _)
 
+/-- The full positive-frequency word determines both input spin coordinates. -/
+theorem mode_injective (b : Bool) (k : LatticeMomentum) : Function.Injective (mode b k) := by
+  intro u v equal
+  by_contra different
+  apply Whole.nonzero b k (sub_ne_zero.mpr different)
+  change mode b k (u - v) = 0
+  rw [map_sub, equal, sub_self]
+
+/-- Image of the positive-frequency embedding. -/
 def sector (b : Bool) (k : LatticeMomentum) := LinearMap.range (mode b k)
+/-- Image of the four-component inclusion. -/
 def copySpace (b : Bool) := LinearMap.range (copyMap b)
 
 private theorem bridge (b : Bool) (k : LatticeMomentum) (z : CubicalCell4) :
@@ -220,10 +237,10 @@ private theorem bridge (b : Bool) (k : LatticeMomentum) (z : CubicalCell4) :
     · exact cubical_hamiltonian_intertwines_minus _ _ _ _ _
     · exact cubical_hamiltonian_intertwines_plus _ _ _ _ _
   have s : embed b (fun j => (shellEnergy k : ℂ) * z j) =
-      fun j => (shellEnergy k : ℂ) * embed b z j := by
-    simpa using! embed_linear b (shellEnergy k) 0 z z
+      fun j => (shellEnergy k : ℂ) * embed b z j :=
+    map_smul (copyMap b) (shellEnergy k : ℂ) z
   unfold shell8 shell4
-  rw [e,← s,(embedInj b).eq_iff]
+  rw [e,← s,(Whole.embed_injective b).eq_iff]
 
 /-- The range really exhausts the positive eigenvectors in this copy. -/
 theorem characterize (b : Bool) (k : LatticeMomentum) (x : CubicalCell8) :
@@ -237,13 +254,7 @@ theorem characterize (b : Bool) (k : LatticeMomentum) (x : CubicalCell8) :
 
 theorem dimension (b : Bool) (k : LatticeMomentum) :
     Module.finrank ℂ (sector b k) = 2 := by
-  have inj : Function.Injective (mode b k) := by
-    intro u v e
-    by_contra ne
-    apply Whole.nonzero b k (sub_ne_zero.mpr ne)
-    change mode b k (u-v) = 0
-    rw [map_sub,e,sub_self]
-  rw [sector,LinearMap.finrank_range_of_inj inj]
+  rw [sector,LinearMap.finrank_range_of_inj (mode_injective b k)]
   simp [UniformCell2]
 
 theorem opposite (b : Bool) (k : LatticeMomentum) {u : UniformCell2} (hu : u ≠ 0) :
@@ -254,11 +265,9 @@ theorem opposite (b : Bool) (k : LatticeMomentum) {u : UniformCell2} (hu : u ≠
   let v := SpinTest.partner u
   change c 0 • mode b k u + c 1 • mode b k v = 0 at rel
   rw [← map_smul,← map_smul,← map_add] at rel
-  have z : c 0 • u + c 1 • v = 0 := by
-    by_contra nz
-    exact Whole.nonzero b k nz rel
+  have z : c 0 • u + c 1 • v = 0 := ((mode b k).map_eq_zero_iff (mode_injective b k)).mp rel
   have hz : Exchange.det u v ≠ 0 := by
-    rw [(SpinTest.determinant u).2]
+    rw [SpinTest.partner_determinant]
     exact Complex.ofReal_ne_zero.mpr (Angles.size_pos hu).ne'
   have p : c 0 * u 0 + c 1 * v 0 = 0 := congrFun z 0
   have q : c 0 * u 1 + c 1 * v 1 = 0 := congrFun z 1

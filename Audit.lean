@@ -28,6 +28,94 @@ open Lean Elab Command C19Bell
 #check C19Bell.CornerPair.no_sum_decision
 #print axioms C19Bell.CornerPair.no_sum_decision
 
+
+-- The eight accepted types and proof terms from LeanPool #1511 at 3c51ce2.
+-- Adapted as standalone examples. See THIRD_PARTY_NOTICES.md and LICENSE-LeanPool.
+section SubmittedStatements
+
+open LeanDirac (UniformCell2 CubicalCell8 LatticeMomentum)
+open LeanEinstein.Stage1 LeanEinstein.V37Substrate C19Born
+open C19Bell C19Bell.CornerPair C19Bell.SpinDimension C19Bell.NativePair
+open C19Bell.Creation (raiseBits Weights electron)
+open C19Bell.SpinTest (partner)
+open C19Bell.DirectExclusion (Test diagonal amp)
+open C19Bell.SharedCorner (record)
+
+-- problem_exchange
+example :
+    ∀ (u v : C3) (w : CubicalCell8),
+      raiseBits u (raiseBits v w) = -raiseBits v (raiseBits u w) :=
+  _root_.C19Bell.CornerPair.exchange
+
+-- problem_bonds
+example :
+    ∀ (q : C19Born.Field) (w : CubicalCell8) (_root : w 0 = 1),
+      lap (fun x => twoBits (raiseBits (q.chi x) (raiseBits (q.psi x) w))) = areaLap q :=
+  _root_.C19Bell.CornerPair.bonds
+
+-- problem_full_sector
+example :
+    ∀ (b : Bool) (k : LatticeMomentum) (x y : CubicalCell8)
+      (_hx : x ∈ copySpace b) (_ex : shell8 k x) (_hy : y ∈ copySpace b) (_ey : shell8 k y)
+      (_nx : x ≠ 0),
+      ∃ u v : UniformCell2, mode b k u = x ∧ mode b k v = y ∧
+        (∀ a, mode b k a = x → a = u) ∧ (∀ a, mode b k a = y → a = v) ∧
+        (pair u v = 0 ↔ ∃ z : ℂ, y = z • x) ∧
+        pair u (partner u) ≠ 0 ∧ LinearIndependent ℂ ![x,mode b k (partner u)] :=
+  _root_.C19Bell.CornerPair.full_sector
+
+-- problem_live_record
+example :
+    ∀ (h : ℝ) (u v : UniformCell2) (w : CubicalCell8),
+      let f := SharedCorner.flow h u v
+      FreelyEvolves h f ∧
+      raiseBits ((f 2).psi (Optics.tip 0)) (raiseBits ((f 3).psi (Optics.tip 0)) w) 6 =
+        128 * (h:ℂ)^6 * pair u v w 6 :=
+  _root_.C19Bell.CornerPair.live_record
+
+-- problem_classification
+example :
+    ∀ {h : ℝ} (_hh : 0 < h) (B : Test) (b : Bool) (k : LatticeMomentum),
+      diagonal B b k ↔
+        ∃! c : ℂ, ∀ u v, amp B b k u v = c * record h u v :=
+  _root_.C19Bell.DirectExclusion.classification
+
+-- problem_comparison
+example :
+    ∀ {h : ℝ} (_hh : 0 < h) (bg : Data) (load : CubicalCell8 → Data)
+      (read : History → ℂ) (b : Bool) (k : LatticeMomentum) {u : UniformCell2} (_hu : u ≠ 0),
+      let v := partner u
+      let L := fun w => load (mode b k w)
+      let R := fun a c => read (launch h bg (L a) (L c))
+      LinearIndependent ℂ ![mode b k u,mode b k v] ∧
+      record h u u = 0 ∧ record h u v ≠ 0 ∧
+      Creation.electron b k (C19Pauli.Receiver.transverse (SharedCorner.changeP h u u)) ≠ 0 ∧
+      (‖record h u v‖ ≤ ‖R u v - record h u v‖ ∨
+        ‖record h u v‖ ≤ ‖R v u - record h v u‖) ∧
+      ¬ (R u v = record h u v ∧ R v u = record h v u) :=
+  _root_.C19Bell.DirectExclusion.comparison
+
+-- problem_no_exclusion
+example :
+    ∀ (copy : Bool) (k : LatticeMomentum),
+      ¬ ∃ choose : UniformCell2 → Weights, ∀ v : UniformCell2, v ≠ 0 →
+        raiseBits (choose v) (electron copy k v) = 0 ∧
+        raiseBits (choose v) (electron copy k (SpinTest.partner v)) ≠ 0 :=
+  _root_.C19Bell.Creation.no_exclusion
+
+-- problem_no_sum_decision
+example :
+    ∀ (h : ℝ) (prep : CubicalCell8 → Data) (b : Bool)
+      (k : LatticeMomentum) {u : UniformCell2} (_hu : u ≠ 0),
+      let start := fun x y => prep (mode b k x + mode b k y)
+      let f := fun x y => run h (start x y).1 (start x y).2
+      ¬ ∃ accept : History → Prop, ∀ x y : UniformCell2,
+        Angles.size x = Angles.size u → Angles.size y = Angles.size u →
+        (accept (f x y) ↔ pair x y ≠ 0) :=
+  _root_.C19Bell.CornerPair.no_sum_decision
+
+end SubmittedStatements
+
 -- Inspect the compiled declarations, including auxiliary proofs.
 run_cmd do
   let env ← getEnv
@@ -49,16 +137,27 @@ run_cmd do
       ``CornerPair.dirac_iff, ``CornerPair.verdict]),
     (``CornerPair.no_sum_decision, [``DirectExclusion.same_total, ``CornerPair.zero_iff,
       ``CornerPair.verdict, ``C19Born.run]),
-    (``CornerPair.exchange, [``Bits.relations, ``Creation.raiseBits]),
+    (``Bits.address, [``Bits.relations]),
+    (``SpinTest.determinant, [``SpinTest.partner_determinant, ``Exchange.repeated]),
+    (``SharedCorner.relay, [``SharedCorner.first_area, ``Whole.atD_ne_second, ``vacant_axial]),
+    (``SharedCorner.flow, [``C19Born.Optics.quarter, ``C19Born.run]),
+    (``SharedCorner.record_partner_ne_zero, [``SpinTest.partner_determinant, ``SharedCorner.recorded]),
+    (``SharedCorner.record_self, [``SharedCorner.recorded, ``Exchange.repeated]),
+    (``SharedCorner.record_swap, [``SharedCorner.recorded]),
+    (``Creation.exchange, [``Bits.relations, ``Creation.raiseBits]),
+    (``Creation.twice, [``Creation.exchange]),
+    (``CornerPair.exchange, [``Creation.exchange]),
     (``CornerPair.components, [``Creation.raiseBits, ``LeanEinstein.V37Substrate.wedge]),
     (``CornerPair.area, [``CornerPair.components]),
-    (``CornerPair.native, [``CornerPair.area, ``Count.W, ``Arrival.memory]),
-    (``CornerPair.bonds, [``CornerPair.native, ``C19Born.areaLap]),
+    (``CornerPair.native_area, [``CornerPair.area, ``Count.W]),
+    (``CornerPair.native_memory, [``CornerPair.area, ``Arrival.memory]),
+    (``CornerPair.native, [``CornerPair.native_area, ``CornerPair.native_memory]),
+    (``CornerPair.bonds, [``CornerPair.native_area, ``C19Born.areaLap]),
     (``CornerPair.amplitude, [``CornerPair.components, ``C19Pauli.Action.lift2]),
-    (``CornerPair.spin_test, [``Creation.twice, ``CornerPair.exchange, ``SpinTest.determinant]),
+    (``CornerPair.spin_test, [``Creation.twice, ``CornerPair.exchange, ``SpinTest.partner_determinant]),
     (``CornerPair.zero_iff, [``CornerPair.amplitude]),
-    (``CornerPair.dirac_iff, [``CornerPair.zero_iff, ``Whole.nonzero, ``SpinDimension.mode]),
-    (``CornerPair.live_record, [``CornerPair.native, ``SharedCorner.live, ``SharedCorner.recorded]),
+    (``CornerPair.dirac_iff, [``CornerPair.zero_iff, ``SpinDimension.mode_injective, ``Whole.nonzero]),
+    (``CornerPair.live_record, [``CornerPair.native_memory, ``SharedCorner.live, ``SharedCorner.recorded]),
     (``CornerPair.verdict, [``CornerPair.spin_test, ``CornerPair.zero_iff,
       ``SpinDimension.opposite, ``Creation.no_exclusion]),
     (``DirectExclusion.loop_sign, [``LeanDirac.cubical_gamma_anticommute,
@@ -66,13 +165,17 @@ run_cmd do
     (``DirectExclusion.joint_loop, [``DirectExclusion.loop_sign]),
     (``DirectExclusion.one_word, [``DirectExclusion.joint_loop, ``Exchange.self_neg_zero]),
     (``DirectExclusion.exchange_sign, [``SpinDimension.mode, ``Exchange.self_neg_zero]),
-    (``DirectExclusion.classification, [``DirectExclusion.exchange_sign, ``SharedCorner.recorded]),
-    (``DirectExclusion.opposite_iff, [``DirectExclusion.classification, ``SharedCorner.controls]),
-    (``DirectExclusion.native_zero, [``NativePair.labels, ``NativePair.mixed,
-      ``DirectExclusion.exchange_sign, ``C19Born.next_step]),
-    (``DirectExclusion.order_error, [``NativePair.labels]),
+    (``DirectExclusion.classification, [``AlternatingMap.eq_smul_basis_det,
+      ``SharedCorner.recorded, ``SharedCorner.record_self]),
+    (``DirectExclusion.opposite_iff, [``DirectExclusion.classification,
+      ``SharedCorner.record_partner_ne_zero]),
+    (``NativePair.labels, [``NativePair.launch_comm, ``C19Born.next_step]),
+    (``NativePair.mixed, [``NativePair.response_comm]),
+    (``DirectExclusion.native_zero, [``NativePair.launch_comm, ``NativePair.response_comm,
+      ``DirectExclusion.exchange_sign]),
+    (``DirectExclusion.order_error, [``NativePair.launch_comm]),
     (``DirectExclusion.comparison, [``DirectExclusion.order_error, ``SpinDimension.opposite,
-      ``SharedCorner.controls]),
+      ``SharedCorner.record_partner_ne_zero, ``SharedCorner.arrives, ``SharedCorner.record_swap]),
     (``DirectExclusion.same_total, [``SpinDimension.mode, ``SpinTest.other_axis]),
     (``DirectExclusion.same_decision, [``DirectExclusion.same_total, ``C19Born.free]),
     (``Trial.ofRegions, [``axis_bound]),

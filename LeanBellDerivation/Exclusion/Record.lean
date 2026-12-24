@@ -1,3 +1,10 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-LeanPool.
+Authors: G. D. Partin
+Adapted for standalone LeanBellDerivation from LeanPool #1511. See THIRD_PARTY_NOTICES.md.
+-/
+
 import LeanBellDerivation.Exclusion.Paths
 
 /-! # Ordered response of the two live fields -/
@@ -9,14 +16,12 @@ open LeanEinstein.V37Substrate LeanEinstein.Stage1 C19Born C19Pauli
 open Stage1Native Stage1Native.SharedAction
 open C19Born.Optics (tip overlap)
 open LeanDirac (UniformCell2)
-open Arrival (memory rot)
-open scoped ComplexConjugate
-open Whole (atD routeWeight)
+open Whole (atD atD_ne_second routeWeight)
 
 theorem first_area (u v : UniformCell2) (d : C19Neighbor) (p : atD d ≠ tip 8) (j : Fin 3) :
     areaLap (seed u v) (atD d) j - areaLap (seed u 0) (atD d) j =
     -(routeWeight d : ℂ) * wedge Receiver.axial (Action.lift2 v) j := by
-  have q : atD d ≠ tip 1 := by fin_cases d <;> decide
+  have q := atD_ne_second d
   unfold areaLap lap scalarC19Laplacian routeWeight
   rw [← Finset.sum_sub_distrib,Complex.ofReal_sum,← Finset.sum_neg_distrib,Finset.sum_mul]
   apply Finset.sum_congr rfl
@@ -31,7 +36,6 @@ theorem first_area (u v : UniformCell2) (d : C19Neighbor) (p : atD d ≠ tip 8) 
     ring
   · simp [Count.W,seed,p,q,l]
 
-set_option maxHeartbeats 900000 in
 theorem relay (h : ℝ) (u v : UniformCell2) (d : C19Neighbor) (j : Fin 3) :
     Count.W (flow h u v 2) (atD d) j - Count.W (flow h u 0 2) (atD d) j =
       2*(h:ℂ)^2 * (routeWeight d : ℂ) * wedge Receiver.axial (Action.lift2 v) j := by
@@ -42,21 +46,24 @@ theorem relay (h : ℝ) (u v : UniformCell2) (d : C19Neighbor) (j : Fin 3) :
     have a := occupied h u v
     simp only [cell,Prod.mk.injEq] at a
     simp [Count.W,p,z,a.1,a.2]
-  have q : atD d ≠ tip 1 := by fin_cases d <;> decide
+  have q := atD_ne_second d
   have z (a b : UniformCell2) : (seed a b).psi (atD d) = 0 := by simp [seed,p,q]
   have r (i : Fin 3) := sub_eq_iff_eq_add.mp (first_area u v d p i)
   simp only [Count.W,vacant h u v _ p q,vacant h u 0 _ p q]
   rw [second,second]
   have ax (a b : UniformCell2) : (seed a b).chi (atD d) = Receiver.axial := rfl
-  fin_cases j <;> simp only [wedge,C19Born.next,advance,gradP,z,ax,c3Add,c3ScaleReal,adj,r] <;>
+  fin_cases j <;> simp only [wedge,C19Born.next,advance,gradP,
+    z,ax,c3Add,
+      c3ScaleReal,adj,r] <;>
     norm_num [Receiver.axial,wedge,Action.lift2,map_ofNat] <;> ring
 
-set_option maxHeartbeats 900000 in
 theorem opposite_area (h : ℝ) (u v : UniformCell2) (j : Fin 3) :
     areaLap (flow h u v 2) (tip 0) j - areaLap (flow h u 0 2) (tip 0) j =
       -16*(h:ℂ)^2 * wedge Receiver.axial (Action.lift2 v) j := by
-  have c : Count.W (flow h u v 2) (tip 0) = Count.W (flow h u 0 2) (tip 0) := by
-    simp only [Count.W,(early h u v).1,(early h u v).2,(early h u 0).1,(early h u 0).2]
+  have c : Count.W (flow h u v 2) (tip 0) =
+      Count.W (flow h u 0 2) (tip 0) := by
+    simp only [Count.W,(early h u v).1,(early h u v).2,
+      (early h u 0).1,(early h u 0).2]
   unfold Count.W at c
   have w : ∑ d : C19Neighbor, (c19Weight d : ℂ) * (routeWeight d : ℂ) = 8 := by
     exact_mod_cast Whole.weights
@@ -83,15 +90,18 @@ open LeanEinstein.V37Substrate LeanEinstein.Stage1 C19Born C19Pauli
 open Stage1Native Stage1Native.SharedAction
 open C19Born.Optics (tip overlap)
 open LeanDirac (UniformCell2)
-open Arrival (memory rot)
+open Arrival (memory)
 open scoped ComplexConjugate
 
+/-- Difference of the matter fields with the second launch present and absent. -/
 def changeP (h : ℝ) (u v : UniformCell2) :=
   (flow h u v 3).psi (tip 0) - (flow h u 0 3).psi (tip 0)
 
+/-- Difference of the axial substrate entries with and without the second launch. -/
 def changeC (h : ℝ) (u v : UniformCell2) :=
   (flow h u v 3).chi (tip 0) 2 - (flow h u 0 3).chi (tip 0) 2
 
+/-- Ordered matter area at the common sampling site. -/
 def record (h : ℝ) (u v : UniformCell2) :=
   memory (flow h u v 2) (flow h u v 3) (tip 0)
 
@@ -115,7 +125,8 @@ theorem matter (h : ℝ) (u v : UniformCell2) :
   funext j
   simp only [Pi.sub_apply,C19Born.next,advance,gradP,z]
   rw [(early h u v).1,(early h u v).2,(early h u 0).1,(early h u 0).2]
-  fin_cases j <;> simp only [c3Add,c3ScaleReal,adj] <;>
+  fin_cases j <;> simp only [c3Add,
+      c3ScaleReal,adj] <;>
     norm_num [splitArea h u v,Receiver.axial,Action.lift2,wedge,Corner.times,map_ofNat] <;> ring
 
 theorem substrate (h : ℝ) (u v : UniformCell2) :
@@ -125,7 +136,8 @@ theorem substrate (h : ℝ) (u v : UniformCell2) :
   have z (b : UniformCell2) : (flow h u b 1).chi (tip 0) = Receiver.axial := rfl
   simp only [C19Born.next,advance,gradC,same_lap h u v,z]
   rw [(early h u v).1,(early h u v).2,(early h u 0).1,(early h u 0).2]
-  simp only [c3Add,c3ScaleReal,adj]
+  simp only [c3Add,
+      c3ScaleReal,adj]
   rw [splitArea h u v 1,splitArea h u v 2]
   norm_num [wedge,Receiver.axial,Corner.times,Action.lift2,overlap,map_ofNat]
   ring
@@ -159,23 +171,33 @@ open LeanEinstein.V37Substrate LeanEinstein.Stage1 C19Born C19Pauli
 open Stage1Native Stage1Native.SharedAction
 open C19Born.Optics (tip overlap)
 open LeanDirac (UniformCell2)
-open Arrival (memory rot)
 open scoped ComplexConjugate
 open SpinTest (partner)
+
+theorem record_self (h : ℝ) (u : UniformCell2) : record h u u = 0 := by
+  rw [recorded, Exchange.repeated, mul_zero]
+
+theorem record_swap (h : ℝ) (u v : UniformCell2) : record h v u = -record h u v := by
+  rw [recorded, recorded]
+  unfold Exchange.det
+  ring
+
+theorem record_partner_ne_zero {h : ℝ} (hh : 0 < h) {u : UniformCell2} (hu : u ≠ 0) :
+    record h u (partner u) ≠ 0 := by
+  rw [recorded, SpinTest.partner_determinant]
+  exact mul_ne_zero
+    (mul_ne_zero (by norm_num) (pow_ne_zero 6 (Complex.ofReal_ne_zero.mpr hh.ne')))
+    (Complex.ofReal_ne_zero.mpr (Angles.size_pos hu).ne')
 
 theorem order (h : ℝ) (u v : UniformCell2) :
     record h v u = -record h u v ∧ changeC h v u = conj (changeC h u v) ∧
     changeP h u v = changeP h 0 v ∧ changeP h v u = changeP h 0 u := by
-  refine ⟨?_,?_,(matter h u v).trans (matter h 0 v).symm,
+  refine ⟨record_swap h u v,?_,(matter h u v).trans (matter h 0 v).symm,
     (matter h v u).trans (matter h 0 u).symm⟩
-  · rw [recorded,recorded]
-    unfold Exchange.det
-    ring
-  · rw [substrate,substrate]
-    simp [overlap,mul_comm]
-    left
-    rw [map_ofNat,map_ofNat]
-    ring
+  rw [substrate,substrate]
+  simp only [map_mul,map_div₀,map_pow,Complex.conj_ofReal,map_ofNat]
+  congr 1
+  simp [overlap,mul_comm]
 
 theorem arrives {h : ℝ} (hh : 0 < h) (u : UniformCell2) {v : UniformCell2}
     (hv : v ≠ 0) (c : Bool) (k : LeanDirac.LatticeMomentum) :
@@ -199,21 +221,20 @@ theorem controls {h : ℝ} (hh : 0 < h) {u : UniformCell2} (hu : u ≠ 0)
   have z : (h:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hh.ne'
   have sz : (Angles.size u:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (Angles.size_pos hu).ne'
   have self : overlap u u = (Angles.size u:ℂ) := by
-    simp only [overlap,Angles.size,Complex.ofReal_add,← Complex.mul_conj]
+    simp only [overlap,Angles.size,
+      Complex.ofReal_add,← Complex.mul_conj]
     ring
   have oth : overlap u (partner u) = 0 := by
     simp [overlap,partner]
     ring
   have e : partner u ≠ 0 := by
     intro zero
-    have r := (SpinTest.determinant u).2
+    have r := SpinTest.partner_determinant u
     rw [zero] at r
     apply sz
     simp [← r,Exchange.det]
-  refine ⟨?_,?_,(order h u (partner u)).1,?_,?_,arrives hh u hu c k,arrives hh u e c k⟩
-  · rw [recorded,Exchange.repeated,mul_zero]
-  · rw [recorded,(SpinTest.determinant u).2]
-    exact mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 6 z)) sz
+  refine ⟨record_self h u,record_partner_ne_zero hh hu,record_swap h u (partner u),?_,?_,
+    arrives hh u hu c k,arrives hh u e c k⟩
   · rw [substrate,self]
     exact mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 6 z)) sz
   · rw [substrate,oth,mul_zero]
