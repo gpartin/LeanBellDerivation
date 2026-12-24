@@ -23,6 +23,16 @@ open Lean Elab Command C19Bell
 #print axioms SingletLaw.all_angles
 #print axioms SingletLaw.separated_gap
 
+#check C19Born.unique_run
+#check SharedMemory.reverse_step
+#check SharedMemory.reverse_run
+#check SharedMemory.recover_corner
+#check SharedMemory.recover_local
+#check SharedMemory.angle_gap
+#check SharedMemory.after_corner
+#print axioms SharedMemory.recover_local
+#print axioms SharedMemory.after_corner
+
 #check C19Bell.CornerPair.exchange
 #print axioms C19Bell.CornerPair.exchange
 #check C19Bell.CornerPair.bonds
@@ -197,6 +207,13 @@ run_cmd do
       ``SharedCorner.live, ``SingletLaw.correlation_law]),
     (``SingletLaw.separated_gap, [``SingletLaw.table_witness, ``SingletLaw.correlation_law,
       ``SharedCorner.live, ``contrast_score, ``common_bound, ``Trial.separated, ``mismatch]),
+    (``SharedMemory.recover_local, [``layers, ``step_local]),
+    (``SharedMemory.recover_corner, [``SharedCorner.live, ``SharedCorner.recorded,
+      ``SharedMemory.reverse_step, ``C19Born.unique_step, ``C19Born.next_step]),
+    (``SharedMemory.angle_gap, [``memory_bound, ``Trial.separated, ``four_numbers,
+      ``mismatch, ``contrast_score]),
+    (``SharedMemory.after_corner, [``SharedMemory.recover_corner,
+      ``SharedMemory.same_history, ``SharedMemory.angle_gap, ``C19Born.unique_run]),
     (``Trial.ofRegions, [``axis_bound]),
     (``Trial.separated, [``trace_eq, ``layers, ``step_local, ``C19Born.free,
       ``C19Born.unique_step, ``C19Born.gradient, ``LeanEinstein.v37_site_slope,

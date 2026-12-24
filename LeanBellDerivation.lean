@@ -1,6 +1,7 @@
 import LeanBellDerivation.Contrast
 import LeanBellDerivation.Exclusion.Pairs
 import LeanBellDerivation.SingletLaw
+import LeanBellDerivation.SharedMemory
 
 /-! The optical comparison and the Bell obstruction on the same V3.7 equations.
 Only the latter uses two local records in each trial. -/
@@ -50,27 +51,29 @@ private theorem sum_bounded (f g : Ω → ℝ)
 
 /-- One expectation applies even when shared initial data have arbitrarily
 many possible values. Add the fourth term back to avoid any signed weights. -/
-theorem common_bound (h : ℝ) (t : Ω → Trial n A B) (L : Meter n A) (R : Meter n B)
+theorem memory_bound (h : ℝ) (t : Ω → Trial n A B)
+    (L : Ω → Meter n A) (R : Ω → Meter n B)
     (μ : Average Ω) :
-    |score (fun a b => μ.eval (fun i => product h (t i) L R a b))| ≤ 2 := by
-  let f := fun a b (i : Ω) => product h (t i) L R a b
-  let s := fun i => score (product h (t i) L R)
+    |score (fun a b => μ.eval (fun i => product h (t i) (L i) (R i) a b))| ≤ 2 := by
+  let f := fun a b (i : Ω) => product h (t i) (L i) (R i) a b
+  let s := fun i => score (product h (t i) (L i) (R i))
   have hb (a b) : ∃ M, ∀ i, |f a b i| ≤ M := by
     refine ⟨1, fun i => ?_⟩
     let u := (t i).history h a b
-    change |(L a (traceAt n A u)).val * (R b (traceAt n B u)).val| ≤ 1
+    change |(L i a (traceAt n A u)).val * (R i b (traceAt n B u)).val| ≤ 1
     rw [abs_mul]
-    exact (mul_le_of_le_one_left (abs_nonneg _) (L a (traceAt n A u)).property).trans
-      (R b (traceAt n B u)).property
-  have hs : ∃ M, ∀ i, |s i| ≤ M := ⟨2, fun i => trial_bound h (t i) L R⟩
+    exact (mul_le_of_le_one_left (abs_nonneg _) (L i a (traceAt n A u)).property).trans
+      (R i b (traceAt n B u)).property
+  have per_trial (i : Ω) : |s i| ≤ 2 := trial_bound h (t i) (L i) (R i)
+  have hs : ∃ M, ∀ i, |s i| ≤ M := ⟨2, per_trial⟩
   have hc (c : ℝ) : ∃ M, ∀ _ : Ω, |c| ≤ M := ⟨|c|, fun _ => le_rfl⟩
   have bound : |μ.eval s| ≤ 2 := by
     apply abs_le.mpr
     constructor
     · rw [← μ.const (-2)]
-      exact μ.mono _ _ (hc _) hs fun i => (abs_le.mp (trial_bound h (t i) L R)).1
+      exact μ.mono _ _ (hc _) hs fun i => (abs_le.mp (per_trial i)).1
     · rw [← μ.const 2]
-      exact μ.mono _ _ hs (hc _) fun i => (abs_le.mp (trial_bound h (t i) L R)).2
+      exact μ.mono _ _ hs (hc _) fun i => (abs_le.mp (per_trial i)).2
   have e : (fun i => s i + f true true i) =
       fun i => f false false i + f false true i + f true false i := by
     funext i
@@ -83,6 +86,12 @@ theorem common_bound (h : ℝ) (t : Ω → Trial n A B) (L : Meter n A) (R : Met
     μ.eval (f true true)| ≤ 2
   rw [← he, add_sub_cancel_right]
   exact bound
+
+/-- The original bound for fixed meters. -/
+theorem common_bound (h : ℝ) (t : Ω → Trial n A B) (L : Meter n A) (R : Meter n B)
+    (μ : Average Ω) :
+    |score (fun a b => μ.eval (fun i => product h (t i) L R a b))| ≤ 2 :=
+  memory_bound h t (fun _ => L) (fun _ => R) μ
 
 /-- Keep the input and reference choices fixed as the step changes. -/
 theorem optical_score :
@@ -146,4 +155,63 @@ theorem separated_gap :
   exact ⟨a,b,gap⟩
 
 end SingletLaw
+
+namespace SharedMemory
+open C19Pauli
+open SharedCorner (flow)
+
+/-- Each meter may use the entire setting-independent memory, its own
+direction, and every local Ψ and χ reading. No restriction to linear meters. -/
+abbrev Reader (M : Type) (n : ℕ) (zone : Set Site) :=
+  M → Direction → Trace n zone → {r : ℝ // |r| ≤ 1}
+
+variable {M : Type}
+
+/-- The product is formed within each trial before the common average. -/
+def observed (h : ℝ) (t : Ω → Trial n A B) (m : Ω → M)
+    (L : Reader M n A) (R : Reader M n B) (μ : Average Ω) (a b : Bool) :=
+  μ.eval (fun i => product h (t i) (fun x => L (m i) (inputAxis x))
+    (fun y => R (m i) (analyzerAxis y)) a b)
+
+/-- Even perfect shared memory, including both fields throughout the common
+past, cannot supply the opposite detector's independent late choice. -/
+theorem angle_gap (h : ℝ) (t : Ω → Trial n A B) (m : Ω → M)
+    (L : Reader M n A) (R : Reader M n B) (μ : Average Ω) :
+    let E := observed h t m L R μ
+    |score E| ≤ 2 ∧
+    ∃ a b, (Real.sqrt 2 - 1)/2 ≤
+      |-(inputAxis a).dot (analyzerAxis b) - E a b| := by
+  intro E
+  have bound : |score E| ≤ 2 := memory_bound h t
+    (fun i x => L (m i) (inputAxis x)) (fun i y => R (m i) (analyzerAxis y)) μ
+  refine ⟨bound, ?_⟩
+  obtain ⟨a,b,e⟩ := mismatch (fun a b => (inputAxis a).dot (analyzerAxis b))
+    (fun a b => -E a b) (contrast_score (fun _ _ => rfl))
+    (by rw [SingletLaw.score_neg, abs_neg]; exact bound)
+  refine ⟨a,b,?_⟩
+  rw [show -(inputAxis a).dot (analyzerAxis b) - E a b =
+    -((inputAxis a).dot (analyzerAxis b) - -E a b) by ring, abs_neg]
+  exact e
+
+/-- Fix a common corner interaction, let it evolve for any further k
+steps, and use the very same history in each detector. The original
+record remains recoverable even as the four-setting law fails. -/
+theorem after_corner (h : ℝ) (k : ℕ) (u v : Ω → UniformCell2)
+    (L : Reader Snapshot n A) (R : Reader Snapshot n B) (μ : Average Ω) :
+    let f := fun i => flow h (u i) (v i)
+    let m := fun i => snapshot (f i) k
+    let t : Ω → Trial n A B := fun i => onward (f i) k
+    let E := observed h t m L R μ
+    (∀ i, recover h k (m i) =
+      (128*(h:ℂ)^6 * Exchange.det (u i) (v i), (f i 3).chi (Optics.tip 0))) ∧
+    (∀ i a b, (t i).history h a b = fun j => f i (2+k+j)) ∧
+    |score E| ≤ 2 ∧
+    ∃ a b, (Real.sqrt 2 - 1)/2 ≤
+      |-(inputAxis a).dot (analyzerAxis b) - E a b| := by
+  intro f m t E
+  exact ⟨fun i => recover_corner h (u i) (v i) k,
+    fun i a b => same_history (SharedCorner.live h (u i) (v i)) k a b,
+    angle_gap h t m L R μ⟩
+
+end SharedMemory
 end C19Bell

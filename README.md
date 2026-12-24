@@ -71,6 +71,25 @@ remote setting in either detector's causal past must miss at least one of
 these four correlations by **(√2 − 1)/2 ≈ 0.2071** or more. The intensity
 calculation gives no rule for producing two separate binary outcomes.
 
+### Does the shared χ field remember the interaction?
+
+[`SharedMemory.recover_corner`](LeanBellDerivation/SharedMemory.lean) proves
+that any later pair of consecutive **joint Ψ–χ states** determines the
+original signed Ψ record and the original χ value at the corner. Reading
+the two states in reverse order and applying the same update recovers the
+earlier layers. A C19 neighborhood growing with elapsed time suffices.
+This is an exact information result. It does not say that χ alone stores
+the record, or that either local detector can recover it.
+
+[`SharedMemory.after_corner`](LeanBellDerivation.lean) continues that same
+free interaction without resetting either field. As an upper bound, both
+meters may use the entire pre-choice pair as well as their own subsequent
+local records. Even with that much information the score magnitude is at
+most 2. The shared data are fixed before the two angles are chosen.
+The more general `SharedMemory.angle_gap` also allows settings to affect
+local fields, subject to the causal conditions below. Neither result
+requires the outgoing fields to have split into identifiable particles.
+
 ## Bell comparison
 
 **Separated records have a sharp CHSH bound of 2 under the assumptions below.** A different calculation with the V3.7 spin readout gives exactly 2√2. Changing the preparation sends a different pulse to the analyzer. That experiment has one readout per preparation and analyzer pair, so its four contrasts cannot serve as the joint records of two separated detectors.

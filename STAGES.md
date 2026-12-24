@@ -156,3 +156,50 @@ average over those preparations bounds the score magnitude by 2.
 **Corrective action** — Keep the scope at intensity contrast. A proposed
 separated mechanism must identify a failed premise of the bound using
 the same trials and show how that change follows from the native setup.
+
+## v1.45.0 · Shared χ memory and independent late choices
+
+Discovery before implementation at 4fe36d655e0311bc8b1570210e24508033416d61
+
+- Reuse SharedCorner.flow, live and recorded, layers, Trial.separated,
+  contrast_score and mismatch. Generalize common_bound to preparation-dependent
+  meters while keeping its public signature. SingletLaw.separated_gap used
+  fixed meters. Here the entire pre-choice field pair can also inform each meter.
+- Reuse C19Born.next, next_step, unique_step, run and unique_run at
+  c930649f21c6e2b3b2f2c90aeff3a74fea681242. Keep C19Core unchanged at
+  256162ba4119650411258c4776638458ad21a481. The public search also returned
+  static clock and finite-time wake tests on other preparations. They do not
+  identify which records two independently set detectors can share.
+- Prove reversibility for both complex fields, then reconstruct the actual
+  shared corner on layers 2 and 3 from any later consecutive pair. Check
+  which later sites suffice. Use the same infinite V3.7 lattice, units,
+  positive step, seed and full nonlinear C19 update as v1.44.0.
+- Prove a separated bound with arbitrary common information chosen before the
+  angles, then specialize to the continued shared-corner history. No extra
+  register, signal or setting dependence in the common preparation average.
+
+### Limit of shared memory
+
+**Issue** — Does retained information about the collision reproduce the
+spin-singlet law after the two independent choices?
+
+**Why it matters** — Failure to preserve the interaction and failure to
+reproduce separated detector products have different causes.
+
+**Symptoms** — Two consecutive full states recover the signed matter
+record and χ at the original corner for every finite delay. Even granting
+the same complete pair to both meters leaves a score magnitude at most 2.
+
+**Expected symptoms** — The four unit-axis pairs of the angle test require
+−2√2 and zero discrepancy at every pair.
+
+**Root cause** — Reversing the free step recovers the earlier layers.
+The information is intact in the joint system. For any fixed pre-choice
+state, the remote angle cannot affect the local trace within the stated
+time window. The four products use just two local readings per side.
+
+**Corrective action** — No improvement in storage alone changes this bound.
+Check any proposed alternative against its causal time window, common
+preparation average and local output rules. A setting signal reaching
+the other detector would change the experiment. This result makes no
+claim that a single detector or χ alone can reconstruct the joint past.
