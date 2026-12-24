@@ -33,6 +33,16 @@ open Lean Elab Command C19Bell
 #print axioms SharedMemory.recover_local
 #print axioms SharedMemory.after_corner
 
+#check Whole.translated
+#check SharedCorner.controls
+#check InternalChoice.global_dependence
+#check InternalChoice.four_choices
+#check InternalChoice.same_marginals
+#check InternalChoice.joint_rates
+#check InternalChoice.distinction
+#print axioms InternalChoice.four_choices
+#print axioms InternalChoice.distinction
+
 #check C19Bell.CornerPair.exchange
 #print axioms C19Bell.CornerPair.exchange
 #check C19Bell.CornerPair.bonds
@@ -214,6 +224,12 @@ run_cmd do
       ``mismatch, ``contrast_score]),
     (``SharedMemory.after_corner, [``SharedMemory.recover_corner,
       ``SharedMemory.same_history, ``SharedMemory.angle_gap, ``C19Born.unique_run]),
+    (``InternalChoice.global_dependence, [``SharedMemory.resume, ``C19Born.unique_run]),
+    (``InternalChoice.four_choices, [``InternalChoice.three_traces, ``SharedCorner.controls,
+      ``SharedMemory.reverse_step, ``Whole.translated, ``trace_eq, ``axis_bound, ``C19Born.gradient]),
+    (``InternalChoice.distinction, [``InternalChoice.global_dependence,
+      ``InternalChoice.four_choices, ``InternalChoice.same_marginals, ``InternalChoice.joint_rates,
+      ``InternalChoice.independent_sample, ``InternalChoice.dependent_sample]),
     (``Trial.ofRegions, [``axis_bound]),
     (``Trial.separated, [``trace_eq, ``layers, ``step_local, ``C19Born.free,
       ``C19Born.unique_step, ``C19Born.gradient, ``LeanEinstein.v37_site_slope,

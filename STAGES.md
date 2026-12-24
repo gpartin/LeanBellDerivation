@@ -203,3 +203,57 @@ Check any proposed alternative against its causal time window, common
 preparation average and local output rules. A setting signal reaching
 the other detector would change the experiment. This result makes no
 claim that a single detector or χ alone can reconstruct the joint past.
+
+## v1.46.0 · Angle choices inside the substrate
+
+Preflight at 0976f28cb2ea1d462cdd0a27303bbb0ab42ab0bb, including the
+refreshed public index. Retain v1.45.0's V3.7, C19Core
+256162ba4119650411258c4776638458ad21a481 and LeanBornRuleDerivation
+c930649f21c6e2b3b2f2c90aeff3a74fea681242. No change to units, the
+infinite lattice, C19, two free complex fields or the update.
+
+1. Use SharedMemory.resume and C19Born.unique_run to factor any later
+   deterministic choice through the complete two-layer state. Derive
+   the statistical consequence for nonconstant events.
+2. Use SharedMemory.reverse_step, Whole.translated, SharedCorner.controls,
+   trace_eq and axis_bound to place three corner interactions in one free
+   history, with both selectors one step later than the source. Read their
+   bits as labels for the existing inputAxis and analyzerAxis. No setting
+   drives a force. Keep the source trace fixed while varying the two bits.
+3. Compare independent and correlated samples of those histories. The
+   sampling laws are witnesses to logical possibilities only. Check the
+   marginals so a mere bias of one dial cannot explain the difference.
+
+SharedMemory.after_corner and angle_gap use a common preparation average.
+They do not establish how that average is selected. The local MemoryGate.no_gate
+and SpinTest.no_selector controls at 6290139ffd concern universal recognition
+of spin preparations. No such recognition is needed for two fixed signals.
+
+### Scope of the independence result
+
+**Issue** — Can the equations select the actual joint statistics of the
+source and the two later choices?
+
+**Why it matters** — The separated Bell bound uses one preparation
+average across the four setting pairs. Conditioning on a setting can
+change that average when the source and choices are correlated.
+
+**Symptoms** — Every nontrivial deterministic choice event depends on the
+complete earlier lattice state. In the three-corner construction the full
+source trace at the central site on layers 0–3 is independent of the joint
+settings in the equal sample. In the parity sample that same independence
+fails. Each of the eight preparations has positive weight in both samples.
+
+**Expected symptoms** — A necessary statistical relation would have to
+hold in every admitted sample, or follow from an independently established
+rule selecting the preparations.
+
+**Root cause** — Two initial layers fix one trajectory. They do not give
+the frequencies of different preparations in a population. The source
+trace omits parts of the lattice that determine the two selectors.
+
+**Corrective action** — To predict a specific experiment, derive the
+setting-conditioned source frequencies from an independently specified
+preparation process. Compare the relevant shared variables across all
+four settings. The illustrative parity counts cannot serve as evidence
+for a physical mechanism or a singlet correlation.

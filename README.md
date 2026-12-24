@@ -90,6 +90,38 @@ The more general `SharedMemory.angle_gap` also allows settings to affect
 local fields, subject to the causal conditions below. Neither result
 requires the outgoing fields to have split into identifiable particles.
 
+### What if the angle selectors are made of the same fields?
+
+[`InternalChoice.global_dependence`](LeanBellDerivation/SettingIndependence.lean)
+proves that every deterministic setting event with probability strictly
+between zero and one is dependent on the complete two-layer state of the
+lattice. That state includes the devices that make the choices.
+
+The source is a smaller part of the history. In
+[`four_choices`](LeanBellDerivation/InternalChoice.lean) three copies of
+the same interaction evolve freely in a single lattice. The source record
+finishes on layer 3. Two local records finish on layer 4 at offsets −8
+and +8. The central Ψ and χ trace stays fixed across all four setting
+pairs. The existing zero/nonzero test labels the two settings per side.
+These are examples of possible selector signals. The proof assumes no
+physical model of a human or of how a dial is actuated.
+
+[`distinction`](LeanBellDerivation/SettingIndependence.lean) compares
+two ways of counting the very same eight histories.
+
+| Quantity | Equal counts | Parity matches counted three times |
+|---|---:|---:|
+| Frequency of either source bit | 1/2 | 1/2 |
+| Frequency of each pair of settings | 1/4 | 1/4 |
+| Frequency of source bit 1 together with unequal setting bits | 1/4 | 3/8 |
+| Is the pair independent of the source trace? | Yes | No |
+
+The counts are explicit mathematical counterexamples. V3.7 supplies
+the histories and does not prescribe either sampling rule. A common
+distribution of the relevant source variables across setting pairs
+requires a separate justification. This calculation predicts no new
+Bell score.
+
 ## Bell comparison
 
 **Separated records have a sharp CHSH bound of 2 under the assumptions below.** A different calculation with the V3.7 spin readout gives exactly 2√2. Changing the preparation sends a different pulse to the analyzer. That experiment has one readout per preparation and analyzer pair, so its four contrasts cannot serve as the joint records of two separated detectors.
