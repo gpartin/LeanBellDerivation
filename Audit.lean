@@ -123,6 +123,20 @@ open Lean Elab Command C19Bell
 #print axioms Crossing.not_two_local_words
 #print axioms PacketPair.two_profiles
 #print axioms PacketPair.separated
+#check LeanDirac.cubicalBoundaryAxis
+#check Bits.relations
+#check CornerPair.native_memory
+#check OneWord.entries
+#check OneWord.sector_pair
+#check OneWord.equal_energy_control
+#check Unequal.inputs
+#check Unequal.extra
+#check OneWord.example_pair
+#check OneWord.one_history
+#check OneWord.control
+#print axioms OneWord.sector_pair
+#print axioms OneWord.one_history
+#print axioms OneWord.control
 
 #check C19Bell.CornerPair.exchange
 #print axioms C19Bell.CornerPair.exchange
@@ -377,6 +391,13 @@ run_cmd do
     (``PacketPair.complete, [``C19Pauli.native_power, ``SpinDimension.characterize]),
     (``PacketPair.separated, [``PacketPair.complete, ``PacketPair.release,
       ``SharedMemory.same_history, ``SharedMemory.angle_gap]),
+    (``OneWord.entries, [``Bits.relations, ``LeanDirac.cubicalBoundaryAxis]),
+    (``OneWord.sector_pair, [``CornerPair.full_sector, ``OneWord.nonproduct]),
+    (``OneWord.equal_energy_control, [``Crossing.no_ordered_area, ``CornerPair.native_memory]),
+    (``OneWord.one_history, [``Unequal.inputs, ``Unequal.live, ``Unequal.nonzero,
+      ``Unequal.record, ``Unequal.kick, ``Crossing.spectral, ``C19Born.next_step,
+      ``CornerPair.native_memory, ``OneWord.normalized, ``OneWord.full, ``OneWord.nonproduct]),
+    (``OneWord.control, [``Unequal.no_extra_area, ``Unequal.extra, ``OneWord.entries]),
     (``Trial.ofRegions, [``axis_bound]),
     (``Trial.separated, [``trace_eq, ``layers, ``step_local, ``C19Born.free,
       ``C19Born.unique_step, ``C19Born.gradient, ``LeanEinstein.v37_site_slope,

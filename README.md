@@ -86,6 +86,41 @@ the joint pre-choice state, bounded local answers with a common
 preparation average satisfy |CHSH| ≤ 2. This bound does not require
 packets to persist or separate. Neither property is proved here.
 
+## Spin singlet from a single cubical record
+
+**Exact algebraic result.** [OneWord.entries](LeanBellDerivation/OneWord.lean)
+applies two existing cubical boundary operations to one eight-entry
+word. The four ordered transverse contractions give
+`(0, w₆, −w₆, 0)`. The diagonal zeros and the relative sign follow
+from cubical incidence. If w₆ is nonzero, division by the joint length
+gives `(0, 1/√2, −1/√2, 0)` up to a common phase. Expanding the two
+spin indices in complete Dirac bases gives the full singlet comparison
+table, which cannot be a product of two words. In the common-momentum
+sector, [sector_pair](LeanBellDerivation/SingleSinglet.lean) characterizes
+exactly which pairs of complete modes give zero under the pair algebra.
+
+**One history.** [Unequal](LeanBellDerivation/Unequal.lean) launches
+unit up and down components with independent momenta k and l. Both
+positive-energy four-component spinors and their cubical embeddings
+are checked at launch from the same centered native data. For unequal
+energies, [one_history](LeanBellDerivation/SingleSinglet.lean) obtains
+the nonzero coefficient from Ψ at the origin on layers 1 and 2. It
+uses one joint history for all four amplitudes. For a unit root entry,
+step h, energy E and C19 transport symbol S, that coefficient is
+
+`i h (E(k) − E(l)) + h² (S(k) − S(l))/2`.
+
+**What caused the result?** The shape is a property of the two
+contractions for any word. The dynamics supply the scalar. In
+[control](LeanBellDerivation/SingleSinglet.lean), the joint second Ψ
+sample differs from the sum of separately evolved samples by
+`−(h²/2) Ψ₁`. This nonzero difference is parallel to the first sample.
+All four raw coefficients are therefore unchanged in that comparison.
+The test uses the two-time Ψ area, distinct from the action's χ ∧ Ψ
+spatial area. It proves a singlet in the exterior-algebra readout.
+It does not show that V3.7 creates an entangled two-electron state.
+The inputs are extended modes. No localized collision is assumed.
+
 ## Spin-singlet angular law at a shared corner
 
 The two derivations meet in [SingletLaw.lean](LeanBellDerivation/SingletLaw.lean).

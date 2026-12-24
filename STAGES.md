@@ -626,3 +626,60 @@ An imposed subtraction of exchanged products would supply the target
 by definition. To claim separated singlet statistics, identify which
 premise of the proven bound fails in that measurement model. No physical
 electron stability, scattering or Bell-violation claim is promoted.
+
+## v1.53.0 · Single-word spin algebra
+
+Local and public discovery at 8f63ff88a00e08d40bc3ad9e10459b72e3b0ec18.
+Keep v1.51.0–v1.52.0 dependencies pinned. Native V3.7, both live complex
+triples, infinite C19 lattice, lattice units, positive step, no detector.
+
+1. Apply LeanDirac.cubicalBoundaryAxis (3dea633b9ffa47e35a7635211b951ea493977ada)
+   twice to one word. Use Bits.relations and CornerPair.native_memory
+   from this checkout. Extract all four components, normalize using
+   their joint length, and expand with SpinDimension.mode in both
+   slots. Check against Crossing.target only after extraction. Test
+   an arbitrary word as a control for what the readout already forces.
+2. Generalize Crossing.launch to independent momenta with its centered
+   initialization, using Crossing.spectral, C19Heisenberg.spinor
+   (2a47943df4a08d96b7f576be3936fb00bf2bd116) and C19Born.next_step
+   (c930649f21c6e2b3b2f2c90aeff3a74fea681242). Check the one-history
+   Ψ record against the superposition of isolated controls and the
+   equal-energy obstruction. Keep the actual χ–Ψ action area distinct.
+   DirectExclusion.order_error rules out assuming an ordered response
+   from a symmetric sum alone. FaceElectron.comparison warns against
+   assuming later shell membership. Use no pointwise packet-density
+   identification, extra dynamics, singlet initial state or fitted data.
+
+### v1.53.0 result and causal control
+
+**Issue** — OneWord.one_history gives the normalized singlet in the
+corner algebra. Dynamical production of a joint two-electron state
+is unestablished.
+
+**Why it matters** — The two indices refer to the order of contractions
+on one word. Identifying them with two independent particle degrees
+of freedom would be an additional physical claim.
+
+**Symptoms** — OneWord.entries holds for every word. Unequal.record
+and Unequal.nonzero give a nonzero factor for different launch energies.
+OneWord.example_pair supplies a family at arbitrarily small momenta.
+OneWord.equal_energy_control retains the zero result for the earlier
+opposite-momentum family. OneWord.control proves a nonzero change in
+Ψ but identical raw coefficients at the first joint update when
+compared with the sum of isolated waves.
+
+**Expected symptoms** — To attribute singlet production to the
+interaction, a joint state derived from the fields must distinguish
+production by the coupling from the same algebra on independent inputs.
+
+**Root cause** — The two-axis exterior sector is one-dimensional.
+Its ordered contractions fix the relative sign before the dynamics
+are considered. At the tested update the extra joint force is parallel
+to Ψ and hence invisible in its two-time area. Unequal energies alone
+already give independent samples.
+
+**Corrective action** — Require an independent derivation of the joint
+spin coordinates from interacting fields, with an interaction-specific
+contribution absent from the isolated comparison. Repeating this
+normalization on a different nonzero word cannot establish that link.
+The first-update control makes no assertion about later feedback.
