@@ -1,4 +1,5 @@
 import LeanBellDerivation.Contrast
+import LeanBellDerivation.Exclusion.Pairs
 
 /-! The optical comparison and the Bell obstruction on the same V3.7 equations.
 Only the latter uses two local records in each trial. -/

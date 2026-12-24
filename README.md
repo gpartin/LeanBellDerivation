@@ -1,5 +1,36 @@
 # LeanBellDerivation
 
+## Pauli exclusion algebra from cubical Dirac modes
+
+Import `LeanBellDerivation.Exclusion.Pairs`. At fixed momentum in either positive-energy Dirac copy,
+`C19Bell.CornerPair.full_sector` characterizes when two weighted cubical raises compose to zero.
+For a nonzero first state this happens exactly when the second belongs to its complex span.
+Opposite spins give a nonzero operator. The exchange sign follows from signed cubical incidence.
+
+The signed pair is a mathematical test on two modes. The ordered experiment prepares
+two distinct paths and reads the fields at a shared site on layers two and three.
+The resulting record is the transverse determinant times `128 h⁶`. At a positive
+time step, every complex bilinear scalar test on this fixed sector that vanishes
+on repeated inputs is a unique multiple of the record.
+
+| Question | What the proof establishes |
+|---|---|
+| What happens when a nonzero spin input is repeated? | For positive step size, the record vanishes while the matter field still differs from the one-launch control. |
+| What about step zero? | Both records and the matter difference vanish. A constant zero reader then matches both orders. |
+| Is one weighted raise enough? | For each copy and momentum, no single choice rule works for every nonzero spin input and its opposite-spin partner. |
+| Can the sum alone recover the classification? | No predicate on the entire free history loaded solely from the sum works for all equal-strength inputs. |
+
+These statements establish exclusion algebra. They leave open whether the free
+evolution enforces a physical occupation limit. The proof uses the V3.7 equations
+from the pinned dependencies without modifying them.
+
+[LeanPool #1511](https://github.com/LeanPool/lean-pool/pull/1511) contains the
+reviewed port. The standalone audit checks all eight accepted statements directly.
+See [STAGES.md](STAGES.md) for the derivation and [the notices](THIRD_PARTY_NOTICES.md)
+for source attribution, the original MIT license and the Apache-2.0 backport.
+
+## Bell comparison
+
 **Separated records have a sharp CHSH bound of 2 under the assumptions below.** A different calculation with the V3.7 spin readout gives exactly 2√2. Changing the preparation sends a different pulse to the analyzer. That experiment has one readout per preparation and analyzer pair, so its four contrasts cannot serve as the joint records of two separated detectors.
 
 ## What Lean checks
