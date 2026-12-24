@@ -148,7 +148,7 @@ theorem edge (h : ℝ) (u v : UniformCell2) :
   have f : tip 9 ≠ tip 1 := by decide
   specialize k (by
     intro j
-    unfold areaLap InfiniteDynamics.W lap scalarC19Laplacian
+    unfold areaLap lap scalarC19Laplacian
     rw [Finset.sum_eq_single 3]
     · fin_cases j <;> norm_num [sides,a,e,f,c19Weight,wedge,
         Receiver.axial,Action.lift2] <;> ring

@@ -151,8 +151,8 @@ theorem other_axis (v : UniformCell2) :
     Angles.size (partner v) = Angles.size v ∧
     Angles.axis (partner v) =
       ⟨-(Angles.axis v).x, -(Angles.axis v).y, -(Angles.axis v).z⟩ := by
-  have s : LeanDirac.uniformCell2Density (partner v) = LeanDirac.uniformCell2Density v := by
-    simp [LeanDirac.uniformCell2Density, Fin.sum_univ_two, partner, add_comm]
+  have s : Angles.size (partner v) = Angles.size v := by
+    simp [Angles.size,partner,add_comm]
   refine ⟨s,?_⟩
   unfold Angles.axis
   rw [s]
@@ -161,7 +161,7 @@ theorem other_axis (v : UniformCell2) :
 
 theorem partner_determinant (v : UniformCell2) :
     Exchange.det v (partner v) = (Angles.size v : ℂ) := by
-  simp [Exchange.det, partner, Angles.size, LeanDirac.uniformCell2Density, Fin.sum_univ_two,
+  simp [Exchange.det,partner,Angles.size,
       Complex.mul_conj,sub_eq_add_neg]
 
 /-- Compatibility with the original equal-strength decomposition. -/

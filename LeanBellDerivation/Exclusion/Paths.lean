@@ -28,8 +28,7 @@ theorem translated {h : ℝ} {f : History} (hf : FreelyEvolves h f) (a : Site) (
   | zero => rfl
   | one => rfl
   | more n l r =>
-    simp only [run] at l r
-    rw [run, InfiniteDynamics.evolve, l, r, unique_step (hf n) (next_step h _ _)]
+    rw [run,l,r,unique_step (hf n) (next_step h _ _)]
     apply (State.mk.injEq ..).mpr
     have loc (x : Site) :
         cell (C19Born.next h (shift a (f n)) (shift a (f (n+1)))) x =
@@ -116,10 +115,10 @@ theorem live (h : ℝ) (u v : UniformCell2) : FreelyEvolves h (flow h u v) := fr
 theorem charged (h : ℝ) (u v : UniformCell2) :
     localCharge h (flow h u v) 0 (tip 8) = Angles.size u / h ∧
     localCharge h (flow h u v) 0 (tip 1) = Angles.size v / h := by
-  constructor <;> simp [flow, localCharge, pairAt, run, InfiniteDynamics.evolve, seed,
+  constructor <;> simp [flow,localCharge,pairAt,run,seed,
       show tip 1 ≠ tip 8 by decide,
       Receiver.transverse,Live.charge,quarter,Action.lift2,
-      Angles.size, LeanDirac.uniformCell2Density, Fin.sum_univ_two,
+      Angles.size,
       Complex.mul_im,Complex.normSq_apply] <;> ring
 
 theorem alone (h : ℝ) (u : UniformCell2) (n : ℕ) :
