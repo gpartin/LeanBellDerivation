@@ -1,0 +1,139 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\cc}[1]{\overline{#1}}
+\newcommand{\sha}[1]{\allowbreak\texttt{\footnotesize #1}\allowbreak}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\author{Greg D. Partin\\Emergent Physics Lab\\
+\small \href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 25, 2026}
+\title{Ordered exclusion records and Bell bounds from cubical spin readouts\\
+\large Formal derivations and limits on the C19 lattice}
+\begin{document}\maketitle
+\begin{abstract}
+Two constructions within the unchanged two-field C19 model separate an alternating algebraic diagnostic from a physically recorded event. At fixed momentum in one positive-energy Dirac copy, the composition of two weighted cubical raising operators vanishes exactly when the second spin column is complex-proportional to the nonzero first. An ordered pair of free launches realizes a determinant record with coefficient $128h^6$, but repeating an input does not force the matter field itself to vanish. A different single-history preparation supplies a nonzero alternating joint spin table for unequal shell energies. Normalized joint weights give balanced marginals and correlation $-\mathbf a\cdot\mathbf b$, attaining the sharp CHSH value $2\sqrt2$. In contrast, bounded readouts from separated local histories under a common preparation average satisfy $|S|\le2$. These are exact Lean 4 results accepted in two distinct LeanPool projects. They do not derive a physical occupation limit, two separated detector clicks, or nonlinear dynamical creation of entanglement.
+\end{abstract}
+\textbf{Keywords:} C19 lattice; exterior algebra; Pauli exclusion; Bell--CHSH; spin; formal verification.
+\section{Native fields and exact evolution}
+The declared V3.7 model uses two complex triples $\Psi_x,\chi_x\in\C^3$ at each site $x\in\mathbb Z^3$. The directed C19 neighborhood contains six face displacements of weight $2$ and twelve edge displacements of weight $1$, with no body diagonals. Let $\chi_0=\kappa=19$, with kinetic weighting $B=1$, and work in dimensionless lattice units. Put
+\begin{align}
+ \rho_\Psi(x)&=\norm{\Psi_x}^2,\quad \rho_\chi(x)=\norm{\chi_x}^2,\quad W_x=\chi_x\wedge\Psi_x,\\
+ (Lf)_x&=\sum_d w_d(f_x-f_{x+d}),\\
+ A_c(u)&=c\wedge u,\qquad A_c^\dagger=\text{Hermitian adjoint of }A_c.
+\end{align}
+The wedge is expressed in the ordered components $(01,02,12)$. The potential's site gradients are
+\begin{align}
+ G_\Psi(x) &= (\rho_\Psi+\rho_\chi)\Psi_x
+       +\frac{2}{361} A_{\chi_x}^\dagger (LW)_x,\\
+ G_\chi(x)&=\left[\rho_\Psi+
+  \frac{3(\rho_\chi-361)^5}{19^8}\right]\chi_x
+       -\frac{2}{361}A_{\Psi_x}^\dagger(LW)_x+2(L\chi)_x .
+\end{align}
+For $F=\Psi,\chi$ the synchronous centered update is
+\begin{equation}
+ F_{n+1}(x)=2F_n(x)-F_{n-1}(x)-h^2G_F(q_n;x),\quad q_n=(\Psi_n,\chi_n).
+ \label{eq:update}
+\end{equation}
+Two initial layers determine the subsequent history exactly. No collapse, sampling, or supplementary evolution equation is appended. The force and uniqueness statements are imported from the pinned C19 action and Born derivation. All conclusions refer to this model and the indicated preparations.
+
+\section{Fixed-shell exclusion algebra}
+Fix a momentum $k$ and either of the two positive-energy cubical Dirac copies. A mode in this sector is represented uniquely by two complex spin coordinates $u=(u_0,u_1)$; the complete positive-energy word is recovered from that coordinate system. Weighted cubical raising operators act on eight corner coordinates interpreted as exterior coordinates of three active axes. For weights $a,b$, the signed insertion rule implies $R_aR_b=-R_bR_a$: interchanging two distinct insertions changes insertion parity by one. With a unit root entry, the two-bit contribution reproduces the native C19 area Laplacian. This relates the exterior operation to the area used by the stencil.
+On the fixed shell, the vanishing criterion is
+\begin{equation}
+ R(u)R(v)=0\quad\Longleftrightarrow\quad
+ v\in\C u,\qquad u\ne0 .
+\end{equation}
+The opposite-spin partner of a nonzero $u$ is independent of $u$ and thus gives a nonzero pair operator. The relevant alternating scalar is $D(u,v)=u_0v_1-u_1v_0$. In particular $D((1,0),(1,0))=0$, $D((1,0),(0,1))=1$, and reversing the latter pair gives $-1$. This is a statement about a fixed sector, not arbitrary momenta or two-particle Hilbert spaces.
+
+\subsection{Ordered launches and classification}
+Two explicitly specified paths meet at a common site. Evaluating consecutive matter samples at layers two and three and applying the cubical contraction gives the component-$6$ readout
+\begin{equation}
+ \mathcal R_h(u,v)=128 h^6D(u,v)w_0
+\end{equation}
+for root entry $w_0$, taken as $1$ in the normalized experiment. For $h>0$, every complex bilinear scalar test $T$ on this fixed spin sector satisfying $T(u,u)=0$ is a unique scalar multiple of $\mathcal R_h$. Bilinearity gives $T(e_j,e_j)=0$, and expansion at $e_0+e_1$ gives $T(e_1,e_0)=-T(e_0,e_1)$; the two mixed terms therefore determine the coefficient. The nonzero $h^6$ normalization makes it unique. At $h=0$ the launch record degenerates.
+
+Repeating a nonzero spin input yields a vanishing ordered record while retaining a nonzero matter difference relative to a one-launch control. Nor can a predicate of the entire free history initialized only from the summed input word reproduce the pair classification for every pair of fixed positive size. Distinct decompositions can have the same total and different alternating pair behavior; determinism then makes their summed histories indistinguishable. A single weighted raise cannot serve as a universal occupied-state rejection rule on the full fixed Dirac word. These are explicit obstructions to interpreting the algebra as a dynamical zero-or-one occupation law.
+
+\section{An alternating singlet from one joint history}
+For the Bell construction, prepare two extended positive-energy modes at momenta $k,l$ with unequal shell energies $E(k)\ne E(l)$ and $h>0$. The initialized layer pair includes the native acceleration required by the centered launch velocity. Both modes pass the positive-energy readout at launch. The selected two-time matter area yields, at the origin and unit root, the scalar
+\begin{equation}
+ c=i h\{E(k)-E(l)\}+\frac{h^2}{2}\{S(k)-S(l)\},
+\end{equation}
+where $S$ denotes the C19 transport symbol in that launch. Its imaginary part is nonzero under the energy hypothesis. Signed cubical operations applied to the same word give $(0,c,-c,0)$ in the ordered spin basis. Division by joint norm produces the singlet ray
+\begin{equation}
+ |\mathcal S\rangle=
+ \frac{|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle}{\sqrt2}
+\end{equation}
+up to common phase. A nonzero antisymmetric two-by-two array has rank two and cannot be a product of two individual spin columns.
+
+The only nonzero table whose complex line is preserved by simultaneous cubical spin turns is a singlet. The linear equivariant projection onto invariant tables that fixes those tables is unique: averaging the identity and three simultaneous half-turns supplies that projection. The existing contraction is proportional to it for unit root. Retaining ordered products instead of their difference is another choice of information; symmetry alone does not compel an apparatus to select the alternating readout.
+
+\subsection{Origin control}
+Comparing joint evolution with the sum of isolated evolutions changes the second matter sample at the origin by $-h^2\Psi_1/2$. That difference is parallel to the first sample, so its contribution to the alternating two-time expression vanishes. The initialized layers already contain the normalized singlet ray. This control shows that the interaction in this preparation did not create the alternating pattern from a previously vanishing record. Dynamical creation of separated entanglement is not established.
+
+\section{Two distinct CHSH calculations}
+For unit spin axes $\mathbf a,\mathbf b$, expansion in the complete spin bases gives normalized squared weights
+\begin{equation}
+ p_{st}(\mathbf a,\mathbf b)=
+   \frac{1-st\,\mathbf a\cdot\mathbf b}{4},\quad s,t\in\{-1,1\}.
+\end{equation}
+The weights are nonnegative and sum to one; $\sum_t p_{st}=\sum_s p_{st}=1/2$. Their signed contrast is $E(\mathbf a,\mathbf b)=\sum_{st}stp_{st}=-\mathbf a\cdot\mathbf b$. At $60^\circ$, equal-sign weights total $1/4$ and unequal-sign weights total $3/4$. These are joint intensities, not measured counts.
+The CHSH combination $S=E(\mathbf a_0,\mathbf b_0)+E(\mathbf a_0,\mathbf b_1)+E(\mathbf a_1,\mathbf b_0)-E(\mathbf a_1,\mathbf b_1)$ satisfies
+\begin{equation}
+ |S|\le\norm{\mathbf b_0+\mathbf b_1}+\norm{\mathbf b_0-\mathbf b_1}
+ \le2\sqrt2 .
+\end{equation}
+Choosing $\mathbf a_0=\mathbf e_1,\mathbf a_1=\mathbf e_2$ and $\mathbf b_0=(\mathbf e_1+\mathbf e_2)/\sqrt2,\mathbf b_1=(\mathbf e_1-\mathbf e_2)/\sqrt2$ attains $-2\sqrt2$.
+
+In the local-history comparison, agreement of both initial layers throughout a detector's backward C19 dependency cone implies agreement of its entire subsequent local record through the specified read time. This follows by shrinking the agreement region by one stencil step at each update. If the remote setting leaves both initial layers equal throughout that past, the local record, including memory, cannot change with the remote setting. For each preparation $\lambda$, let local outputs be $A_0,A_1,B_0,B_1\in[-1,1]$. Then
+\begin{align}
+ |A_0(B_0+B_1)+A_1(B_0-B_1)|
+ &\le |B_0+B_1|+|B_0-B_1|\\
+ &=2\max(|B_0|,|B_1|)\le2 .
+\end{align}
+A common nonnegative normalized preparation average preserves this sharp bound. Comparing four target joint correlations with any such separated model, the score difference is at least $2\sqrt2-2$. The sum of four absolute entry discrepancies bounds that score difference, so at least one entry differs by $(\sqrt2-1)/2\simeq0.2071$ or more. These findings are consistent with Bell and CHSH \cite{bell,chsh}. Setting-dependent sampling or a remote setting within the dependency cone would change premises; neither is silently introduced.
+
+\section{Formal certificates and reproduction}
+LeanPool accepted exclusion in \href{https://github.com/LeanPool/lean-pool/pull/1511}{PR 1511}, merge \sha{3c51ce2acb316e4344448d6b2fa16361eeaee91c}, and Bell in \href{https://github.com/LeanPool/lean-pool/pull/1518}{PR 1518}, merge \sha{51313807534a39e058e6267ea2468b0e1b226f95}. Owner source snapshots: \href{https://github.com/gpartin/LeanBellDerivation/tree/4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed}{\sha{4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed}} and \href{https://github.com/gpartin/LeanBellDerivation/tree/cbc5b2f421c5ef5e0031e671ea9608c8883d2705}{\sha{cbc5b2f421c5ef5e0031e671ea9608c8883d2705}} respectively. The cards record MIT-source provenance and verified status.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.53\linewidth}p{0.42\linewidth}@{}}
+\toprule
+Declaration (prefix \texttt{C19Bell.}) & Role\\ \midrule
+\texttt{CornerPair.exchange}, \texttt{CornerPair.bonds} & signed raising and native area\\
+\texttt{CornerPair.full\_sector}, \texttt{CornerPair.live\_record} & fixed shell and ordered launch\\
+\texttt{DirectExclusion.classification}, \texttt{DirectExclusion.comparison} & uniqueness and repeated launch\\
+\texttt{Creation.no\_exclusion}, \texttt{CornerPair.no\_sum\_decision} & occupation/readout obstructions\\
+\texttt{Trial.separated}, \texttt{memory\_bound} & causal independence and local bound\\
+\texttt{CommonTurn.invariant\_iff}, \texttt{CommonTurn.unique\_project} & singlet ray and projection\\
+\texttt{Origin.verdict} & joint/isolated control\\
+\texttt{FixedPair.law}, \texttt{FixedPair.ceiling}, \texttt{FixedPair.bell}, \texttt{FixedPair.example\_family} & angular law, sharp bound and nonvacuity\\
+\bottomrule
+\end{tabular}\end{center}
+Clone \url{https://github.com/gpartin/LeanBellDerivation} and check out each exact revision. With pinned Lean 4.36.0 run \texttt{lake build} and \texttt{python verify.py}. Downstream cards enumerate the checked declarations; the PRs report source and precheck results, including declaration lint and challenge comparisons. The dependency manifest fixes C19Core to \sha{256162ba4119650411258c4776638458ad21a481}. These identities use no numerical tolerance. Author-source and accepted-pool versions retain their separate licenses.
+
+\section{Conclusion}
+The contribution links alternating field records and fixed-shell exclusion algebra to the native update, with explicit limitations, and contrasts a joint singlet with separated local histories. Exterior anticommutation, singlet correlations and CHSH inequalities are established mathematical structures, not claimed discoveries. Physical occupancy limits, localized separated particles, and probabilities of two exclusive detector events require additional results.
+\section*{Acknowledgments and declaration}
+This research is human-directed and AI-assisted. AI assistants contributed Lean implementation, refactoring, proof port and manuscript preparation. The formal statements and pinned revisions define the mathematical claims. Independent review of physical applicability is invited. LeanPool verification is not experimental validation or journal peer review. No new experimental data are reported. This manuscript is licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0); the Lean software retains its separate MIT license.
+
+\begin{thebibliography}{9}
+\bibitem{bell} J. S. Bell, On the Einstein Podolsky Rosen paradox, \emph{Physics Physique Fizika} 1, 195--200 (1964). \href{https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195}{doi:10.1103/PhysicsPhysiqueFizika.1.195}.
+\bibitem{chsh} J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt, Proposed experiment to test local hidden-variable theories, \emph{Phys. Rev. Lett.} 23, 880--884 (1969). \href{https://doi.org/10.1103/PhysRevLett.23.880}{doi:10.1103/PhysRevLett.23.880}.
+\bibitem{pauli} W. Pauli, \emph{Z. Phys.} 31, 765--783 (1925). \href{https://doi.org/10.1007/BF02980631}{doi:10.1007/BF02980631}.
+\bibitem{core} G. D. Partin, C19Core, pinned action and wedge (2026). \url{https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481}.
+\bibitem{excl} G. D. Partin, C19Exclusion (2026). \url{https://github.com/LeanPool/lean-pool/blob/3c51ce2acb316e4344448d6b2fa16361eeaee91c/LeanPool/projects/c19-exclusion.yaml}.
+\bibitem{bellpool} G. D. Partin, C19Bell (2026). \url{https://github.com/LeanPool/lean-pool/blob/51313807534a39e058e6267ea2468b0e1b226f95/LeanPool/projects/c19-bell.yaml}.
+\end{thebibliography}
+\end{document}
+
+
+

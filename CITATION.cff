@@ -10,3 +10,17 @@ repository-code: "https://github.com/gpartin/LeanBellDerivation"
 keywords:
   - "Lean 4"
   - "formal verification"
+
+preferred-citation:
+  type: report
+  title: "Ordered exclusion records and Bell bounds from cubical spin readouts: Formal derivations and limits on the C19 lattice"
+  authors:
+    - family-names: "Partin"
+      given-names: "Greg"
+      orcid: "https://orcid.org/0009-0004-0327-6528"
+  year: 2026
+  doi: "10.5281/zenodo.25642141"
+  url: "https://doi.org/10.5281/zenodo.25642141"
+  publisher:
+    name: "Zenodo"
+  version: "1.0"
