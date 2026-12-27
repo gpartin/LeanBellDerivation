@@ -536,3 +536,5 @@ See [stages and scope](STAGES.md) for exact revisions and the limits of the conc
 [Ordered exclusion records and Bell bounds from cubical spin readouts](paper/C19_Bell_Exclusion.pdf) ([editable LaTeX source](paper/C19_Bell_Exclusion.tex)). The manuscript is licensed under CC BY-NC-ND 4.0; the Lean software retains its existing license.
 
 Published manuscript and citation: [DOI 10.5281/zenodo.25642141](https://doi.org/10.5281/zenodo.25642141).
+
+[Support independent mathematical research](https://emergentphysicslab.com/sponsor)
