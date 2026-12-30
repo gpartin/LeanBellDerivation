@@ -515,7 +515,7 @@ The analyzer receives the chosen input. The first setting therefore lies in the 
 
 ## Reproduction
 
-Use Lean 4.36.0 and Python 3. With Git dependencies available, run this command from the repository root.
+Use Lean 4.37.0 and Python 3. With Git dependencies available, run this command from the repository root.
 
 ```sh
 python -X utf8 verify.py
