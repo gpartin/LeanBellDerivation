@@ -86,10 +86,12 @@ theorem law {W : CubicalCell8} (nz : W 6 ≠ 0)
     0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ d ∧
     a+b+c+d = 1 ∧ a+b = 1/2 ∧ c+d = 1/2 ∧ a+c = 1/2 ∧ b+d = 1/2 ∧
     corr T u v = -((axis u).dot (axis v)) := by
+  have size_nonneg (z : UniformCell2) : 0 ≤ size z := by
+    change 0 ≤ LeanDirac.uniformCell2Density z
+    unfold LeanDirac.uniformCell2Density
+    exact Finset.sum_nonneg (fun _ _ => Complex.normSq_nonneg _)
   have pos (x y : UniformCell2) : 0 ≤ weight (unit W) x y :=
-    div_nonneg (Complex.normSq_nonneg _) (mul_nonneg
-      (add_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _))
-      (add_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _)))
+    div_nonneg (Complex.normSq_nonneg _) (mul_nonneg (size_nonneg x) (size_nonneg y))
   obtain ⟨a,b,c,d⟩ := weights nz hu hv
   dsimp only
   refine ⟨pos _ _,pos _ _,pos _ _,pos _ _,?_⟩
