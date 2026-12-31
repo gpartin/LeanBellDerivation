@@ -28,6 +28,8 @@ theorem translated {h : ℝ} {f : History} (hf : FreelyEvolves h f) (a : Site) (
   | zero => rfl
   | one => rfl
   | more n l r =>
+    change LeanEinstein.Stage1.InfiniteDynamics.evolve h (shift a (f 0)) (shift a (f 1)) n = shift a (f n) at l
+    change LeanEinstein.Stage1.InfiniteDynamics.evolve h (shift a (f 0)) (shift a (f 1)) (n+1) = shift a (f (n+1)) at r
     rw [run,LeanEinstein.Stage1.InfiniteDynamics.evolve,l,r,unique_step (hf n) (next_step h _ _)]
     apply (State.mk.injEq ..).mpr
     have loc (x : Site) :

@@ -36,7 +36,7 @@ theorem nextP (h : ℝ) (k l : LatticeMomentum) (a b : ℂ) (x : Site) (i : Fin 
       (field k l a b).psi x i + (h:ℂ)*speed k l a b x i -
       (h:ℂ)^2/2 * gradP (field k l a b) x i := by
   rw [unique_step (live h k l a b 0) (next_step h _ _)]
-  simp only [path,run,C19Born.next,advance,before]
+  simp only [path,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,C19Born.next,advance,before]
   ring
 
 theorem initial {h : ℝ} (hh : 0 < h) (k l : LatticeMomentum) (a b : ℂ) (x : Site) :
@@ -46,11 +46,11 @@ theorem initial {h : ℝ} (hh : 0 < h) (k l : LatticeMomentum) (a b : ℂ) (x : 
   · funext i
     rw [Crossing.velocity,nextP]
     have nz := Complex.ofReal_ne_zero.mpr hh.ne'
-    simp only [path,run,before]
+    simp only [path,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,before]
     field_simp
     ring
   · funext i
-    simp only [path,run,C19Born.next,advance,before]
+    simp only [path,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,C19Born.next,advance,before]
     ring
 
 theorem at_zero (k : LatticeMomentum) : cubicLatticeCharacter k 0 = 1 := by

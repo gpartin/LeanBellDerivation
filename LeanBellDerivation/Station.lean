@@ -125,9 +125,9 @@ theorem first (h : ℝ) (u v w : UniformCell2) (n : ℕ) (x : Site) (hx : x 2 = 
   | zero =>
     by_cases a : x = tip 1
     · subst x
-      fin_cases j <;> simp [atTime,flow,run,seed,kernel,Front.factor,
+      fin_cases j <;> simp [atTime,flow,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,seed,kernel,Front.factor,
         show tip 1 ≠ tip 8 by decide,Receiver.transverse,Action.lift2]
-    · simp [atTime,flow,run,seed,kernel,a]
+    · simp [atTime,flow,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,seed,kernel,a]
   | succ n ih =>
     push_cast at hx
     have step' (t : UniformCell2) :
