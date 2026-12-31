@@ -28,7 +28,9 @@ theorem translated {h : ℝ} {f : History} (hf : FreelyEvolves h f) (a : Site) (
   | zero => rfl
   | one => rfl
   | more n l r =>
-    rw [run,l,r,unique_step (hf n) (next_step h _ _)]
+    change LeanEinstein.Stage1.InfiniteDynamics.evolve h (shift a (f 0)) (shift a (f 1)) n = shift a (f n) at l
+    change LeanEinstein.Stage1.InfiniteDynamics.evolve h (shift a (f 0)) (shift a (f 1)) (n+1) = shift a (f (n+1)) at r
+    rw [run,LeanEinstein.Stage1.InfiniteDynamics.evolve,l,r,unique_step (hf n) (next_step h _ _)]
     apply (State.mk.injEq ..).mpr
     have loc (x : Site) :
         cell (C19Born.next h (shift a (f n)) (shift a (f (n+1)))) x =
@@ -115,10 +117,12 @@ theorem live (h : ℝ) (u v : UniformCell2) : FreelyEvolves h (flow h u v) := fr
 theorem charged (h : ℝ) (u v : UniformCell2) :
     localCharge h (flow h u v) 0 (tip 8) = Angles.size u / h ∧
     localCharge h (flow h u v) 0 (tip 1) = Angles.size v / h := by
-  constructor <;> simp [flow,localCharge,pairAt,run,seed,
+  change localCharge h (flow h u v) 0 (tip 8) = LeanDirac.uniformCell2Density u / h ∧
+    localCharge h (flow h u v) 0 (tip 1) = LeanDirac.uniformCell2Density v / h
+  constructor <;> simp [flow,localCharge,pairAt,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,seed,
       show tip 1 ≠ tip 8 by decide,
       Receiver.transverse,Live.charge,quarter,Action.lift2,
-      Angles.size,
+      LeanDirac.uniformCell2Density, Fin.sum_univ_two,
       Complex.mul_im,Complex.normSq_apply] <;> ring
 
 theorem alone (h : ℝ) (u : UniformCell2) (n : ℕ) :

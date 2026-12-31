@@ -52,9 +52,9 @@ theorem area (k : LatticeMomentum) (a b z : ℂ) (x : Site) :
            ((c19TransportSymbol k : ℂ)/2) * ((-z*b)*e (-k) x)] := by
   funext i
   fin_cases i
-  · simp [areaLap,lap,scalarC19Laplacian,state,wedge]
-  · simpa [areaLap,lap,state,wedge, mul_assoc] using spectral k (-z*a) x
-  · simpa [areaLap,lap,state,wedge, mul_assoc,even_symbol] using spectral (-k) (-z*b) x
+  · simp [areaLap,lap,scalarC19Laplacian,LeanEinstein.Stage1.InfiniteDynamics.W,state,wedge]
+  · simpa [areaLap,lap,LeanEinstein.Stage1.InfiniteDynamics.W,state,wedge, mul_assoc] using spectral k (-z*a) x
+  · simpa [areaLap,lap,LeanEinstein.Stage1.InfiniteDynamics.W,state,wedge, mul_assoc,even_symbol] using spectral (-k) (-z*b) x
 
 def power (a b : ℂ) := Complex.normSq a + Complex.normSq b
 def boost (k : LatticeMomentum) : ℝ := 1 + c19TransportSymbol k / 19^2
@@ -66,7 +66,7 @@ def pull (k : LatticeMomentum) (a b z : ℂ) : ℝ :=
 theorem matter (k : LatticeMomentum) (a b z : ℂ) (x : Site) :
     gradP (state k a b z) x =
       c3ScaleReal (stiffness k a b z) ((state k a b z).psi x) := by
-  rw [gradP, (weights k a b z x).1, (weights k a b z x).2, area]
+  rw [gradP, LeanEinstein.Stage1.InfiniteDynamics.matterGradient, (weights k a b z x).1, (weights k a b z x).2, area]
   funext j
   fin_cases j <;> simp [c3Add,c3ScaleReal,adj,state,stiffness,power,boost]
   all_goals rw [← Complex.mul_conj z]; ring
@@ -77,7 +77,7 @@ theorem substrate (k : LatticeMomentum) (a b z : ℂ) (x : Site) :
   have l : lap (state k a b z).chi x = 0 := by
     funext i
     simp [lap,scalarC19Laplacian,state]
-  rw [gradC,(weights k a b z x).1,(weights k a b z x).2,area,l]
+  rw [gradC,LeanEinstein.Stage1.InfiniteDynamics.regulatorGradient,(weights k a b z x).1,(weights k a b z x).2,area,l]
   funext j
   fin_cases j <;> simp [c3Add,c3ScaleReal,adj,state,pull,power,boost]
   have p (m : LatticeMomentum) : e m x * conj (e m x) = 1 := by

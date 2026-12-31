@@ -35,7 +35,7 @@ theorem reverse_run (hf : FreelyEvolves h f) (s k : ℕ) :
     let r := run h (f (s+k+1)) (f (s+k))
     r k = f (s+1) ∧ r (k+1) = f s := by
   induction k with
-  | zero => exact by simp only [Nat.add_zero, run, and_self]
+  | zero => exact by simp only [Nat.add_zero, run, LeanEinstein.Stage1.InfiniteDynamics.evolve, and_self]
   | succ k ih =>
     let r := run h (f (s+k+2)) (f (s+k+1))
     have back : r 2 = f (s+k) := by

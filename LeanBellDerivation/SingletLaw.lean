@@ -44,7 +44,7 @@ theorem complementary (h : ℝ) (u v : UniformCell2) :
 theorem complement (u v : UniformCell2) :
     Complex.normSq (Exchange.det u v) + Complex.normSq (Optics.overlap u v) =
       size u * size v := by
-  simp [Exchange.det, Optics.overlap, size, Complex.normSq_apply,
+  simp [Exchange.det, Optics.overlap, size, LeanDirac.uniformCell2Density, Fin.sum_univ_two, Complex.normSq_apply,
     Complex.mul_re, Complex.mul_im]
   ring
 
@@ -62,8 +62,9 @@ theorem partner_ne (hu : u ≠ 0) : partner u ≠ 0 := by
   intro e
   have k := (other_axis u).1
   have p := size_pos hu
+  change LeanDirac.uniformCell2Density (partner u) = LeanDirac.uniformCell2Density u at k
   rw [← k, e] at p
-  simp [size] at p
+  simp [LeanDirac.uniformCell2Density] at p
 
 theorem channels (h : ℝ) (hu : u ≠ 0) (hv : v ≠ 0) :
     intensity h u (partner v) = scale h u v * ((1 + (axis u).dot (axis v))/2) ∧

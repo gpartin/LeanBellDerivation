@@ -76,8 +76,8 @@ theorem earlier {n : ℕ} (early : n < D) (h : ℝ) (u v w z l r : UniformCell2)
   have ny : y 2 ≠ 0 := by cases s <;> simp [height] at hx <;> omega
   have e : y ≠ Optics.tip 8 := fun eq => ny (eq ▸ (by decide : Optics.tip 8 2 = 0))
   have g : y ≠ Optics.tip 1 := fun eq => ny (eq ▸ (by decide : Optics.tip 1 2 = 0))
-  simp only [Trial.history, experiment, run, Outgoing.initial, Outgoing.fill, cell]
-  split_ifs <;> simp [SharedCorner.flow,run,SharedCorner.seed,e,g]
+  simp only [Trial.history, experiment, run, LeanEinstein.Stage1.InfiniteDynamics.evolve, Outgoing.initial, Outgoing.fill, cell]
+  split_ifs <;> simp [SharedCorner.flow,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,SharedCorner.seed,e,g]
 
 /-- The earliest observable difference includes the sign under exchange. -/
 theorem distinguish (hh : 0 < h) (far : 7 ≤ D) {u : UniformCell2} (hu : u ≠ 0)

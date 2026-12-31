@@ -30,7 +30,7 @@ theorem second (h : ℝ) (k : LatticeMomentum) (a b : ℂ) :
   simp only [one_mul,mul_one] at m
   unfold launch
   dsimp only
-  simp only [run]
+  simp only [run, LeanEinstein.Stage1.InfiniteDynamics.evolve]
   rw [m]
   unfold back
   congr 1 <;> ring
@@ -48,7 +48,7 @@ theorem centered {h : ℝ} (hh : 0 < h) (k : LatticeMomentum) (a b : ℂ) (x : S
     unfold velocity
     rw [second]
     have nh := Complex.ofReal_ne_zero.mpr hh.ne'
-    fin_cases i <;> simp [launch,run,state,back] <;> field_simp <;> ring
+    fin_cases i <;> simp [launch,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,state,back] <;> field_simp <;> ring
   · rw [second]
     rfl
 
@@ -65,7 +65,8 @@ def input (a b : ℂ) (s : Bool) : UniformCell2 := if s then a • up else b •
 theorem launch_phase {h : ℝ} (hh : 0 < h) (k : LatticeMomentum) (a b : ℂ) (s : Bool) :
     channel h (launch h k a b) s =
       nativePhaseOfFrequencyAmplitudes (shellEnergy (momentum k s)) (input a b s) (fun _ => 0) := by
-  have even : shellEnergy (-k) = shellEnergy k := by simp [shellEnergy]
+  have even : shellEnergy (-k) = shellEnergy k := by
+    simp [shellEnergy, LeanDirac.tangentEnergy, LeanDirac.c19QuadraticSymbol]
   have c (m : LatticeMomentum) : cubicLatticeCharacter m 0 = 1 := by
     simp [cubicLatticeCharacter,LeanDirac.latticePhase]
   have p := (centered hh k a b 0).1

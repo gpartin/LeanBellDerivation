@@ -36,7 +36,7 @@ theorem nextP (h : ℝ) (k l : LatticeMomentum) (a b : ℂ) (x : Site) (i : Fin 
       (field k l a b).psi x i + (h:ℂ)*speed k l a b x i -
       (h:ℂ)^2/2 * gradP (field k l a b) x i := by
   rw [unique_step (live h k l a b 0) (next_step h _ _)]
-  simp only [path,run,C19Born.next,advance,before]
+  simp only [path,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,C19Born.next,advance,before]
   ring
 
 theorem initial {h : ℝ} (hh : 0 < h) (k l : LatticeMomentum) (a b : ℂ) (x : Site) :
@@ -46,11 +46,11 @@ theorem initial {h : ℝ} (hh : 0 < h) (k l : LatticeMomentum) (a b : ℂ) (x : 
   · funext i
     rw [Crossing.velocity,nextP]
     have nz := Complex.ofReal_ne_zero.mpr hh.ne'
-    simp only [path,run,before]
+    simp only [path,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,before]
     field_simp
     ring
   · funext i
-    simp only [path,run,C19Born.next,advance,before]
+    simp only [path,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,C19Born.next,advance,before]
     ring
 
 theorem at_zero (k : LatticeMomentum) : cubicLatticeCharacter k 0 = 1 := by
@@ -88,15 +88,15 @@ theorem area (k l : LatticeMomentum) (a b : ℂ) (x : Site) :
            ((c19TransportSymbol l : ℂ)/2) * ((-19*b)*cubicLatticeCharacter l x)] := by
   funext i
   fin_cases i
-  · simp [areaLap,lap,scalarC19Laplacian,field,wedge]
-  · simpa [areaLap,lap,field,wedge,mul_assoc] using Crossing.spectral k (-19*a) x
-  · simpa [areaLap,lap,field,wedge,mul_assoc] using Crossing.spectral l (-19*b) x
+  · simp [areaLap,lap,scalarC19Laplacian,LeanEinstein.Stage1.InfiniteDynamics.W,field,wedge]
+  · simpa [areaLap,lap,LeanEinstein.Stage1.InfiniteDynamics.W,field,wedge,mul_assoc] using Crossing.spectral k (-19*a) x
+  · simpa [areaLap,lap,LeanEinstein.Stage1.InfiniteDynamics.W,field,wedge,mul_assoc] using Crossing.spectral l (-19*b) x
 
 theorem kick (k l : LatticeMomentum) (a b : ℂ) :
     gradP (field k l a b) 0 =
       ![((361:ℂ) + Crossing.power a b + c19TransportSymbol k)*a,
         ((361:ℂ) + Crossing.power a b + c19TransportSymbol l)*b,0] := by
-  rw [gradP,area]
+  rw [gradP,LeanEinstein.Stage1.InfiniteDynamics.matterGradient,area]
   funext j
   fin_cases j <;> norm_num [field,c3ScaleReal,c3Add,adj,density,
     Fin.sum_univ_succ,at_zero,Crossing.power,map_ofNat] <;> ring

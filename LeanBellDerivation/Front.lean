@@ -47,7 +47,7 @@ theorem untouched (h : ℝ) (u v : UniformCell2) (n : ℕ) (x : Site) (out : bey
     omega
   have p := skip 8 (by decide) (by decide) (by decide)
   have q := skip 1 (by decide) (by decide) (by decide)
-  simp [cell,flow,run,seed,blank,p,q]
+  simp [cell,flow,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,seed,blank,p,q]
 
 def height (s : Bool) (n : ℕ) : ℤ := if s then n else -(n:ℤ)
 
@@ -103,6 +103,7 @@ theorem advance_edge (h : ℝ) {p q : C19Born.Field} (x : Site) (d : C19Neighbor
   have force (j : Fin 3) : areaLap q x j =
       -wedge Receiver.axial (Corner.times a (Action.lift2 w)) j := by
     unfold areaLap lap scalarC19Laplacian
+    unfold LeanEinstein.Stage1.InfiniteDynamics.W
     rw [Finset.sum_eq_single d]
     · have z : wedge Receiver.axial 0 = 0 := by funext k; fin_cases k <;> simp [wedge]
       simp [unit,Q.1,Q.2,src.1,src.2,z]
@@ -129,7 +130,7 @@ theorem leading (h : ℝ) (u v : UniformCell2) (t s : Bool) (n : ℕ) :
   | zero =>
     have site : ray t s 0 = if t then tip 8 else tip 1 := by cases t <;> cases s <;> decide
     have unit (w : C3) : Corner.times 1 w = w := by funext j; simp [Corner.times]
-    cases t <;> simp [site,cell,flow,run,seed,factor,unit,show tip 1 ≠ tip 8 by decide]
+    cases t <;> simp [site,cell,flow,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,seed,factor,unit,show tip 1 ≠ tip 8 by decide]
   | succ n ih =>
     have p := untouched h u v n _ (outside t s n)
     have wt : c19Weight (back t s) = 1 := by cases t <;> cases s <;> norm_num [c19Weight,back]

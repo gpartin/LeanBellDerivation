@@ -101,7 +101,7 @@ private theorem empty (h : ℝ) (a : Bool) (z : ℤ) (j : ℕ) (hj : j ≤ 1) :
   have t : quarter 0 = 0 := by funext i; simp [quarter]
   have s : SpinTest.partner 0 = 0 := by funext i; fin_cases i <;> simp [SpinTest.partner]
   have e : delay h (pulse h 0 a) j = blank := by
-    interval_cases j <;> simp [delay,pulse,flow,run,s,t,z0,Front.rest]
+    interval_cases j <;> simp [delay,pulse,flow,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,s,t,z0,Front.rest]
   rw [localRun,e]
   rfl
 

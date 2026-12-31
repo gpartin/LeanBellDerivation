@@ -54,6 +54,7 @@ private theorem early (h : ℝ) (u v : UniformCell2) :
   have force (j : Fin 3) : areaLap (seed u v) (tip 13) j =
       -wedge Receiver.axial (Action.lift2 u) j := by
     unfold areaLap lap scalarC19Laplacian
+    unfold LeanEinstein.Stage1.InfiniteDynamics.W
     rw [Finset.sum_eq_single 14]
     · fin_cases j <;> norm_num [z,seed,a,b,c19Weight,wedge,
         Receiver.axial,Action.lift2,show tip 13 ≠ tip 8 by decide,
@@ -129,6 +130,7 @@ theorem opposite_area (h : ℝ) (u v : UniformCell2) (j : Fin 3) :
     unfold Count.W at r
     unfold atD Count.nb at r
     dsimp only
+    unfold LeanEinstein.Stage1.InfiniteDynamics.W
     rw [c]
     linear_combination -(c19Weight d : ℂ) * r
   · rw [w]

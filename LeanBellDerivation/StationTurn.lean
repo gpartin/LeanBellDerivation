@@ -80,7 +80,7 @@ theorem run_path (h : ℝ) {p q : ℝ → C19Born.Field} (a : FieldPath p) (b : 
   | zero => exact a
   | one => exact b
   | more n prev curr =>
-    simp only [run]
+    simp only [run, LeanEinstein.Stage1.InfiniteDynamics.evolve]
     constructor
     · intro x j
       exact (((continuous_const' 2).mul (curr.1 x j)).sub (prev.1 x j)).sub
@@ -96,7 +96,8 @@ def rotated (u : UniformCell2) (t : ℝ) : UniformCell2 :=
   fun j => (Real.cos t : ℂ)*u j + (Real.sin t : ℂ)*partner u j
 
 theorem strength (u : UniformCell2) (t : ℝ) : Angles.size (rotated u t) = Angles.size u := by
-  simp [rotated,partner,Angles.size,Complex.normSq_apply,Complex.mul_re,Complex.mul_im,
+  change LeanDirac.uniformCell2Density (rotated u t) = LeanDirac.uniformCell2Density u
+  simp [rotated,partner,LeanDirac.uniformCell2Density, Fin.sum_univ_two, Complex.normSq_apply,Complex.mul_re,Complex.mul_im,
     -Complex.ofReal_cos,-Complex.ofReal_sin]
   linear_combination ((u 0).re^2 + (u 0).im^2 + (u 1).re^2 + (u 1).im^2) *
     Real.sin_sq_add_cos_sq t

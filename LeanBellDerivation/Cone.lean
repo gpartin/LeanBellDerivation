@@ -49,8 +49,10 @@ theorem step_local (h : ℝ) {p q r s : C19Born.Field} {x : Site}
   have a : areaLap q x = areaLap s x := by
     unfold areaLap
     apply lap_eq
-    · rw [hq.1, hq.2]
+    · unfold LeanEinstein.Stage1.InfiniteDynamics.W
+      rw [hq.1, hq.2]
     · intro d
+      unfold LeanEinstein.Stage1.InfiniteDynamics.W
       rw [(hn d).1, (hn d).2]
   have c : lap q.chi x = lap s.chi x := lap_eq hq.2 fun d => (hn d).2
   simp only [cell, C19Born.next, gradP, gradC, hp.1, hp.2, hq.1, hq.2, a, c]
