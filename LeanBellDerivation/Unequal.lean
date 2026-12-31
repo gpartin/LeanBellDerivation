@@ -96,7 +96,7 @@ theorem kick (k l : LatticeMomentum) (a b : ℂ) :
     gradP (field k l a b) 0 =
       ![((361:ℂ) + Crossing.power a b + c19TransportSymbol k)*a,
         ((361:ℂ) + Crossing.power a b + c19TransportSymbol l)*b,0] := by
-  rw [gradP,area]
+  rw [gradP,LeanEinstein.Stage1.InfiniteDynamics.matterGradient,area]
   funext j
   fin_cases j <;> norm_num [field,c3ScaleReal,c3Add,adj,density,
     Fin.sum_univ_succ,at_zero,Crossing.power,map_ofNat] <;> ring
