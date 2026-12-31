@@ -65,7 +65,8 @@ def input (a b : ℂ) (s : Bool) : UniformCell2 := if s then a • up else b •
 theorem launch_phase {h : ℝ} (hh : 0 < h) (k : LatticeMomentum) (a b : ℂ) (s : Bool) :
     channel h (launch h k a b) s =
       nativePhaseOfFrequencyAmplitudes (shellEnergy (momentum k s)) (input a b s) (fun _ => 0) := by
-  have even : shellEnergy (-k) = shellEnergy k := by simp [shellEnergy]
+  have even : shellEnergy (-k) = shellEnergy k := by
+    simp [shellEnergy, LeanDirac.tangentEnergy, LeanDirac.c19QuadraticSymbol]
   have c (m : LatticeMomentum) : cubicLatticeCharacter m 0 = 1 := by
     simp [cubicLatticeCharacter,LeanDirac.latticePhase]
   have p := (centered hh k a b 0).1
