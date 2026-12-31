@@ -30,7 +30,7 @@ theorem second (h : ℝ) (k : LatticeMomentum) (a b : ℂ) :
   simp only [one_mul,mul_one] at m
   unfold launch
   dsimp only
-  simp only [run]
+  simp only [run, LeanEinstein.Stage1.InfiniteDynamics.evolve]
   rw [m]
   unfold back
   congr 1 <;> ring

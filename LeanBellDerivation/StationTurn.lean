@@ -80,7 +80,7 @@ theorem run_path (h : ℝ) {p q : ℝ → C19Born.Field} (a : FieldPath p) (b : 
   | zero => exact a
   | one => exact b
   | more n prev curr =>
-    simp only [run]
+    simp only [run, LeanEinstein.Stage1.InfiniteDynamics.evolve]
     constructor
     · intro x j
       exact (((continuous_const' 2).mul (curr.1 x j)).sub (prev.1 x j)).sub
