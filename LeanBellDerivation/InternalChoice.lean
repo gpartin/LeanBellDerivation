@@ -65,7 +65,9 @@ def delay (h : ℝ) (f : History) :=
 theorem delayed (hf : FreelyEvolves h f) (j : ℕ) : delay h f (1+j) = f j := by
   have e := SharedMemory.resume (f := delay h f) (free _ _ _) 1
   change run h (f 0) (C19Born.next h (C19Born.next h (f 1) (f 0)) (f 0)) = _ at e
-  rw [SharedMemory.reverse_step, ← unique_run hf] at e
+  rw [SharedMemory.reverse_step] at e
+  change LeanEinstein.Stage1.InfiniteDynamics.evolve h (f 0) (f 1) = _ at e
+  rw [← unique_run hf] at e
   exact congrFun e.symm j
 
 def lab (h : ℝ) (u : UniformCell2) (b : Bool) (i : ℤ) : History :=
