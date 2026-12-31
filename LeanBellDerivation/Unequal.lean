@@ -88,9 +88,9 @@ theorem area (k l : LatticeMomentum) (a b : ℂ) (x : Site) :
            ((c19TransportSymbol l : ℂ)/2) * ((-19*b)*cubicLatticeCharacter l x)] := by
   funext i
   fin_cases i
-  · simp [areaLap,lap,scalarC19Laplacian,field,wedge]
-  · simpa [areaLap,lap,field,wedge,mul_assoc] using Crossing.spectral k (-19*a) x
-  · simpa [areaLap,lap,field,wedge,mul_assoc] using Crossing.spectral l (-19*b) x
+  · simp [areaLap,lap,scalarC19Laplacian,LeanEinstein.Stage1.InfiniteDynamics.W,field,wedge]
+  · simpa [areaLap,lap,LeanEinstein.Stage1.InfiniteDynamics.W,field,wedge,mul_assoc] using Crossing.spectral k (-19*a) x
+  · simpa [areaLap,lap,LeanEinstein.Stage1.InfiniteDynamics.W,field,wedge,mul_assoc] using Crossing.spectral l (-19*b) x
 
 theorem kick (k l : LatticeMomentum) (a b : ℂ) :
     gradP (field k l a b) 0 =

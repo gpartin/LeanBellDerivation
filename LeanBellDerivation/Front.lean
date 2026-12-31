@@ -103,6 +103,7 @@ theorem advance_edge (h : ℝ) {p q : C19Born.Field} (x : Site) (d : C19Neighbor
   have force (j : Fin 3) : areaLap q x j =
       -wedge Receiver.axial (Corner.times a (Action.lift2 w)) j := by
     unfold areaLap lap scalarC19Laplacian
+    unfold LeanEinstein.Stage1.InfiniteDynamics.W
     rw [Finset.sum_eq_single d]
     · have z : wedge Receiver.axial 0 = 0 := by funext k; fin_cases k <;> simp [wedge]
       simp [unit,Q.1,Q.2,src.1,src.2,z]

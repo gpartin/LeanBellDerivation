@@ -105,6 +105,7 @@ private theorem step (h : ℝ) (p q : C19Born.Field) (x : Site)
     apply Finset.sum_congr rfl
     intro d _
     unfold nb at *
+    unfold LeanEinstein.Stage1.InfiniteDynamics.W
     simp only [z,a,b d]
     fin_cases j <;> norm_num [wedge,Receiver.axial,Receiver.transverse] <;> ring
   have p1 := w 0

@@ -27,6 +27,7 @@ theorem zero_area (h : ℝ) (n : ℕ) (x : Site) : areaLap (reference h n) x = 0
   intro d _
   have e := uniform_cell h n (infiniteGeometry.neighbor x d) x
   simp only [cell, Prod.mk.injEq] at e
+  unfold LeanEinstein.Stage1.InfiniteDynamics.W
   simp [e.1,e.2]
 
 /-- No constancy of χ or of the densities is required. At each site the

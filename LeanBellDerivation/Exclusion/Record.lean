@@ -78,6 +78,7 @@ theorem opposite_area (h : ℝ) (u v : UniformCell2) (j : Fin 3) :
     unfold Count.W at r
     unfold atD Count.nb at r
     dsimp only
+    unfold LeanEinstein.Stage1.InfiniteDynamics.W
     rw [c]
     linear_combination -(c19Weight d : ℂ) * r
   · rw [w]

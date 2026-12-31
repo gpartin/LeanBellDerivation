@@ -52,9 +52,9 @@ theorem area (k : LatticeMomentum) (a b z : ℂ) (x : Site) :
            ((c19TransportSymbol k : ℂ)/2) * ((-z*b)*e (-k) x)] := by
   funext i
   fin_cases i
-  · simp [areaLap,lap,scalarC19Laplacian,state,wedge]
-  · simpa [areaLap,lap,state,wedge, mul_assoc] using spectral k (-z*a) x
-  · simpa [areaLap,lap,state,wedge, mul_assoc,even_symbol] using spectral (-k) (-z*b) x
+  · simp [areaLap,lap,scalarC19Laplacian,LeanEinstein.Stage1.InfiniteDynamics.W,state,wedge]
+  · simpa [areaLap,lap,LeanEinstein.Stage1.InfiniteDynamics.W,state,wedge, mul_assoc] using spectral k (-z*a) x
+  · simpa [areaLap,lap,LeanEinstein.Stage1.InfiniteDynamics.W,state,wedge, mul_assoc,even_symbol] using spectral (-k) (-z*b) x
 
 def power (a b : ℂ) := Complex.normSq a + Complex.normSq b
 def boost (k : LatticeMomentum) : ℝ := 1 + c19TransportSymbol k / 19^2
