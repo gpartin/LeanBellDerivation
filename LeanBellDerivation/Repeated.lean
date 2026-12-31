@@ -40,7 +40,7 @@ theorem flat_memory (h : ℝ) (n : ℕ) (x : Site) :
     ring
   | succ n ih =>
     have step : reference h (n+2) =
-        C19Born.next h (reference h n) (reference h (n+1)) := by rw [reference,run]
+        C19Born.next h (reference h n) (reference h (n+1)) := by rw [reference,run,LeanEinstein.Stage1.InfiniteDynamics.evolve]
     rw [step]
     unfold Arrival.memory at *
     simp only [wedge, C19Born.next, advance, gradP, zero_area, c3Add,
