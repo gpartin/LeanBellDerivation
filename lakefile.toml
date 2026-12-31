@@ -12,7 +12,7 @@ rev = "0604380407f4bf6806e378802ae226bcc0826383"
 [[require]]
 name = "LeanBornRuleDerivation"
 git = "https://github.com/gpartin/LeanBornRuleDerivation.git"
-rev = "1a96675eb8adf3a1b589321b2e5a611932b091bd"
+rev = "2ed639e49a7a34d7d8ec5805de29caa96e034497"
 
 [leanOptions]
 warningAsError = true
