@@ -221,7 +221,8 @@ theorem controls {h : ℝ} (hh : 0 < h) {u : UniformCell2} (hu : u ≠ 0)
   have z : (h:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hh.ne'
   have sz : (Angles.size u:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (Angles.size_pos hu).ne'
   have self : overlap u u = (Angles.size u:ℂ) := by
-    simp only [overlap,Angles.size,
+    change overlap u u = (LeanDirac.uniformCell2Density u : ℂ)
+    simp only [overlap,LeanDirac.uniformCell2Density, Fin.sum_univ_two,
       Complex.ofReal_add,← Complex.mul_conj]
     ring
   have oth : overlap u (partner u) = 0 := by

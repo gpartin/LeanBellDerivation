@@ -48,7 +48,7 @@ theorem centered {h : ℝ} (hh : 0 < h) (k : LatticeMomentum) (a b : ℂ) (x : S
     unfold velocity
     rw [second]
     have nh := Complex.ofReal_ne_zero.mpr hh.ne'
-    fin_cases i <;> simp [launch,run,state,back] <;> field_simp <;> ring
+    fin_cases i <;> simp [launch,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,state,back] <;> field_simp <;> ring
   · rw [second]
     rfl
 

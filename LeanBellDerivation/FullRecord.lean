@@ -110,14 +110,14 @@ theorem left_trace (h : ℝ) (u : UniformCell2) (safe : LeftSafe n A) (s a b : B
   apply trace_eq (free _ _ _) (free _ _ _)
   intro x hx y p
   have le := safe x hx y p
-  simp only [run, initial, fill, cell, ite_eq_right (not_lt.mpr le), and_self]
+  simp only [run, LeanEinstein.Stage1.InfiniteDynamics.evolve, initial, fill, cell, ite_eq_right (not_lt.mpr le), and_self]
 
 theorem right_trace (h : ℝ) (u : UniformCell2) (safe : RightSafe m B) (s a b : Bool) :
     traceAt m B (world h u s a b) = traceAt m B (world h u s false b) := by
   apply trace_eq (free _ _ _) (free _ _ _)
   intro x hx y p
   have le := safe x hx y p
-  simp only [run, initial, fill, cell, ite_eq_right (not_lt.mpr le), and_self]
+  simp only [run, LeanEinstein.Stage1.InfiniteDynamics.evolve, initial, fill, cell, ite_eq_right (not_lt.mpr le), and_self]
 
 /-- Use the actual internal setting recorded on each freely evolved history. -/
 def leftRead (L : Meter n A) (f : History) :=

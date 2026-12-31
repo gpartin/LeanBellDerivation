@@ -115,10 +115,12 @@ theorem live (h : ℝ) (u v : UniformCell2) : FreelyEvolves h (flow h u v) := fr
 theorem charged (h : ℝ) (u v : UniformCell2) :
     localCharge h (flow h u v) 0 (tip 8) = Angles.size u / h ∧
     localCharge h (flow h u v) 0 (tip 1) = Angles.size v / h := by
-  constructor <;> simp [flow,localCharge,pairAt,run,seed,
+  change localCharge h (flow h u v) 0 (tip 8) = LeanDirac.uniformCell2Density u / h ∧
+    localCharge h (flow h u v) 0 (tip 1) = LeanDirac.uniformCell2Density v / h
+  constructor <;> simp [flow,localCharge,pairAt,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,seed,
       show tip 1 ≠ tip 8 by decide,
       Receiver.transverse,Live.charge,quarter,Action.lift2,
-      Angles.size,
+      LeanDirac.uniformCell2Density, Fin.sum_univ_two,
       Complex.mul_im,Complex.normSq_apply] <;> ring
 
 theorem alone (h : ℝ) (u : UniformCell2) (n : ℕ) :

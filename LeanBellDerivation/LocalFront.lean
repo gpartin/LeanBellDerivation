@@ -59,15 +59,15 @@ private theorem across (far : 7 ≤ D) (x : Site) (e : outer x) :
   let R := localRun h r b D
   have left (y : Site) (j : ℕ) (s : j ≤ 1) (lt : y 2 < -3) :
       cell (f j) y = cell (L j) y := by
-    interval_cases j <;> simp only [f,Trial.history,experiment,run,initial,fill,cell,ite_eq_left lt,L]
+    interval_cases j <;> simp only [f,Trial.history,experiment,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,initial,fill,cell,ite_eq_left lt,L]
   have right (y : Site) (j : ℕ) (s : j ≤ 1) (gt : 3 < y 2) :
       cell (f j) y = cell (R j) y := by
     have ge : ¬ y 2 < -3 := by omega
-    interval_cases j <;> simp only [f,Trial.history,experiment,run,initial,fill,cell,
+    interval_cases j <;> simp only [f,Trial.history,experiment,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,initial,fill,cell,
       ite_eq_right ge,ite_eq_left gt,R]
   have center (y : Site) (j : ℕ) (s : j ≤ 1) (lo : -3 ≤ y 2) (hi : y 2 ≤ 3) :
       cell (f j) y = cell (g j) y := by
-    interval_cases j <;> simp only [f,Trial.history,experiment,run,initial,fill,cell,
+    interval_cases j <;> simp only [f,Trial.history,experiment,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,initial,fill,cell,
       ite_eq_right (not_lt.mpr lo),ite_eq_right (not_lt.mpr hi),g]
   have middle (y : Site) (lo : -4 ≤ y 2) (hi : y 2 ≤ 4) :
       cell (f 1) y = cell (g 1) y := by

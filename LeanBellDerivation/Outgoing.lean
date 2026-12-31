@@ -83,7 +83,7 @@ theorem physical_dials (hh : 0 < h) (far : 7 ≤ D) (hl : l ≠ 0) (hr : r ≠ 0
     have e := (axis_bound path 2).2
     change y 2 ≤ 0 + (-(D:ℤ)) + 3 at e
     have lt : y 2 < -3 := by omega
-    simp only [t,Trial.history,experiment,run,initial,fill,cell,ite_eq_left lt,and_self]
+    simp only [t,Trial.history,experiment,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,initial,fill,cell,ite_eq_left lt,and_self]
   have right : view (t.history h a b) (station D) 1 = signal h r b := by
     rw [← dial h r b D]
     apply view_same (t.free_history h a b) (local_live _ _ _ _)
@@ -92,7 +92,7 @@ theorem physical_dials (hh : 0 < h) (far : 7 ≤ D) (hl : l ≠ 0) (hr : r ≠ 0
     change 0 + (D:ℤ) - 3 ≤ y 2 at e
     have gt : 3 < y 2 := by omega
     have ge : ¬ y 2 < -3 := by omega
-    simp only [t,Trial.history,experiment,run,initial,fill,cell,ite_eq_right ge,ite_eq_left gt,and_self]
+    simp only [t,Trial.history,experiment,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,initial,fill,cell,ite_eq_right ge,ite_eq_left gt,and_self]
   change settings D (t.history h a b) = _
   rw [settings,left,right,(signal_bit hh hl a).1,(signal_bit hh hr b).1]
 
@@ -106,7 +106,7 @@ theorem central (h : ℝ) (D : ℕ) (u v l r : UniformCell2) (a b : Bool)
   have e := axis_bound path 2
   have ll : -3 ≤ y 2 := by omega
   have rr : y 2 ≤ 3 := by omega
-  simp only [Trial.history,experiment,run,initial,fill,cell,ite_eq_right (not_lt.mpr ll),
+  simp only [Trial.history,experiment,run,LeanEinstein.Stage1.InfiniteDynamics.evolve,initial,fill,cell,ite_eq_right (not_lt.mpr ll),
     ite_eq_right (not_lt.mpr rr),and_self]
 
 def stamp (f : History) (x : Site) := Arrival.memory (f 2) (f 3) x

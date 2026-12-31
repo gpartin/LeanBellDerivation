@@ -120,7 +120,7 @@ theorem three_traces (h : ℝ) (u : UniformCell2) (s a b : Bool) :
     obtain ⟨lo,hi⟩ := axis_bound path 0
     change tip 0 0 - 3 ≤ y 0 at lo
     change y 0 ≤ tip 0 0 + 3 at hi
-    simp only [f, world, run, initial, fill, cell, ite_eq_right (not_lt.mpr lo),
+    simp only [f, world, run, LeanEinstein.Stage1.InfiniteDynamics.evolve, initial, fill, cell, ite_eq_right (not_lt.mpr lo),
       ite_eq_right (not_lt.mpr hi), pulse, and_self]
   · rw [← lab_view h u a (-8)]
     apply view_eq hf (lab_free _ _ _ _) _ _ (by decide)
@@ -128,7 +128,7 @@ theorem three_traces (h : ℝ) (u : UniformCell2) (s a b : Bool) :
     have e := (axis_bound path 0).2
     change y 0 ≤ tip 0 0 + (-8) + 3 at e
     have lt : y 0 < tip 0 0 - 3 := by omega
-    simp only [f, world, run, initial, fill, cell, ite_eq_left lt, and_self]
+    simp only [f, world, run, LeanEinstein.Stage1.InfiniteDynamics.evolve, initial, fill, cell, ite_eq_left lt, and_self]
   · rw [← lab_view h u b 8]
     apply view_eq hf (lab_free _ _ _ _) _ _ (by decide)
     intro y path
@@ -136,7 +136,7 @@ theorem three_traces (h : ℝ) (u : UniformCell2) (s a b : Bool) :
     change tip 0 0 + 8 - 3 ≤ y 0 at e
     have gt : tip 0 0 + 3 < y 0 := by omega
     have ge : ¬ y 0 < tip 0 0 - 3 := by omega
-    simp only [f, world, run, initial, fill, cell, ite_eq_right ge, ite_eq_left gt, and_self]
+    simp only [f, world, run, LeanEinstein.Stage1.InfiniteDynamics.evolve, initial, fill, cell, ite_eq_right ge, ite_eq_left gt, and_self]
 
 theorem four_choices (hh : 0 < h) (hu : u ≠ 0) (s a b : Bool) :
     let f := world h u s a b
