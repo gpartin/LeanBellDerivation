@@ -153,6 +153,7 @@ theorem edge (h : ℝ) (u v : UniformCell2) :
     · fin_cases j <;> norm_num [sides,a,e,f,c19Weight,wedge,
         Receiver.axial,Action.lift2] <;> ring
     · intro d _ hd
+      unfold LeanEinstein.Stage1.InfiniteDynamics.W
       simp [sides,a d,b d,e,f,hd,z]
     · simp)
   refine ⟨k.1,k.2.trans ?_⟩
