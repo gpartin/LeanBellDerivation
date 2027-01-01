@@ -133,7 +133,7 @@ theorem native_expectation_tensor (W : CubicalCell8) (nz : W 6 ≠ 0)
     simpa only [Complex.normSq_apply] using p
   unfold expectation nativeVector tensorMatrix
   simp [dotProduct, Matrix.mulVec, Fintype.sum_prod_type, Fin.sum_univ_two,
-    Matrix.kronecker_apply, analyzerMatrix, TauCeti.pauli_apply, h00,h11,h10, Direction.dot, Complex.mul_re, Complex.mul_im]
+    analyzerMatrix, TauCeti.pauli_apply, h00,h11,h10, Direction.dot, Complex.mul_re, Complex.mul_im]
   linear_combination (-2*(a.x*b.x+a.y*b.y+a.z*b.z))*hp
 
 /-- Both sides of the equality use native readouts: axes from nonzero

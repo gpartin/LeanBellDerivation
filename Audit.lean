@@ -574,11 +574,15 @@ example (a : Direction) (i j : Fin 2) : analyzerMatrix a i j =
 
 example (a : Direction) (i j : JointIndex) : leftMatrix a i j =
     (if i.2 = j.2 then analyzerMatrix a i.1 j.1 else 0) := by
-  by_cases h : i.2 = j.2 <;> simp [leftMatrix, Matrix.kronecker_apply, Matrix.one_apply, h]
+  change analyzerMatrix a i.1 j.1 * (1 : Matrix (Fin 2) (Fin 2) ℂ) i.2 j.2 = _
+  rw [Matrix.one_apply]
+  split_ifs <;> simp
 
 example (a : Direction) (i j : JointIndex) : rightMatrix a i j =
     (if i.1 = j.1 then analyzerMatrix a i.2 j.2 else 0) := by
-  by_cases h : i.1 = j.1 <;> simp [rightMatrix, Matrix.kronecker_apply, Matrix.one_apply, h]
+  change (1 : Matrix (Fin 2) (Fin 2) ℂ) i.1 j.1 * analyzerMatrix a i.2 j.2 = _
+  rw [Matrix.one_apply]
+  split_ifs <;> simp
 
 example (a b : Direction) (i j : JointIndex) : tensorMatrix a b i j =
     analyzerMatrix a i.1 j.1 * analyzerMatrix b i.2 j.2 := by
