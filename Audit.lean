@@ -568,9 +568,10 @@ open scoped Matrix Kronecker ComplexConjugate
 
 example (a : Direction) (i j : Fin 2) : analyzerMatrix a i j =
     (if i = 0 then
-      if j = 0 then a.z else (a.x : ℂ) - Complex.I * a.y
+      if j = 0 then (a.z : ℂ) else (a.x : ℂ) - Complex.I * a.y
     else if j = 0 then (a.x : ℂ) + Complex.I * a.y else -(a.z : ℂ)) := by
   fin_cases i <;> fin_cases j <;> simp [analyzerMatrix, TauCeti.pauli_apply]
+  all_goals ring
 
 example (a : Direction) (i j : JointIndex) : leftMatrix a i j =
     (if i.2 = j.2 then analyzerMatrix a i.1 j.1 else 0) := by
