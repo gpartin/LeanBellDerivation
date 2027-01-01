@@ -47,7 +47,8 @@ def tensorMatrix (a b : Direction) : JointMatrix := fun i j =>
 private theorem analyzerMatrix_star (a : Direction) : star (analyzerMatrix a) = analyzerMatrix a := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    (simp [Matrix.star_apply, analyzerMatrix]; ring)
+    simp [Matrix.star_apply, analyzerMatrix]
+  ring
 
 private theorem analyzerMatrix_sq (a : Direction) (ha : a.dot a = 1) :
     analyzerMatrix a ^ 2 = 1 := by
