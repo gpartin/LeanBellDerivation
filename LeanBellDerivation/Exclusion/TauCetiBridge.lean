@@ -71,7 +71,7 @@ theorem native_pair_iff_full_wedge_nonzero (b : Bool) (k : LatticeMomentum)
 
 /-- Tau Ceti's independent sesquilinear exterior Gram pairing on those full words. -/
 def fullGram (b : Bool) (k : LatticeMomentum) (u v : UniformCell2) : ℂ :=
-  (innerₛₗ ℂ : FullCarrier →L⋆[ℂ] FullCarrier →ₗ[ℂ] ℂ).sesqExteriorPower 2
+  (innerₛₗ ℂ : FullCarrier →ₗ⋆[ℂ] FullCarrier →ₗ[ℂ] ℂ).sesqExteriorPower 2
     (fullWedge b k u v) (fullWedge b k u v)
 
 /-- The comparison uses the independent theorem identifying the Gram pairing with an actual
@@ -107,7 +107,7 @@ spin gives a nonzero ordered live record and positive independent Gram pairing. 
 any fixed native momentum and copy, rather than stipulating an exterior basis vector. -/
 theorem opposite_live_gram_witness {h : ℝ} (hh : 0 < h)
     (b : Bool) (k : LatticeMomentum) {u : UniformCell2} (hu : u ≠ 0) :
-    C19Born.FreelyEvolves h (SharedCorner.flow h u (partner u)) ∧
+    LeanEinstein.Stage1.FreelyEvolves h (SharedCorner.flow h u (partner u)) ∧
       SharedCorner.record h u u = 0 ∧
       fullGram b k u u = 0 ∧ SharedCorner.record h u (partner u) ≠ 0 ∧
       0 < fullGram b k u (partner u) := by
@@ -121,7 +121,7 @@ theorem opposite_live_gram_witness {h : ℝ} (hh : 0 < h)
 theorem explicit_rest_gram_witness :
     let u : UniformCell2 := ![1, 0]
     let h : ℝ := 1 / 19
-    C19Born.FreelyEvolves h (SharedCorner.flow h u (partner u)) ∧
+    LeanEinstein.Stage1.FreelyEvolves h (SharedCorner.flow h u (partner u)) ∧
       SharedCorner.record h u u = 0 ∧
       fullGram false (fun _ => 0) u u = 0 ∧
       SharedCorner.record h u (partner u) ≠ 0 ∧
