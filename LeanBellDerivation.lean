@@ -1,3 +1,5 @@
+import LeanBellDerivation.MathlibJointBridge
+import LeanBellDerivation.MathlibCHSHBridge
 import LeanBellDerivation.Contrast
 import LeanBellDerivation.Exclusion.Pairs
 import LeanBellDerivation.SingletLaw
