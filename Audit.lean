@@ -498,3 +498,30 @@ run_cmd do
 #print axioms C19Bell.binary_native_CHSHTuple
 #print axioms C19Bell.binary_trial_mathlib_bound
 #print axioms C19Bell.binary_ensemble_mathlib_bound
+
+#print axioms C19Bell.FixedPair.native_joint_CHSHTuple
+#print axioms C19Bell.FixedPair.native_expectation_corr
+#print axioms C19Bell.FixedPair.native_joint_mathlib_operator_bound
+#print axioms C19Bell.FixedPair.native_joint_mathlib_score_bound
+
+run_cmd do
+  let env ← getEnv
+  let checks := [
+    (``binary_ensemble_mathlib_bound,
+      [``CHSH_inequality_of_comm, ``Trial.separated]),
+    (``FixedPair.native_joint_mathlib_score_bound,
+      [``tsirelson_inequality, ``FixedPair.normalized, ``FixedPair.correlation])]
+  for (root, deps) in checks do
+    let mut seen : NameSet := {}
+    let mut queue := [root]
+    while !queue.isEmpty do
+      let decl := queue.head!
+      queue := queue.tail!
+      if seen.contains decl then continue
+      seen := seen.insert decl
+      if let some info := env.find? decl then
+        for k in info.getUsedConstantsAsSet do
+          if !seen.contains k then queue := k :: queue
+    for dep in deps do
+      unless seen.contains dep do throwError "{root} missing exact external dependency {dep}"
+    logInfo m!"Checked exact independent target dependencies of {root}"

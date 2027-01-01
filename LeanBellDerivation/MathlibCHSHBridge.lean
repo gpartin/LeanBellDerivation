@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 -/
 import LeanBellDerivation.CHSH
 import Mathlib.Algebra.Star.CHSH
+import Mathlib.Algebra.Order.Star.Real
 
 /-! # Independent CHSH target for separated binary native meters
 
@@ -123,7 +124,7 @@ theorem binary_ensemble_mathlib_bound (h : ℝ) (t : ι → Trial n A B)
     |score (correlations h t L.toMeter R.toMeter w)| ≤ 2 := by
   have eq : score (correlations h t L.toMeter R.toMeter w) =
       ∑ i, w i * score (product h (t i) L.toMeter R.toMeter) := by
-    simp only [score, correlations, mul_sub, mul_add, Finset.sum_sub_distrib]
+    simp only [score, correlations, mul_sub, mul_add, Finset.sum_add_distrib, Finset.sum_sub_distrib]
   rw [eq]
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
   calc
