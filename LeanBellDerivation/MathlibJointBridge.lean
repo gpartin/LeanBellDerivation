@@ -47,7 +47,7 @@ def tensorMatrix (a b : Direction) : JointMatrix := fun i j =>
 private theorem analyzerMatrix_star (a : Direction) : star (analyzerMatrix a) = analyzerMatrix a := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.star_apply, analyzerMatrix] <;> ring
+    (simp [Matrix.star_apply, analyzerMatrix]; ring)
 
 private theorem analyzerMatrix_sq (a : Direction) (ha : a.dot a = 1) :
     analyzerMatrix a ^ 2 = 1 := by
@@ -100,10 +100,8 @@ theorem rightMatrix_sq (a : Direction) (ha : a.dot a = 1) : rightMatrix a ^ 2 = 
     simp [pow_two, rightMatrix, Matrix.mul_apply, Fintype.sum_prod_type,
       Fin.sum_univ_two, Matrix.one_apply]
   all_goals
-    first
-    | simpa [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] using
-        congrFun (congrFun (analyzerMatrix_sq a ha) k) l
-    | rfl
+    simpa [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] using
+      congrFun (congrFun (analyzerMatrix_sq a ha) k) l
 
 /-- The two local actions give the same tensor matrix in either order.
 No same-side commuting assumption is made. -/
@@ -227,7 +225,7 @@ theorem expectation_one (W : CubicalCell8) (nz : W 6 ≠ 0) :
   rw [← hs, map_sum]
   apply Finset.sum_congr rfl
   intro i _
-  simp [Complex.mul_re, Complex.normSq_apply] <;> ring
+  simp [Complex.mul_re, Complex.normSq_apply]
 
 theorem expectation_smul (W : CubicalCell8) (r : ℝ) (M : JointMatrix) :
     expectation W (r • M) = r * expectation W M := by
