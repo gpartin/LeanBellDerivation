@@ -3,6 +3,18 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
+      "type": "git",
+      "url": "https://github.com/TauCetiProject/TauCeti.git",
+      "rev": "8da081f38942c3b2b4930ac863f772106d6ef9d8",
+      "inputRev": "8da081f38942c3b2b4930ac863f772106d6ef9d8",
+      "subDir": null,
+      "scope": "",
+      "inherited": false,
+      "name": "TauCeti",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
+    },
+    {
       "name": "LeanBornRuleDerivation",
       "scope": "",
       "manifestFile": "lake-manifest.json",

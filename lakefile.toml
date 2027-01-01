@@ -14,5 +14,10 @@ name = "LeanBornRuleDerivation"
 git = "https://github.com/gpartin/LeanBornRuleDerivation.git"
 rev = "2ed639e49a7a34d7d8ec5805de29caa96e034497"
 
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+
 [leanOptions]
 warningAsError = true

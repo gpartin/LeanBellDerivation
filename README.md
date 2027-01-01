@@ -538,3 +538,16 @@ See [stages and scope](STAGES.md) for exact revisions and the limits of the conc
 Published manuscript and citation: [DOI 10.5281/zenodo.25642141](https://doi.org/10.5281/zenodo.25642141).
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
+
+
+### Independent exterior-algebra comparison
+
+`LeanBellDerivation/Exclusion/TauCetiBridge.lean` compares the existing native
+same-copy positive-shell pair operator and ordered live record with Tau Ceti's
+actual exterior product of both full eight-corner words, at the pinned
+revision `8da081f38942c3b2b4930ac863f772106d6ef9d8`. The independent Gram
+determinant vanishes exactly when the native pair operator does; a nonzero
+opposite-spin preparation gives a positive Gram pairing and nonzero native
+ordered record at positive step size. This is not an occupation theorem or
+physical detector claim. The signed record retains its original native scale;
+the independent Gram pairing does not encode the signed ordering.

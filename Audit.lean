@@ -525,3 +525,36 @@ run_cmd do
     for dep in deps do
       unless seen.contains dep do throwError "{root} missing exact external dependency {dep}"
     logInfo m!"Checked exact independent target dependencies of {root}"
+
+#print axioms C19Bell.TauCetiExclusion.native_pair_iff_full_wedge_nonzero
+#print axioms C19Bell.TauCetiExclusion.fullGram_eq_det
+#print axioms C19Bell.TauCetiExclusion.native_pair_zero_iff_fullGram_zero
+#print axioms C19Bell.TauCetiExclusion.native_record_iff_full_wedge_nonzero
+#print axioms C19Bell.TauCetiExclusion.explicit_rest_gram_witness
+
+run_cmd do
+  let env ← getEnv
+  let checks := [
+    (``C19Bell.TauCetiExclusion.native_pair_iff_full_wedge_nonzero,
+      [``exteriorPower.ιMulti_ne_zero_iff, ``C19Bell.CornerPair.dirac_iff]),
+    (``C19Bell.TauCetiExclusion.fullGram_eq_det,
+      [``LinearMap.sesqExteriorPower_ιMulti_ιMulti]),
+    (``C19Bell.TauCetiExclusion.native_pair_zero_iff_fullGram_zero,
+      [``exteriorPower.sesqExteriorPower_innerₛₗ_self_eq_zero_iff]),
+    (``C19Bell.TauCetiExclusion.explicit_rest_gram_witness,
+      [``C19Bell.SharedCorner.recorded, ``C19Bell.SharedCorner.live,
+        ``exteriorPower.sesqExteriorPower_innerₛₗ_self_pos])]
+  for (root, deps) in checks do
+    let mut seen : NameSet := {}
+    let mut queue := [root]
+    while !queue.isEmpty do
+      let decl := queue.head!
+      queue := queue.tail!
+      if seen.contains decl then continue
+      seen := seen.insert decl
+      if let some info := env.find? decl then
+        for k in info.getUsedConstantsAsSet do
+          if !seen.contains k then queue := k :: queue
+    for dep in deps do
+      unless seen.contains dep do throwError "{root} missing exact external/native dependency {dep}"
+    logInfo m!"Checked exact independent exclusion dependencies of {root}"
