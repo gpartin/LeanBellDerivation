@@ -5,6 +5,8 @@ Released under MIT license as described in the file LICENSE.
 import LeanBellDerivation.BellCeiling
 import Mathlib.Algebra.Star.CHSH
 import Mathlib.Analysis.Matrix.Order
+import Mathlib.LinearAlgebra.Matrix.Kronecker
+import TauCeti.LinearAlgebra.Matrix.Pauli
 
 /-! # Independent noncommutative target for the native joint record
 
@@ -21,106 +23,64 @@ namespace C19Bell.FixedPair
 open LeanDirac (UniformCell2 CubicalCell8)
 open C19Born.Angles C19Pauli
 open OneWord (unit Coeff)
-open scoped ComplexConjugate Matrix MatrixOrder ComplexOrder
+open scoped ComplexConjugate Matrix MatrixOrder ComplexOrder Kronecker
 
 abbrev JointIndex := Fin 2 × Fin 2
 abbrev JointMatrix := Matrix JointIndex JointIndex ℂ
 
 /-- Analyzer matrix determined by the native Bloch-axis readout. -/
 def analyzerMatrix (a : Direction) : Matrix (Fin 2) (Fin 2) ℂ :=
-  fun i j =>
-    if i = 0 then
-      if j = 0 then a.z else (a.x : ℂ) - Complex.I * a.y
-    else
-      if j = 0 then (a.x : ℂ) + Complex.I * a.y else -(a.z : ℂ)
+  TauCeti.pauli ![a.x, a.y, a.z]
 
 /-- Lift the native analyzer to either tensor index, fixing the other. -/
-def leftMatrix (a : Direction) : JointMatrix := fun i j =>
-  if i.2 = j.2 then analyzerMatrix a i.1 j.1 else 0
+def leftMatrix (a : Direction) : JointMatrix :=
+  analyzerMatrix a ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)
 
-def rightMatrix (a : Direction) : JointMatrix := fun i j =>
-  if i.1 = j.1 then analyzerMatrix a i.2 j.2 else 0
+def rightMatrix (a : Direction) : JointMatrix :=
+  (1 : Matrix (Fin 2) (Fin 2) ℂ) ⊗ₖ analyzerMatrix a
 
-def tensorMatrix (a b : Direction) : JointMatrix := fun i j =>
-  analyzerMatrix a i.1 j.1 * analyzerMatrix b i.2 j.2
+def tensorMatrix (a b : Direction) : JointMatrix :=
+  analyzerMatrix a ⊗ₖ analyzerMatrix b
 
-private theorem analyzerMatrix_star (a : Direction) : star (analyzerMatrix a) = analyzerMatrix a := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.star_apply, analyzerMatrix]
-  ring
+private theorem analyzerMatrix_star (a : Direction) :
+    star (analyzerMatrix a) = analyzerMatrix a :=
+  TauCeti.isHermitian_pauli _
 
 private theorem analyzerMatrix_sq (a : Direction) (ha : a.dot a = 1) :
     analyzerMatrix a ^ 2 = 1 := by
-  have hd : a.x*a.x + a.y*a.y + a.z*a.z = 1 := by simpa [Direction.dot] using ha
-  rw [pow_two]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, analyzerMatrix]
-  all_goals
-    apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im, Complex.add_re,
-      Complex.add_im, Complex.sub_re, Complex.sub_im] <;> nlinarith
+  have hd : ![a.x, a.y, a.z] ⬝ᵥ ![a.x, a.y, a.z] = 1 := by
+    simpa [Direction.dot, dotProduct, Fin.sum_univ_three] using ha
+  rw [pow_two, analyzerMatrix, TauCeti.pauli_mul_self, hd]
+  simp
 
 /-- Both locally lifted observables are self-adjoint. -/
 theorem leftMatrix_star (a : Direction) : star (leftMatrix a) = leftMatrix a := by
-  ext i j
-  rcases i with ⟨i,k⟩
-  rcases j with ⟨j,l⟩
-  by_cases h : k = l
-  · subst l
-    simpa [leftMatrix, Matrix.star_apply] using congrFun (congrFun (analyzerMatrix_star a) i) j
-  · simp [leftMatrix, Matrix.star_apply, h, Ne.symm h]
+  change (analyzerMatrix a ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ))ᴴ = _
+  rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_one]
+  exact congrArg (fun X => X ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) (analyzerMatrix_star a)
 
 theorem rightMatrix_star (a : Direction) : star (rightMatrix a) = rightMatrix a := by
-  ext i j
-  rcases i with ⟨i,k⟩
-  rcases j with ⟨j,l⟩
-  by_cases h : i = j
-  · subst j
-    simpa [rightMatrix, Matrix.star_apply] using congrFun (congrFun (analyzerMatrix_star a) k) l
-  · simp [rightMatrix, Matrix.star_apply, h, Ne.symm h]
+  change ((1 : Matrix (Fin 2) (Fin 2) ℂ) ⊗ₖ analyzerMatrix a)ᴴ = _
+  rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_one]
+  exact congrArg (fun X => (1 : Matrix (Fin 2) (Fin 2) ℂ) ⊗ₖ X) (analyzerMatrix_star a)
 
-/-- Unit native Bloch axes give involutions, so these are precisely the
-spectral ±1 operator observables required by the independent CHSH tuple. -/
+/-- Unit native Bloch axes give involutions required by the CHSH tuple. -/
 theorem leftMatrix_sq (a : Direction) (ha : a.dot a = 1) : leftMatrix a ^ 2 = 1 := by
-  ext i j
-  rcases i with ⟨i,k⟩
-  rcases j with ⟨j,l⟩
-  fin_cases k <;> fin_cases l <;>
-    simp [pow_two, leftMatrix, Matrix.mul_apply, Fintype.sum_prod_type,
-      Fin.sum_univ_two, Matrix.one_apply]
-  all_goals
-    simpa [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] using
-      congrFun (congrFun (analyzerMatrix_sq a ha) i) j
+  rw [pow_two, leftMatrix, ← Matrix.mul_kronecker_mul, mul_one, ← pow_two,
+    analyzerMatrix_sq a ha, Matrix.one_kronecker_one]
 
 theorem rightMatrix_sq (a : Direction) (ha : a.dot a = 1) : rightMatrix a ^ 2 = 1 := by
-  ext i j
-  rcases i with ⟨i,k⟩
-  rcases j with ⟨j,l⟩
-  fin_cases i <;> fin_cases j <;>
-    simp [pow_two, rightMatrix, Matrix.mul_apply, Fintype.sum_prod_type,
-      Fin.sum_univ_two, Matrix.one_apply]
-  all_goals
-    simpa [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] using
-      congrFun (congrFun (analyzerMatrix_sq a ha) k) l
+  rw [pow_two, rightMatrix, ← Matrix.mul_kronecker_mul, one_mul, ← pow_two,
+    analyzerMatrix_sq a ha, Matrix.one_kronecker_one]
 
-/-- The two local actions give the same tensor matrix in either order.
-No same-side commuting assumption is made. -/
+/-- The two local actions commute by the imported tensor multiplication rule. -/
 theorem left_rightMatrix_mul (a b : Direction) :
     leftMatrix a * rightMatrix b = tensorMatrix a b := by
-  ext i j
-  rcases i with ⟨i,k⟩
-  rcases j with ⟨j,l⟩
-  fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
-    simp [leftMatrix, rightMatrix, tensorMatrix, Matrix.mul_apply, Fintype.sum_prod_type]
+  rw [leftMatrix, rightMatrix, ← Matrix.mul_kronecker_mul, mul_one, one_mul, tensorMatrix]
 
 theorem right_leftMatrix_mul (a b : Direction) :
     rightMatrix b * leftMatrix a = tensorMatrix a b := by
-  ext i j
-  rcases i with ⟨i,k⟩
-  rcases j with ⟨j,l⟩
-  fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
-    simp [leftMatrix, rightMatrix, tensorMatrix, Matrix.mul_apply, Fintype.sum_prod_type] <;> ring
+  rw [leftMatrix, rightMatrix, ← Matrix.mul_kronecker_mul, one_mul, mul_one, tensorMatrix]
 
 theorem localMatrices_commute (a b : Direction) :
     leftMatrix a * rightMatrix b = rightMatrix b * leftMatrix a :=
@@ -173,7 +133,7 @@ theorem native_expectation_tensor (W : CubicalCell8) (nz : W 6 ≠ 0)
     simpa only [Complex.normSq_apply] using p
   unfold expectation nativeVector tensorMatrix
   simp [dotProduct, Matrix.mulVec, Fintype.sum_prod_type, Fin.sum_univ_two,
-    analyzerMatrix, h00,h11,h10, Direction.dot, Complex.mul_re, Complex.mul_im]
+    Matrix.kronecker_apply, analyzerMatrix, TauCeti.pauli_apply, h00,h11,h10, Direction.dot, Complex.mul_re, Complex.mul_im]
   linear_combination (-2*(a.x*b.x+a.y*b.y+a.z*b.z))*hp
 
 /-- Both sides of the equality use native readouts: axes from nonzero

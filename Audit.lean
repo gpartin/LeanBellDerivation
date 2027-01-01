@@ -558,3 +558,48 @@ run_cmd do
     for dep in deps do
       unless seen.contains dep do throwError "{root} missing exact external/native dependency {dep}"
     logInfo m!"Checked exact independent exclusion dependencies of {root}"
+
+
+/- Regression checks: the direct imported Pauli/Kronecker operators retain the
+original component-by-component definitions for every native direction. -/
+section
+open C19Bell.FixedPair C19Born.Angles C19Pauli
+open scoped Matrix Kronecker ComplexConjugate
+
+example (a : Direction) (i j : Fin 2) : analyzerMatrix a i j =
+    (if i = 0 then
+      if j = 0 then a.z else (a.x : ℂ) - Complex.I * a.y
+    else if j = 0 then (a.x : ℂ) + Complex.I * a.y else -(a.z : ℂ)) := by
+  fin_cases i <;> fin_cases j <;> simp [analyzerMatrix, TauCeti.pauli_apply]
+
+example (a : Direction) (i j : JointIndex) : leftMatrix a i j =
+    (if i.2 = j.2 then analyzerMatrix a i.1 j.1 else 0) := by
+  by_cases h : i.2 = j.2 <;> simp [leftMatrix, Matrix.kronecker_apply, Matrix.one_apply, h]
+
+example (a : Direction) (i j : JointIndex) : rightMatrix a i j =
+    (if i.1 = j.1 then analyzerMatrix a i.2 j.2 else 0) := by
+  by_cases h : i.1 = j.1 <;> simp [rightMatrix, Matrix.kronecker_apply, Matrix.one_apply, h]
+
+example (a b : Direction) (i j : JointIndex) : tensorMatrix a b i j =
+    analyzerMatrix a i.1 j.1 * analyzerMatrix b i.2 j.2 := by
+  rfl
+
+end
+
+run_cmd do
+  let env ← getEnv
+  let root := ``C19Bell.FixedPair.native_joint_CHSHTuple
+  let mut seen : NameSet := {}
+  let mut queue := [root]
+  while !queue.isEmpty do
+    let decl := queue.head!
+    queue := queue.tail!
+    if seen.contains decl then continue
+    seen := seen.insert decl
+    if let some info := env.find? decl then
+      for k in info.getUsedConstantsAsSet do
+        if !seen.contains k then queue := k :: queue
+  for dep in [``TauCeti.isHermitian_pauli, ``TauCeti.pauli_mul_self,
+    ``Matrix.mul_kronecker_mul, ``Matrix.conjTranspose_kronecker] do
+    unless seen.contains dep do throwError "{root} missing exact Pauli/tensor dependency {dep}"
+  logInfo "Checked exact independent Pauli and tensor dependencies of the native CHSH tuple"
