@@ -82,7 +82,8 @@ theorem fullGram_eq_det (b : Bool) (k : LatticeMomentum) (u v : UniformCell2) :
         inner ℂ (![fullMode b k u, fullMode b k v] i)
           (![fullMode b k u, fullMode b k v] j)).det := by
   unfold fullGram fullWedge
-  rw [LinearMap.sesqExteriorPower_ιMulti_ιMulti] <;> rfl
+  rw [LinearMap.sesqExteriorPower_ιMulti_ιMulti]
+  rfl
 
 /-- The native operator vanishes if and only if the independent Gram determinant vanishes. -/
 theorem native_pair_zero_iff_fullGram_zero (b : Bool) (k : LatticeMomentum)
