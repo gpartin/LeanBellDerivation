@@ -2,6 +2,7 @@ import LeanBellDerivation.MathlibJointBridge
 import LeanBellDerivation.MathlibCHSHBridge
 import LeanBellDerivation.Contrast
 import LeanBellDerivation.Exclusion.Pairs
+import LeanBellDerivation.Exclusion.TauCetiBridge
 import LeanBellDerivation.SingletLaw
 import LeanBellDerivation.SharedMemory
 import LeanBellDerivation.SettingIndependence
