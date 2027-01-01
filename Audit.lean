@@ -494,3 +494,7 @@ run_cmd do
           ``SingletLaw.correlation_law, ``SharedCorner.flow] do
         if seen.contains banned then throwError "Fixed-word result reused {banned}"
     logInfo m!"Checked {deps.length} dependencies of {root}"
+
+#print axioms C19Bell.binary_native_CHSHTuple
+#print axioms C19Bell.binary_trial_mathlib_bound
+#print axioms C19Bell.binary_ensemble_mathlib_bound
