@@ -47,7 +47,7 @@ def tensorMatrix (a b : Direction) : JointMatrix := fun i j =>
 private theorem analyzerMatrix_star (a : Direction) : star (analyzerMatrix a) = analyzerMatrix a := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.star_apply, analyzerMatrix, Complex.star_def, map_sub, map_add, map_mul] <;> ring
+    simp [Matrix.star_apply, analyzerMatrix] <;> ring
 
 private theorem analyzerMatrix_sq (a : Direction) (ha : a.dot a = 1) :
     analyzerMatrix a ^ 2 = 1 := by
@@ -55,7 +55,7 @@ private theorem analyzerMatrix_sq (a : Direction) (ha : a.dot a = 1) :
   rw [pow_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, analyzerMatrix, Matrix.one_apply]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, analyzerMatrix]
   all_goals
     apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im, Complex.add_re,
       Complex.add_im, Complex.sub_re, Complex.sub_im] <;> nlinarith
@@ -89,10 +89,8 @@ theorem leftMatrix_sq (a : Direction) (ha : a.dot a = 1) : leftMatrix a ^ 2 = 1 
     simp [pow_two, leftMatrix, Matrix.mul_apply, Fintype.sum_prod_type,
       Fin.sum_univ_two, Matrix.one_apply]
   all_goals
-    first
-    | simpa [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] using
-        congrFun (congrFun (analyzerMatrix_sq a ha) i) j
-    | rfl
+    simpa [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] using
+      congrFun (congrFun (analyzerMatrix_sq a ha) i) j
 
 theorem rightMatrix_sq (a : Direction) (ha : a.dot a = 1) : rightMatrix a ^ 2 = 1 := by
   ext i j
@@ -100,7 +98,7 @@ theorem rightMatrix_sq (a : Direction) (ha : a.dot a = 1) : rightMatrix a ^ 2 = 
   rcases j with ⟨j,l⟩
   fin_cases i <;> fin_cases j <;>
     simp [pow_two, rightMatrix, Matrix.mul_apply, Fintype.sum_prod_type,
-      Fin.sum_univ_two, Matrix.one_apply, Finset.sum_add_distrib]
+      Fin.sum_univ_two, Matrix.one_apply]
   all_goals
     first
     | simpa [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] using
@@ -115,8 +113,7 @@ theorem left_rightMatrix_mul (a b : Direction) :
   rcases i with ⟨i,k⟩
   rcases j with ⟨j,l⟩
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
-    simp [leftMatrix, rightMatrix, tensorMatrix, Matrix.mul_apply, Fintype.sum_prod_type,
-      Fin.sum_univ_two]
+    simp [leftMatrix, rightMatrix, tensorMatrix, Matrix.mul_apply, Fintype.sum_prod_type]
 
 theorem right_leftMatrix_mul (a b : Direction) :
     rightMatrix b * leftMatrix a = tensorMatrix a b := by
@@ -124,8 +121,7 @@ theorem right_leftMatrix_mul (a b : Direction) :
   rcases i with ⟨i,k⟩
   rcases j with ⟨j,l⟩
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
-    simp [leftMatrix, rightMatrix, tensorMatrix, Matrix.mul_apply, Fintype.sum_prod_type,
-      Fin.sum_univ_two] <;> ring
+    simp [leftMatrix, rightMatrix, tensorMatrix, Matrix.mul_apply, Fintype.sum_prod_type] <;> ring
 
 theorem localMatrices_commute (a b : Direction) :
     leftMatrix a * rightMatrix b = rightMatrix b * leftMatrix a :=
@@ -163,7 +159,7 @@ theorem nativeVector_norm (W : CubicalCell8) (nz : W 6 ≠ 0) :
     ∑ i, Complex.normSq (nativeVector W i) = 1 := by
   obtain ⟨s,p⟩ := normalized nz
   obtain ⟨h00,h11,_,h10⟩ := s
-  simp [nativeVector, Fintype.sum_prod_type, Fin.sum_univ_two, h00, h11, h10, p]
+  norm_num [nativeVector, Fintype.sum_prod_type, Fin.sum_univ_two, h00, h11, h10, p]
 
 /-- The actual matrix expectation of the native record equals the previously
 derived signed Bloch-dot correlation. This is the key transport identity,
@@ -178,7 +174,7 @@ theorem native_expectation_tensor (W : CubicalCell8) (nz : W 6 ≠ 0)
     simpa only [Complex.normSq_apply] using p
   unfold expectation nativeVector tensorMatrix
   simp [dotProduct, Matrix.mulVec, Fintype.sum_prod_type, Fin.sum_univ_two,
-    analyzerMatrix, h00,h11,h10, Direction.dot, Complex.star_def, Complex.mul_re, Complex.mul_im]
+    analyzerMatrix, h00,h11,h10, Direction.dot, Complex.mul_re, Complex.mul_im]
   linear_combination (-2*(a.x*b.x+a.y*b.y+a.z*b.z))*hp
 
 /-- Both sides of the equality use native readouts: axes from nonzero
@@ -216,7 +212,8 @@ theorem expectation_sub (W : CubicalCell8) (M N : JointMatrix) :
 and the normalized native vector defines a positive expectation on it. -/
 theorem expectation_mono (W : CubicalCell8) {M N : JointMatrix} (h : M ≤ N) :
     expectation W M ≤ expectation W N := by
-  have hp := h.posSemidef.re_dotProduct_nonneg (nativeVector W)
+  have hps : (N-M).PosSemidef := h
+  have hp := Matrix.PosSemidef.re_dotProduct_nonneg hps (nativeVector W)
   change 0 ≤ expectation W (N-M) at hp
   rw [expectation_sub] at hp
   linarith
@@ -226,11 +223,11 @@ theorem expectation_one (W : CubicalCell8) (nz : W 6 ≠ 0) :
   unfold expectation
   rw [Matrix.one_mulVec]
   have hs := nativeVector_norm W nz
-  simp only [dotProduct, Complex.sum_re]
-  convert hs using 1
+  change Complex.reCLM (∑ i, star (nativeVector W i) * nativeVector W i) = 1
+  rw [← hs, map_sum]
   apply Finset.sum_congr rfl
   intro i _
-  simp [Complex.star_def, Complex.mul_re, Complex.normSq_apply] <;> ring
+  simp [Complex.mul_re, Complex.normSq_apply] <;> ring
 
 theorem expectation_smul (W : CubicalCell8) (r : ℝ) (M : JointMatrix) :
     expectation W (r • M) = r * expectation W M := by
